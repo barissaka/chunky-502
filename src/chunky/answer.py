@@ -16,7 +16,9 @@ import google.auth
 import google.auth.transport.requests
 import requests
 
+from chunky.guard import DECLINE_REPLY, has_advice_notice, is_decline  # added: barissaka, CHUNKY-130 (US-06)
 from chunky.index import ROOT, search
+from chunky.refs import build_reference_map, expand_hits, hub_articles  # CHUNKY-179 (E5)
 
 # Chunk IDs as produced by chunk.py, e.g. KTK-m48, SAĞLIK-m4, KTY-cetvel4, KTK-m65A, KTK-islenemeyen.
 # Models sometimes write the hyphen as a Unicode variant (e.g. U+2011 non-breaking hyphen), so any dash is accepted.
@@ -43,16 +45,64 @@ def call_llm(messages, gen):
         f"/locations/{gen['location']}/endpoints/openapi/chat/completions"
     )
     body = {"model": gen["model"], "messages": messages, "temperature": gen["temperature"]}
-    r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=180)
+    # --- changed: barissaka, CHUNKY-191 (EN-33, US-11), time limit and retry ---
+    # was: r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=180)
+    # About 3 of 100 calls stalled for 65-85 s, while a normal call takes 5-11 s
+    # (docs/eval/runs/2026-11-24_response_time.jsonl). The time limit and the number of attempts
+    # can now be set as generation.timeout_s and generation.attempts in config/rag.yaml: a call
+    # that sends no reply within timeout_s seconds is dropped and sent again, at most `attempts`
+    # times in total. The defaults keep the earlier behaviour (180 s, one attempt): the team
+    # decides the values after the reranker is added. The second measured run used 25 s and 2 attempts.
+    timeout_s, attempts = gen.get("timeout_s", 180), gen.get("attempts", 1)
+    for attempt in range(1, attempts + 1):
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=timeout_s)
+            break
+        except requests.exceptions.Timeout:
+            if attempt == attempts:
+                raise
+    # --- end of change: barissaka, CHUNKY-191 ---
     r.raise_for_status()
     data = r.json()
-    return data["choices"][0]["message"]["content"], data.get("usage", {})
+    usage = dict(data.get("usage") or {})  # changed: barissaka, CHUNKY-191. was: data.get("usage", {}) passed on directly
+    usage["llm_attempts"] = attempt  # added: barissaka, CHUNKY-191. 1 = answered at the first try, 2 = after one retry
+    return data["choices"][0]["message"]["content"], usage
+
+
+# CHUNKY-179 (E5): reference map of the loaded index, built once per index (chunk ID -> referenced chunk IDs).
+_REFERENCES = {}
+
+
+def expand_by_references(hits, index, ret):
+    """Add the articles that the retrieved articles refer to (one hop), as configured in `retrieval`.
+
+    Args:
+        hits (list[tuple[float, dict]]): retrieved (score, payload) pairs, best first.
+        index (tuple): the loaded index (dense, sparse, payload) from index.load_index.
+        ret (dict): the `retrieval` section of config/rag.yaml; uses expand_per_hit, expand_max_added,
+            expand_hub_min and expand_max_chars (each optional).
+
+    Returns:
+        tuple[list[tuple[float, dict]], list[str]]: the hits followed by the added articles, and the added IDs.
+    """
+    payload = index[2]
+    if id(payload) not in _REFERENCES:
+        ref_map, _ = build_reference_map(payload)
+        _REFERENCES.clear()
+        _REFERENCES[id(payload)] = (ref_map, {c["chunk_id"]: c for c in payload})
+    ref_map, by_id = _REFERENCES[id(payload)]
+    skip = hub_articles(ref_map, ret["expand_hub_min"]) if ret.get("expand_hub_min") else ()
+    return expand_hits(hits, ref_map, by_id, max_added=ret.get("expand_max_added"),
+                       max_chars=ret.get("expand_max_chars"), per_hit=ret.get("expand_per_hit"), skip=skip)
 
 
 def answer(question, embedder, index, cfg):
     start = time.time()
     ret, gen = cfg["retrieval"], cfg["generation"]
     hits = search(question, embedder, index, k=ret["top_k"], sparse_weight=ret["sparse_weight"])
+    added = []
+    if ret.get("expand_refs"):  # CHUNKY-179 (E5): also give the model the articles the retrieved ones refer to
+        hits, added = expand_by_references(hits, index, ret)
     system_prompt = (ROOT / "prompts" / f"{gen['prompt']}.txt").read_text(encoding="utf-8")
     messages = [
         {"role": "system", "content": system_prompt},
@@ -61,6 +111,12 @@ def answer(question, embedder, index, cfg):
     text, usage = call_llm(messages, gen)
     # Normalize cited IDs to the plain-hyphen form used in chunks.jsonl.
     text = CHUNK_ID.sub(lambda m: f"{m[1]}-{m[2]}", text)
+    # --- added: barissaka, CHUNKY-130 (US-06), decline path ---
+    # If the model says the texts do not cover the question, return the fixed reply only.
+    declined = is_decline(text)
+    if declined:
+        text = DECLINE_REPLY
+    # --- end of addition: barissaka, CHUNKY-130 ---
 
     # Citation check: every cited ID must be one of the retrieved articles.
     retrieved = {c["chunk_id"]: c for _, c in hits}
@@ -68,13 +124,17 @@ def answer(question, embedder, index, cfg):
     return {
         "question": question,
         "answer": text,
+        "declined": declined,  # added: barissaka, CHUNKY-130 (US-06). True = the answer is the fixed out-of-scope reply
+        "advice_notice": has_advice_notice(text),  # added: barissaka, CHUNKY-130 (US-06). True = the answer ends with the no-advice notice
         "sources": [citation_label(retrieved[i]) for i in cited if i in retrieved],
         "cited": cited,
         "unknown_citations": [i for i in cited if i not in retrieved],
-        "retrieved": list(retrieved),
+        "retrieved": list(retrieved),  # includes the articles added by reference expansion
+        "added_by_expansion": added,  # CHUNKY-179 (E5). Articles added because a retrieved article refers to them
         "model": gen["model"],
         "prompt": gen["prompt"],
         "seconds": round(time.time() - start, 1),  # end-to-end: retrieval + LLM call
+        "llm_attempts": usage.get("llm_attempts"),  # added: barissaka, CHUNKY-191 (US-11). 2 = the first model call got no reply in time and was sent again
         "input_tokens": usage.get("prompt_tokens"),
         "output_tokens": usage.get("completion_tokens"),  # includes the model's reasoning tokens, if any
     }

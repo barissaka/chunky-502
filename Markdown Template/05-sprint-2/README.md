@@ -38,16 +38,19 @@ Deliverables of Sprint 2
 
 **Goal:** The charter and user stories are finalized. A first baseline retrieves relevant documents to the user queries and its performance has been measured. Go further if your workload allows.
 
+**Submitted Commit:** 2e52859
+
 **What we achieved:**
+
 
 - Baseline results (10 in-scope development questions):
   - Long-context baseline, all six texts at once: judge score 0.80, 8 of 10 answers pass, mean response time 13.5 s (median 17.7 s on the in-scope questions) ([E3](../Markdown%20Template/12-experiment-cards/E3-claude-longcontext-baseline.md)).
   - First RAG pipeline: judge score 0.61, 5 of 10 answers pass, mean response time 29.5 s (median 26.6 s). Recall@5 and Recall@8 are 1.00 (every question gets at least one supporting article); article recall is 0.79 at k = 5 and 0.92 at k = 8 ([E1](../Markdown%20Template/12-experiment-cards/E1-baseline.md)).
   - On these questions the baseline scores higher. The gap is widest for questions that need several articles. The comparison document has the tables by question type, hop type and question.
 - RAG pipeline: the six legal texts are prepared as article chunks, the embedding model runs locally, the LLM is hosted.
-- Planning: the charter is revised after the Sprint 1 feedback, story map v2 has 13 stories (US-12 and US-13 are new), the story requirements of the three epics have test cases for every story, and the backlog is prioritised and estimated with planning poker.
-- Data: Q&A dataset v1 with its data card, and the corpus datasheet.
-- Documents: technical summary, design document, spike notes, SBOM and the user interface mockup.
+- Planning: the charter is revised after the Sprint 1 feedback, story map v2 has 13 stories (US-12 and US-13 are new), the story requirements of the three epics have test cases for every story, and the backlog is prioritised and estimated with planning poker. [User Stories](https://github.com/barissaka/chunky-502/tree/main/Markdown%20Template/06-user-stories)
+- Data: Q&A dataset v1 with its data card, and the corpus datasheet. [Q&A Data Report](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/11-datasheets/03-qa-data-report.md)
+- Documents: [technical summary](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/05-sprint-2/01-review-committee-technical-summary.md), [design document](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/11-system-architecture-design-document.md), [spike notes](https://github.com/barissaka/chunky-502/tree/main/docs/spikes)), [SBOM](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/10-software-bill-of-materials.md) and [the user interface mockup](https://github.com/barissaka/chunky-502/blob/main/docs/images/ui-mockup-v1.png).
 
 
 

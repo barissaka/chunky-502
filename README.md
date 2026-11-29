@@ -15,14 +15,14 @@ Team: see [Team Members](Markdown%20Template/02-team-members.md). Project docume
 | Sprint 3 | 18 Nov – 9 Dec | full pipeline, beats the baseline |
 | Sprint 4 | 9 – 30 Dec | final product and demo |
 
-Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Running the baseline](#running-the-baseline-sprint-2)).
+Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Running the baseline](#running-the-baseline-sprint-2)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).
 
 ## Repository layout
 
 ```
 Markdown Template/          project documentation (synced to Confluence)
   03-project-canvas/        charter: summary, milestones, risks, release plan
-  04-sprint-1/ 05-sprint-2/ sprint README, retrospective, review pages
+  04-sprint-1/ 05-sprint-2/ 07-sprint-3/  sprint README, technical summary, retrospective, review pages
   06-user-stories/          user story maps and epic requirements
   10-software-bill-of-materials.md
   11-datasheets/            third-party dataset register, dataset and Q&A reports
@@ -30,7 +30,7 @@ Markdown Template/          project documentation (synced to Confluence)
   12-experiment-cards/      one card per experiment; README is the index
 config/rag.yaml             product configuration: chunking, models, top-k, prompt variant
 prompts/                    prompt files, one version per file (never edited in place)
-data/                       local corpus and evaluation set (not committed; see datasheets)
+data/                       source texts (Word), clean texts and article chunks (see datasheets)
 src/                        application code (indexer, retriever, query guard, UI)
 tests/                      pytest tests
 docs/
@@ -39,6 +39,41 @@ docs/
   backlog/                  Jira exports
 requirements.txt            Python dependencies (pinned from Sprint 2)
 ```
+
+## Running the assistant (full pipeline)
+
+All components run as one pipeline on one laptop; only the answer model is hosted (Google Cloud Vertex AI). Set up the [RAG development environment](#rag-development-environment-windows) first, then:
+
+```powershell
+# 1. Dependencies (pinned) and the project package
+pip install -r requirements.txt
+pip install -e . --no-deps
+
+# 2. Google Cloud login, once per laptop (no API key is stored)
+gcloud auth application-default login
+gcloud auth application-default set-quota-project di502-rag-chatbot
+
+# 3. Build the index once (about 6 minutes on CPU; the first run downloads bge-m3)
+python -m chunky.index
+
+# 4. Start the chat interface; it opens at http://localhost:8501
+cd src\ui
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Each question goes through the same steps in the interface and in the evaluation notebooks (`answer()` in `src/chunky/answer.py`):
+
+1. **Retrieval:** bge-m3 hybrid search (dense + 0.3 × sparse) returns the top 8 articles.
+2. **Reference expansion:** the articles that the retrieved ones refer to by number are added after them (AD-15).
+3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06).
+4. **Citation check:** cited articles that were not given to the model are reported as unknown citations.
+
+All settings are in `config/rag.yaml`; there are no settings in the interface.
+
+![Chunky answering a question in the web interface](docs/images/ui-answer-sprint3.png)
+
+Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
 
 ## Running the baseline (Sprint 2)
 
@@ -64,7 +99,7 @@ Parameters (embedding model and revision, `top_k`, sparse weight, LLM, temperatu
 
 Notes:
 - On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
-- If Windows reports *"An Application Control policy has blocked this file"* when a package is imported, see AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md); `FlagEmbedding` and `qdrant-client` are not used for this reason.
+- If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
 
 ## Running the web interface
 
@@ -80,13 +115,33 @@ The page opens at http://localhost:8501. The first question takes about a minute
 
 Settings (model, prompt, `top_k`) are read from `config/rag.yaml`; the interface has no separate settings. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
 
+## Running the tests
+
+The automated tests are in `tests/` and run with pytest (installed by `pip install -r requirements.txt`). They call no model and need no index or Google Cloud login.
+
+```powershell
+python -m pytest tests
+```
+
+`tests/test_guard.py` checks the decline path (US-06): the code that recognises the fixed out-of-scope reply and the no-advice notice, and that the prompt set in `config/rag.yaml` contains both sentences. Whether the model declines the right questions is measured in `notebooks/06_decline_check.ipynb`.
+
+## Tracking experiments (W&B)
+
+Experiment runs are tracked in Weights & Biases: team `chunky-502`, project `chunky-rag` (https://forge.coreweave.com/wandb/chunky-502/chunky-rag). Each member logs in once per laptop with their own API key, created at https://forge.coreweave.com/wandb/authorize:
+
+```powershell
+wandb login
+```
+
+The key is stored in your user folder (`_netrc`), never in the repository. `wandb` keeps local copies of the runs in `wandb/`, which is not committed.
+
 ## Where to look
 
 - **What we are building and why:** [Project Executive Summary](Markdown%20Template/03-project-canvas/01-project-executive-summary.md)
 - **How it is built:** [System Architecture Design Document](Markdown%20Template/11-system-architecture-design-document.md)
 - **What has been tried:** [Experiment Cards](Markdown%20Template/12-experiment-cards/README.md)
 - **Where the data comes from:** [Datasheets](Markdown%20Template/11-datasheets/README.md)
-- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md)
+- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md), Sprint 3 ([technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md))
 - **Confluence:** https://chunky-502.atlassian.net
 - **Jira backlog (project key CHUNKY):** https://chunky-502.atlassian.net/jira/software/projects/CHUNKY/boards/1/backlog
 - **Course repository and templates:** https://github.com/volgasezen/di502
@@ -107,12 +162,11 @@ cd chunky-502
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
-nbstripout --install
 ```
 
 If `Activate.ps1` fails with "running scripts is disabled on this system", run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
 
-`nbstripout --install` removes notebook outputs before each commit. It applies only to your own clone, so every team member needs to run it once.
+Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
 
 In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.

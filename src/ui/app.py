@@ -181,12 +181,14 @@ def answer_local(question: str) -> dict:
             "score": None,
             "text": c["text"][:4000],
         })
+    declined = bool(r.get("declined"))  # added: barissaka, CHUNKY-130 (US-06). True = fixed out-of-scope reply
     return {
         "request_id": "local-" + time.strftime("%Y%m%d-%H%M%S"),
         "question": question,
         "answer": text or T["empty_answer"],
-        "refused": not text,
-        "refusal_reason": None if text else "empty_or_invalid",
+        "refused": declined or not text,  # changed: barissaka, CHUNKY-130 (US-06). was: not text
+        "refusal_reason": "not_in_corpus" if declined else (None if text else "empty_or_invalid"),  # changed: barissaka, CHUNKY-130 (US-06). was: None if text else "empty_or_invalid"
+        "advice_notice": bool(r.get("advice_notice")),  # added: barissaka, CHUNKY-130 (US-06). True = answer ends with the no-advice notice
         "sources": sources,
         "unknown_citations": r.get("unknown_citations", []),
         "config": {"model": r["model"], "prompt": r["prompt"], "k": ret["top_k"], "sparse_weight": ret["sparse_weight"]},
@@ -330,6 +332,26 @@ with st.sidebar:
     st.caption(T["ai_disclaimer"])
 
 
+# --- added: barissaka, CHUNKY-130 (US-06), decline path ---
+def show_answer(target, text: str, result: dict | None) -> None:
+    """Write an answer to the page; the fixed out-of-scope reply goes into an info box.
+
+    Args:
+        target: where to write: an ``st.empty()`` placeholder or the ``st`` module itself.
+        text: the answer text to show.
+        result: the answer in the contract format, or ``None`` if the request failed.
+
+    Returns:
+        None. A declined answer (``refusal_reason == "not_in_corpus"``) is shown with
+        ``target.info``; every other answer with ``target.markdown``.
+    """
+    if result and result.get("refusal_reason") == "not_in_corpus":
+        target.info(text)
+    else:
+        target.markdown(text)
+# --- end of addition: barissaka, CHUNKY-130 ---
+
+
 def render_sources(result: dict) -> None:
     """Show the details under an answer: warnings, sources, timing and settings.
 
@@ -388,36 +410,54 @@ if not API_MODE:
         st.error(str(e))
         st.stop()
 
+# --- added: barissaka, CHUNKY-133 (US-11), sub-task CHUNKY-190 ---
+# While a question is being answered, the question box and the buttons are disabled, so a
+# second question cannot interrupt the first one. "pending" holds the question in work.
+if "pending" not in st.session_state:
+    st.session_state.pending = None
+busy = st.session_state.pending is not None
+# --- end of addition: barissaka, CHUNKY-133 ---
+
 # Heading row: the question heading on the left, "Yeni Sohbet" on the right (US-04, visible with the sidebar closed)
 col_title, col_new = st.columns([6, 1], vertical_alignment="center")
 with col_title:
     st.markdown(f"### {T['heading_icon']} {T['ask_heading']}")
 with col_new:
-    if st.button(T["new_chat"], icon=":material/add_comment:", type="primary", use_container_width=True):
+    if st.button(T["new_chat"], icon=":material/add_comment:", type="primary", use_container_width=True,
+                 disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         st.session_state.messages = []
         st.rerun()
 cols = st.columns(len(T["examples"]))
 clicked = None
 for c, ex in zip(cols, T["examples"]):
-    if c.button(ex, use_container_width=True):
+    if c.button(ex, use_container_width=True, disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         clicked = ex
 
 for m in st.session_state.messages:
     with st.chat_message(m["role"], avatar=T["avatar_user"] if m["role"] == "user" else T["avatar_assistant"]):
-        st.markdown(m["content"])
+        show_answer(st, m["content"], m.get("result"))  # changed: barissaka, CHUNKY-130 (US-06). was: st.markdown(m["content"])
         if m["role"] == "assistant" and m.get("result"):
             render_sources(m["result"])
 
-question = st.chat_input(T["input_placeholder"]) or clicked
+# --- changed: barissaka, CHUNKY-133 (US-11), sub-task CHUNKY-190 ---
+# was: the question was answered in the same run in which it was typed, with the question box
+# still enabled; a second question sent during the wait stopped the first one without an answer.
+# now: step 1 stores the question and reruns the page, so the box and the buttons are drawn
+# disabled; step 2 answers it under the progress indicator; then the page is enabled again.
+asked = st.chat_input(T["input_placeholder"], disabled=busy) or clicked
 
-if question:
-    question = question.strip()
-    if len(question) > MAX_QUESTION_CHARS:
-        st.warning(T["input_too_long"].format(n=len(question), max=MAX_QUESTION_CHARS))
-        question = question[:MAX_QUESTION_CHARS]
-    st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user", avatar=T["avatar_user"]):
-        st.markdown(question)
+if asked and not busy:  # step 1: take the question
+    asked = asked.strip()
+    if asked:
+        st.session_state.messages.append({"role": "user", "content": asked[:MAX_QUESTION_CHARS]})
+        st.session_state.pending = {"question": asked[:MAX_QUESTION_CHARS], "typed_chars": len(asked)}
+        st.rerun()
+
+if busy:  # step 2: answer the stored question
+    question = st.session_state.pending["question"]
+    typed_chars = st.session_state.pending["typed_chars"]
+    if typed_chars > MAX_QUESTION_CHARS:
+        st.warning(T["input_too_long"].format(n=typed_chars, max=MAX_QUESTION_CHARS))
     with st.chat_message("assistant", avatar=T["avatar_assistant"]):
         box = st.empty()
         result = None
@@ -428,7 +468,7 @@ if question:
                 text = T["refusal"].get(result["refusal_reason"], result["answer"])
             if result.get("question") and result["question"] != question:
                 st.caption(T["interpreted_as"].format(q=result["question"]))
-            box.markdown(text)
+            show_answer(box, text, result)  # changed: barissaka, CHUNKY-130 (US-06). was: box.markdown(text)
         except UIError as e:
             text = str(e)
             box.error(text)
@@ -439,3 +479,6 @@ if question:
         if result:
             render_sources(result)
     st.session_state.messages.append({"role": "assistant", "content": text, "result": result})
+    st.session_state.pending = None
+    st.rerun()  # draw the page again with the question box and the buttons enabled
+# --- end of change: barissaka, CHUNKY-133 ---

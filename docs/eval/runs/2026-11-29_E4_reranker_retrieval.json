@@ -1,0 +1,2242 @@
+{
+  "config": {
+    "questions": "docs/eval/trial_in_scope_10.csv",
+    "embedding": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "sparse_weight": 0.3,
+    "max_length": 1024
+  },
+  "baseline": {
+    "summary": {
+      "k": 8,
+      "article_recall@8": 0.917,
+      "article_recall@5": 0.792,
+      "hit_rate@8": 1.0,
+      "precision@8": 0.25,
+      "mrr@8": 0.758,
+      "articles_found": "20/23",
+      "candidate_recall@20": 0.917,
+      "candidate_recall@30": 0.942,
+      "retrieval_seconds_mean": 0.2
+    },
+    "rows": [
+      {
+        "id": "S01",
+        "expected": [
+          "KTK-m37"
+        ],
+        "ranked": [
+          "KTK-m66",
+          "KTK-m37",
+          "SKUTER-m1",
+          "SKUTER-m16",
+          "SKUTER-m4",
+          "SKUTER-m5",
+          "SKUTER-gm4",
+          "SKUTER-m12"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.125,
+        "rr": 0.5,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 1.17
+      },
+      {
+        "id": "S03",
+        "expected": [
+          "KURS-m21"
+        ],
+        "ranked": [
+          "KURS-m21",
+          "KURS-m7",
+          "KURS-m20",
+          "KURS-m16",
+          "KURS-m28",
+          "KURS-m19",
+          "KURS-m39",
+          "KURS-m43"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.125,
+        "rr": 1.0,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.08
+      },
+      {
+        "id": "S09",
+        "expected": [
+          "MUAYENE-m14",
+          "MUAYENE-m8"
+        ],
+        "ranked": [
+          "KTK-m34",
+          "KTK-m35",
+          "MUAYENE-gm1",
+          "MUAYENE-m8",
+          "MUAYENE-m15",
+          "KTK-gm18",
+          "MUAYENE-m14",
+          "KTY-m67"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.25,
+        "rr": 0.25,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.09
+      },
+      {
+        "id": "S13",
+        "expected": [
+          "SKUTER-m16",
+          "SKUTER-m4"
+        ],
+        "ranked": [
+          "SKUTER-m5",
+          "SKUTER-m16",
+          "SKUTER-m11",
+          "SKUTER-m6",
+          "SKUTER-m4",
+          "SKUTER-m12",
+          "SKUTER-m1",
+          "SKUTER-gm4"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.25,
+        "rr": 0.5,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.09
+      },
+      {
+        "id": "S14",
+        "expected": [
+          "KTK-m118",
+          "KTK-m36",
+          "KTK-m48"
+        ],
+        "ranked": [
+          "KTK-m48",
+          "KTK-ekm17",
+          "KTY-ekm3",
+          "KTK-m118",
+          "KTY-m97",
+          "SAĞLIK-m6",
+          "SAĞLIK-m9",
+          "KTY-m168"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.6666666666666666,
+        "precision@5": 0.4,
+        "hit@8": 1.0,
+        "recall@8": 0.6666666666666666,
+        "precision@8": 0.25,
+        "rr": 1.0,
+        "candidate_recall@20": 0.6666666666666666,
+        "candidate_recall@30": 0.6666666666666666,
+        "retrieval_seconds": 0.1
+      },
+      {
+        "id": "S15",
+        "expected": [
+          "KTK-m51",
+          "KTY-m100",
+          "KTY-m101"
+        ],
+        "ranked": [
+          "KTK-m51",
+          "KTY-m101",
+          "KTK-m52",
+          "KTK-m50",
+          "KTY-m100",
+          "KTK-m56",
+          "KTK-m65",
+          "KTK-m17"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.6,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.375,
+        "rr": 1.0,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.08
+      },
+      {
+        "id": "S20",
+        "expected": [
+          "KTK-m45",
+          "KTY-m90",
+          "SAĞLIK-m4",
+          "SAĞLIK-m9"
+        ],
+        "ranked": [
+          "SAĞLIK-m9",
+          "SAĞLIK-m6",
+          "SAĞLIK-m8",
+          "KTY-cetvel4",
+          "SAĞLIK-m7",
+          "KTY-m90",
+          "KTK-m45",
+          "SAĞLIK-m4"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.25,
+        "precision@5": 0.2,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.5,
+        "rr": 1.0,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.08
+      },
+      {
+        "id": "S23",
+        "expected": [
+          "KTK-m48"
+        ],
+        "ranked": [
+          "KTK-m48",
+          "KTY-m97",
+          "KTK-m45",
+          "KTY-m102",
+          "KTY-ekm3",
+          "KTY-m90",
+          "KTK-m51",
+          "KTK-m67"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.125,
+        "rr": 1.0,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.13
+      },
+      {
+        "id": "S25",
+        "expected": [
+          "KTK-m36",
+          "KTK-m51",
+          "KTY-m100",
+          "KTY-m101"
+        ],
+        "ranked": [
+          "KTK-m51",
+          "KTY-m101",
+          "KTK-m73",
+          "KTY-m105",
+          "KTK-m60",
+          "KTK-m52",
+          "KTK-m72",
+          "KTK-ekm2"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "precision@5": 0.4,
+        "hit@8": 1.0,
+        "recall@8": 0.5,
+        "precision@8": 0.25,
+        "rr": 1.0,
+        "candidate_recall@20": 0.5,
+        "candidate_recall@30": 0.75,
+        "retrieval_seconds": 0.08
+      },
+      {
+        "id": "S28",
+        "expected": [
+          "KTK-m66",
+          "SKUTER-m5"
+        ],
+        "ranked": [
+          "KTY-m110",
+          "KTK-m58",
+          "KTK-m66",
+          "KTY-m136",
+          "SKUTER-m5",
+          "KTY-m120",
+          "KTK-m78",
+          "SKUTER-m22"
+        ],
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "precision@8": 0.25,
+        "rr": 0.3333333333333333,
+        "candidate_recall@20": 1.0,
+        "candidate_recall@30": 1.0,
+        "retrieval_seconds": 0.08
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "E4-bge-reranker-v2-m3-n20-k5",
+      "reranker": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "candidates": 20,
+      "k": 5,
+      "summary": {
+        "k": 5,
+        "article_recall@5": 0.858,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.36,
+        "mrr@5": 0.817,
+        "articles_found": "18/23",
+        "rerank_seconds_mean": 43.18,
+        "rerank_seconds_max": 48.43
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "SKUTER-m1"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 48.43
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KURS-m28",
+            "KURS-m43"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 48.0
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m19",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 48.15
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "SKUTER-m12",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTK-m66"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 1.0,
+          "rerank_seconds": 44.01
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "SAĞLIK-m9",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-ekm17"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 39.74
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m101",
+            "KTK-m51",
+            "KTY-m100",
+            "KTK-m50",
+            "KTK-m56"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 32.62
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m9",
+            "SAĞLIK-m4",
+            "SAĞLIK-m5",
+            "SAĞLIK-m7",
+            "KTK-m45"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 44.9
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "KTY-m97",
+            "KTK-m119",
+            "SAĞLIK-m9",
+            "KTK-m67"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 45.45
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m105",
+            "KTY-m101",
+            "KTK-m51",
+            "KTK-m72",
+            "KTK-m60"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "rr": 0.5,
+          "rerank_seconds": 40.82
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m112",
+            "SKUTER-m16",
+            "KTK-m66",
+            "SKUTER-m22",
+            "SKUTER-m5"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 39.7
+        }
+      ]
+    },
+    {
+      "name": "E4-bge-reranker-v2-m3-n20-k8",
+      "reranker": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "candidates": 20,
+      "k": 8,
+      "summary": {
+        "k": 8,
+        "article_recall@8": 0.892,
+        "article_recall@5": 0.858,
+        "hit_rate@8": 1.0,
+        "precision@8": 0.237,
+        "mrr@8": 0.817,
+        "articles_found": "19/23",
+        "rerank_seconds_mean": 43.18,
+        "rerank_seconds_max": 48.43
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "SKUTER-m1",
+            "KTK-m3",
+            "SKUTER-m12",
+            "SKUTER-m5"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 48.43
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KURS-m28",
+            "KURS-m43",
+            "KURS-m20",
+            "KURS-m19",
+            "KURS-m39"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 48.0
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m19",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35",
+            "KTY-m67",
+            "MUAYENE-m6",
+            "KTY-m68"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 48.15
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "SKUTER-m12",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m11",
+            "SKUTER-m6"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 1.0,
+          "rerank_seconds": 44.01
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "SAĞLIK-m9",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-ekm17",
+            "KTK-m118",
+            "KTY-m167",
+            "KTK-m119"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.6666666666666666,
+          "precision@8": 0.25,
+          "rr": 1.0,
+          "rerank_seconds": 39.74
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m101",
+            "KTK-m51",
+            "KTY-m100",
+            "KTK-m50",
+            "KTK-m56",
+            "KTK-m52",
+            "KTK-m65",
+            "KTK-m77"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 32.62
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m9",
+            "SAĞLIK-m4",
+            "SAĞLIK-m5",
+            "SAĞLIK-m7",
+            "KTK-m45",
+            "KTY-cetvel4",
+            "SAĞLIK-m6",
+            "KTK-ekm17"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 0.75,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 44.9
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "KTY-m97",
+            "KTK-m119",
+            "SAĞLIK-m9",
+            "KTK-m67",
+            "KTK-m46",
+            "KTK-ekm17",
+            "KTK-m51"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 45.45
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m105",
+            "KTY-m101",
+            "KTK-m51",
+            "KTK-m72",
+            "KTK-m60",
+            "KTK-m73",
+            "KTK-m65",
+            "KTK-m66"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 0.5,
+          "precision@8": 0.25,
+          "rr": 0.5,
+          "rerank_seconds": 40.82
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m112",
+            "SKUTER-m16",
+            "KTK-m66",
+            "SKUTER-m22",
+            "SKUTER-m5",
+            "KTY-m110",
+            "SKUTER-m17",
+            "KTY-m121"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 39.7
+        }
+      ]
+    },
+    {
+      "name": "E4-bge-reranker-v2-m3-n30-k5",
+      "reranker": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "candidates": 30,
+      "k": 5,
+      "summary": {
+        "k": 5,
+        "article_recall@5": 0.833,
+        "hit_rate@5": 1.0,
+        "precision@5": 0.36,
+        "mrr@5": 0.858,
+        "articles_found": "18/23",
+        "rerank_seconds_mean": 66.43,
+        "rerank_seconds_max": 72.16
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "KTK-m8"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 72.16
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTK-m125",
+            "KURS-m28"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 72.13
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m19",
+            "MUAYENE-m4",
+            "MUAYENE-m8",
+            "MUAYENE-m14"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 0.25,
+          "rerank_seconds": 71.07
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "SKUTER-m12",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTK-m66"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 1.0,
+          "rerank_seconds": 66.31
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "SAĞLIK-m9",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-ekm17"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 61.86
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m101",
+            "KTK-m51",
+            "KTY-m100",
+            "KTK-m50",
+            "KTK-m56"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 54.98
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m9",
+            "SAĞLIK-m4",
+            "SAĞLIK-m5",
+            "SAĞLIK-m7",
+            "KTK-m45"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 70.75
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "KTY-m97",
+            "KTK-m119",
+            "SAĞLIK-m9",
+            "SAĞLIK-m5"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 68.17
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m100",
+            "KTY-m105",
+            "KTY-m101",
+            "KTK-m51",
+            "KTK-m72"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 64.97
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m112",
+            "SKUTER-m16",
+            "KTK-m66",
+            "SKUTER-m22",
+            "KTK-m3"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 61.89
+        }
+      ]
+    },
+    {
+      "name": "E4-bge-reranker-v2-m3-n30-k8",
+      "reranker": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "candidates": 30,
+      "k": 8,
+      "summary": {
+        "k": 8,
+        "article_recall@8": 0.917,
+        "article_recall@5": 0.833,
+        "hit_rate@8": 1.0,
+        "precision@8": 0.25,
+        "mrr@8": 0.858,
+        "articles_found": "20/23",
+        "rerank_seconds_mean": 66.43,
+        "rerank_seconds_max": 72.16
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "KTK-m8",
+            "SKUTER-m1",
+            "KTK-m3",
+            "SKUTER-m12"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 72.16
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTK-m125",
+            "KURS-m28",
+            "KURS-m43",
+            "KURS-m20",
+            "KURS-m19"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 72.13
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m19",
+            "MUAYENE-m4",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35",
+            "KTY-m67",
+            "MUAYENE-m6"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.25,
+          "rerank_seconds": 71.07
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "SKUTER-m12",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m11",
+            "SKUTER-m6"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 1.0,
+          "rerank_seconds": 66.31
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "SAĞLIK-m9",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-ekm17",
+            "KTK-m118",
+            "KTY-m167",
+            "KTK-m119"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.6666666666666666,
+          "precision@8": 0.25,
+          "rr": 1.0,
+          "rerank_seconds": 61.86
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m101",
+            "KTK-m51",
+            "KTY-m100",
+            "KTK-m50",
+            "KTK-m56",
+            "KTK-m52",
+            "KTK-m49",
+            "KTK-m31"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 54.98
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m9",
+            "SAĞLIK-m4",
+            "SAĞLIK-m5",
+            "SAĞLIK-m7",
+            "KTK-m45",
+            "KTY-cetvel4",
+            "KTY-ek4",
+            "SAĞLIK-m6"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 0.75,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 70.75
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-m48",
+            "KTY-m97",
+            "KTK-m119",
+            "SAĞLIK-m9",
+            "SAĞLIK-m5",
+            "KTK-m26",
+            "KTK-m67",
+            "KTK-m46"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 68.17
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTY-m100",
+            "KTY-m105",
+            "KTY-m101",
+            "KTK-m51",
+            "KTK-m72",
+            "KTK-m60",
+            "KTK-m73",
+            "KTK-m65"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.75,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 0.75,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 64.97
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m112",
+            "SKUTER-m16",
+            "KTK-m66",
+            "SKUTER-m22",
+            "KTK-m3",
+            "SKUTER-m5",
+            "KTY-m110",
+            "SKUTER-m1"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 61.89
+        }
+      ]
+    },
+    {
+      "name": "E4-Qwen3-Reranker-0.6B-n20-k5",
+      "reranker": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "candidates": 20,
+      "k": 5,
+      "summary": {
+        "k": 5,
+        "article_recall@5": 0.733,
+        "hit_rate@5": 0.9,
+        "precision@5": 0.32,
+        "mrr@5": 0.642,
+        "articles_found": "16/23",
+        "rerank_seconds_mean": 77.93,
+        "rerank_seconds_max": 83.2
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m4",
+            "SKUTER-m16"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 83.2
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTY-m82",
+            "KURS-m39"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 78.99
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m6",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 78.75
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "KTK-m50",
+            "SKUTER-m1",
+            "KTK-m51",
+            "SKUTER-m10"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 78.21
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-ekm17",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-m48",
+            "KURS-m19"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "rr": 0.25,
+          "rerank_seconds": 78.18
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m51",
+            "KTY-m101",
+            "KTK-m50",
+            "KTY-m100",
+            "KTK-m56"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 67.74
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m4",
+            "KTK-m45",
+            "SAĞLIK-m9",
+            "KTY-m90",
+            "KURS-m45"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.8,
+          "rr": 1.0,
+          "rerank_seconds": 79.08
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTY-m102",
+            "KTK-m46",
+            "KTK-m48",
+            "KTK-m118",
+            "KTK-m67"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 79.69
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m62",
+            "KTY-m101",
+            "KTY-m105",
+            "KTK-m51",
+            "KTK-m48"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "rr": 0.5,
+          "rerank_seconds": 78.75
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m121",
+            "KTY-m112",
+            "KTK-m58",
+            "KTY-m124",
+            "KTY-m96"
+          ],
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "rr": 0.0,
+          "rerank_seconds": 76.73
+        }
+      ]
+    },
+    {
+      "name": "E4-Qwen3-Reranker-0.6B-n20-k8",
+      "reranker": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "candidates": 20,
+      "k": 8,
+      "summary": {
+        "k": 8,
+        "article_recall@8": 0.733,
+        "article_recall@5": 0.733,
+        "hit_rate@8": 0.9,
+        "precision@8": 0.2,
+        "mrr@8": 0.642,
+        "articles_found": "16/23",
+        "rerank_seconds_mean": 77.93,
+        "rerank_seconds_max": 83.2
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTY-m76",
+            "SKUTER-gm4"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 83.2
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTY-m82",
+            "KURS-m39",
+            "KURS-m28",
+            "KURS-m23",
+            "KURS-m20"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 78.99
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m6",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35",
+            "KTK-gm18",
+            "MUAYENE-m19",
+            "MUAYENE-m15"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 78.75
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "KTK-m50",
+            "SKUTER-m1",
+            "KTK-m51",
+            "SKUTER-m10",
+            "KTY-m100",
+            "SKUTER-m5",
+            "KTY-m108"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.5,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 78.21
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-ekm17",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-m48",
+            "KURS-m19",
+            "SAĞLIK-m9",
+            "KTY-m88",
+            "KTY-m168"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.3333333333333333,
+          "precision@8": 0.125,
+          "rr": 0.25,
+          "rerank_seconds": 78.18
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m51",
+            "KTY-m101",
+            "KTK-m50",
+            "KTY-m100",
+            "KTK-m56",
+            "KTK-m118",
+            "KTK-m74",
+            "KTK-m16"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 67.74
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m4",
+            "KTK-m45",
+            "SAĞLIK-m9",
+            "KTY-m90",
+            "KURS-m45",
+            "KURS-m38",
+            "SAĞLIK-m6",
+            "KTK-ekm17"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.8,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.5,
+          "rr": 1.0,
+          "rerank_seconds": 79.08
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTY-m102",
+            "KTK-m46",
+            "KTK-m48",
+            "KTK-m118",
+            "KTK-m67",
+            "KTK-m53",
+            "KTK-m44",
+            "KTY-m97"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 79.69
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m62",
+            "KTY-m101",
+            "KTY-m105",
+            "KTK-m51",
+            "KTK-m48",
+            "KTK-m26",
+            "KTK-m60",
+            "KTK-m61"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 0.5,
+          "precision@8": 0.25,
+          "rr": 0.5,
+          "rerank_seconds": 78.75
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m121",
+            "KTY-m112",
+            "KTK-m58",
+            "KTY-m124",
+            "KTY-m96",
+            "KTY-m110",
+            "KTY-m136",
+            "KTY-m122"
+          ],
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@8": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "rr": 0.0,
+          "rerank_seconds": 76.73
+        }
+      ]
+    },
+    {
+      "name": "E4-Qwen3-Reranker-0.6B-n30-k5",
+      "reranker": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "candidates": 30,
+      "k": 5,
+      "summary": {
+        "k": 5,
+        "article_recall@5": 0.708,
+        "hit_rate@5": 0.9,
+        "precision@5": 0.3,
+        "mrr@5": 0.642,
+        "articles_found": "15/23",
+        "rerank_seconds_mean": 117.64,
+        "rerank_seconds_max": 123.54
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m4",
+            "SKUTER-m16"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 123.54
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTY-m82",
+            "KURS-m46A"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 118.18
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m6",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 121.09
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "KTK-m50",
+            "SKUTER-m1",
+            "KTK-m51",
+            "SKUTER-m10"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "rr": 1.0,
+          "rerank_seconds": 117.74
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-ekm17",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-m48",
+            "KTY-m87"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "rr": 0.25,
+          "rerank_seconds": 117.19
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m51",
+            "KTY-m101",
+            "KTK-m50",
+            "KTY-m100",
+            "KTK-m56"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "rr": 1.0,
+          "rerank_seconds": 106.98
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m4",
+            "KTK-m45",
+            "SAĞLIK-m9",
+            "KTY-m90",
+            "KURS-m45"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.8,
+          "rr": 1.0,
+          "rerank_seconds": 118.15
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTY-m102",
+            "KTK-m46",
+            "KTK-m48",
+            "KTK-m118",
+            "KTK-m67"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 119.86
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m62",
+            "KTY-m101",
+            "KTK-m47",
+            "KTY-m97",
+            "KTK-m74"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.25,
+          "precision@5": 0.2,
+          "rr": 0.5,
+          "rerank_seconds": 117.37
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m121",
+            "KTY-m112",
+            "KTY-m119",
+            "KTK-m58",
+            "KTY-m124"
+          ],
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "rr": 0.0,
+          "rerank_seconds": 116.26
+        }
+      ]
+    },
+    {
+      "name": "E4-Qwen3-Reranker-0.6B-n30-k8",
+      "reranker": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "candidates": 30,
+      "k": 8,
+      "summary": {
+        "k": 8,
+        "article_recall@8": 0.733,
+        "article_recall@5": 0.708,
+        "hit_rate@8": 0.9,
+        "precision@8": 0.2,
+        "mrr@8": 0.642,
+        "articles_found": "16/23",
+        "rerank_seconds_mean": 117.64,
+        "rerank_seconds_max": 123.54
+      },
+      "rows": [
+        {
+          "id": "S01",
+          "expected": [
+            "KTK-m37"
+          ],
+          "ranked": [
+            "KTK-m37",
+            "KTK-m66",
+            "SKUTER-m1",
+            "SKUTER-m4",
+            "SKUTER-m16",
+            "SKUTER-m5",
+            "KTY-m76",
+            "SKUTER-gm4"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 123.54
+        },
+        {
+          "id": "S03",
+          "expected": [
+            "KURS-m21"
+          ],
+          "ranked": [
+            "KURS-m21",
+            "KURS-m16",
+            "KURS-m7",
+            "KTY-m82",
+            "KURS-m46A",
+            "KTK-m125",
+            "KURS-m39",
+            "KURS-m28"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 118.18
+        },
+        {
+          "id": "S09",
+          "expected": [
+            "MUAYENE-m14",
+            "MUAYENE-m8"
+          ],
+          "ranked": [
+            "KTK-m34",
+            "MUAYENE-m6",
+            "MUAYENE-m8",
+            "MUAYENE-m14",
+            "KTK-m35",
+            "KTK-gm18",
+            "MUAYENE-m19",
+            "MUAYENE-m4"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.25,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 121.09
+        },
+        {
+          "id": "S13",
+          "expected": [
+            "SKUTER-m16",
+            "SKUTER-m4"
+          ],
+          "ranked": [
+            "SKUTER-m4",
+            "KTK-m50",
+            "SKUTER-m1",
+            "KTK-m51",
+            "SKUTER-m10",
+            "KTY-m100",
+            "SKUTER-m5",
+            "KTY-m108"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.5,
+          "precision@8": 0.125,
+          "rr": 1.0,
+          "rerank_seconds": 117.74
+        },
+        {
+          "id": "S14",
+          "expected": [
+            "KTK-m118",
+            "KTK-m36",
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTK-ekm17",
+            "KTY-m97",
+            "KTY-ekm3",
+            "KTK-m48",
+            "KTY-m87",
+            "KURS-m19",
+            "SAĞLIK-m9",
+            "KTY-m88"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.3333333333333333,
+          "precision@8": 0.125,
+          "rr": 0.25,
+          "rerank_seconds": 117.19
+        },
+        {
+          "id": "S15",
+          "expected": [
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m51",
+            "KTY-m101",
+            "KTK-m50",
+            "KTY-m100",
+            "KTK-m56",
+            "KTK-m118",
+            "KTK-m74",
+            "KTK-m16"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.375,
+          "rr": 1.0,
+          "rerank_seconds": 106.98
+        },
+        {
+          "id": "S20",
+          "expected": [
+            "KTK-m45",
+            "KTY-m90",
+            "SAĞLIK-m4",
+            "SAĞLIK-m9"
+          ],
+          "ranked": [
+            "SAĞLIK-m4",
+            "KTK-m45",
+            "SAĞLIK-m9",
+            "KTY-m90",
+            "KURS-m45",
+            "KURS-m38",
+            "SAĞLIK-m6",
+            "KTK-ekm17"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.8,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.5,
+          "rr": 1.0,
+          "rerank_seconds": 118.15
+        },
+        {
+          "id": "S23",
+          "expected": [
+            "KTK-m48"
+          ],
+          "ranked": [
+            "KTY-m102",
+            "KTK-m46",
+            "KTK-m48",
+            "KTK-m118",
+            "KTK-m67",
+            "KTY-m106",
+            "SAĞLIK-m5",
+            "KTY-m167"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 1.0,
+          "precision@8": 0.125,
+          "rr": 0.3333333333333333,
+          "rerank_seconds": 119.86
+        },
+        {
+          "id": "S25",
+          "expected": [
+            "KTK-m36",
+            "KTK-m51",
+            "KTY-m100",
+            "KTY-m101"
+          ],
+          "ranked": [
+            "KTK-m62",
+            "KTY-m101",
+            "KTK-m47",
+            "KTY-m97",
+            "KTK-m74",
+            "KTY-m105",
+            "KTK-m51",
+            "KTK-m48"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 0.25,
+          "precision@5": 0.2,
+          "hit@8": 1.0,
+          "recall@8": 0.5,
+          "precision@8": 0.25,
+          "rr": 0.5,
+          "rerank_seconds": 117.37
+        },
+        {
+          "id": "S28",
+          "expected": [
+            "KTK-m66",
+            "SKUTER-m5"
+          ],
+          "ranked": [
+            "KTY-m121",
+            "KTY-m112",
+            "KTY-m119",
+            "KTK-m58",
+            "KTY-m124",
+            "KTY-m96",
+            "KTY-m110",
+            "KTK-m61"
+          ],
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@8": 0.0,
+          "recall@8": 0.0,
+          "precision@8": 0.0,
+          "rr": 0.0,
+          "rerank_seconds": 116.26
+        }
+      ]
+    }
+  ],
+  "best_k5": "E4-bge-reranker-v2-m3-n20-k5",
+  "adopted": null
+}
