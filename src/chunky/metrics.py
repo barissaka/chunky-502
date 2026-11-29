@@ -81,3 +81,45 @@ def mean_over_questions(rows, key):
     """
     values = [r[key] for r in rows]
     return round(sum(values) / len(values), 3) if values else 0.0
+
+
+# CHUNKY-226 (US-12): number words the legal texts and the model use for small numbers (e.g. "altı ay", "otuz gün").
+_NUMBER_WORDS = {"2": "iki", "3": "üç", "4": "dört", "5": "beş", "6": "altı", "10": "on", "14": "on dört",
+                 "15": "on beş", "20": "yirmi", "30": "otuz", "60": "altmış", "90": "doksan"}
+
+
+def _normalise_numbers(text):
+    """Write numbers in one form: no thousands separators ("25.000", "25 000" -> "25000"), decimal point ("0,50" -> "0.50").
+
+    The model also separates thousands with a space, a no-break space or a narrow no-break space.
+    """
+    text = re.sub(r"(?<=\d)[.\u0020\u00a0\u2009\u202f](?=\d{3}(?!\d))", "", text or "")
+    return re.sub(r"(?<=\d),(?=\d)", ".", text)
+
+
+def key_number_recall(text, keys):
+    """Share of the expected key numbers that appear in an answer (CHUNKY-226, experiment E6).
+
+    A number counts if it appears as a whole number ("2000" does not match "12000") or, for the small
+    numbers in _NUMBER_WORDS, as a Turkish word ("altı ay").
+
+    Args:
+        text (str | None): the answer.
+        keys (str | list[str]): the "Key numbers" column of a development set ("120; 10") or a list.
+
+    Returns:
+        float | None: found keys / all keys, or None if there are no keys.
+    """
+    if isinstance(keys, str):
+        keys = [k.strip() for k in keys.split(";")]
+    keys = [_normalise_numbers(k) for k in keys if k]
+    if not keys:
+        return None
+    norm = _normalise_numbers(text)
+    lowered = norm.lower()
+    found = 0
+    for k in keys:
+        digits = re.search(rf"(?<![\d.]){re.escape(k)}(?![\d]|\.\d)", norm)
+        word = k in _NUMBER_WORDS and re.search(rf"(?<!\w){_NUMBER_WORDS[k]}(?!\w)", lowered)
+        found += bool(digits or word)
+    return found / len(keys)

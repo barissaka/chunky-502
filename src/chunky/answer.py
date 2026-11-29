@@ -5,6 +5,10 @@ Usage (from a notebook or script):
     embedder = Embedder(cfg["embedding"]["model"], cfg["embedding"]["revision"], cfg["embedding"]["max_tokens"])
     index = load_index()
     result = answer("Şehir içinde hız sınırı nedir?", embedder, index, cfg)
+    # a later turn of the same session (CHUNKY-226, US-12): pass the earlier messages
+    result = answer("Otomobil", embedder, index, cfg, history=[
+        {"role": "user", "content": "Otoyolda 130 ile gidiyordum, ceza alır mıyım?"},
+        {"role": "assistant", "content": "Netleştirmem gereken bir nokta var: ..."}])
 
 Authentication: Application Default Credentials (run `gcloud auth application-default login` once).
 """
@@ -16,6 +20,7 @@ import google.auth
 import google.auth.transport.requests
 import requests
 
+from chunky.clarify import history_messages, is_clarifying, retrieval_query  # CHUNKY-226 (US-12)
 from chunky.guard import DECLINE_REPLY, has_advice_notice, is_decline  # added: barissaka, CHUNKY-130 (US-06)
 from chunky.index import ROOT, search
 from chunky.refs import build_reference_map, expand_hits, hub_articles  # CHUNKY-179 (E5)
@@ -96,16 +101,34 @@ def expand_by_references(hits, index, ret):
                        max_chars=ret.get("expand_max_chars"), per_hit=ret.get("expand_per_hit"), skip=skip)
 
 
-def answer(question, embedder, index, cfg):
+def answer(question, embedder, index, cfg, history=None):
+    """Answer one turn of a session: retrieval, one LLM call, decline path and citation check.
+
+    Args:
+        question (str): the user's question or reply in this turn.
+        embedder (Embedder): the embedding model.
+        index (tuple): the loaded index (dense, sparse, payload) from index.load_index.
+        cfg (dict): config/rag.yaml; uses the `retrieval` and `generation` sections.
+        history (list[dict] | None): earlier messages of the session, oldest first, each with "role"
+            ("user" or "assistant") and "content" (CHUNKY-226, US-12). None or [] for the first turn.
+
+    Returns:
+        dict: the answer, its citations and the run details (see the keys below).
+    """
     start = time.time()
     ret, gen = cfg["retrieval"], cfg["generation"]
-    hits = search(question, embedder, index, k=ret["top_k"], sparse_weight=ret["sparse_weight"])
+    # CHUNKY-226 (US-12, AD-11): a later turn is searched together with the user's previous question(s),
+    # and the last turn(s) of the session are passed to the model. retrieval.history_questions = 0 turns this off.
+    n_history = ret.get("history_questions", 1)
+    query = retrieval_query(question, history, n_history)
+    hits = search(query, embedder, index, k=ret["top_k"], sparse_weight=ret["sparse_weight"])
     added = []
     if ret.get("expand_refs"):  # CHUNKY-179 (E5): also give the model the articles the retrieved ones refer to
         hits, added = expand_by_references(hits, index, ret)
     system_prompt = (ROOT / "prompts" / f"{gen['prompt']}.txt").read_text(encoding="utf-8")
     messages = [
         {"role": "system", "content": system_prompt},
+        *history_messages(history, n_history),  # CHUNKY-226 (US-12): earlier turn(s) of the session
         {"role": "user", "content": f"Articles:\n\n{format_context(hits)}\n\nQuestion: {question}"},
     ]
     text, usage = call_llm(messages, gen)
@@ -124,6 +147,8 @@ def answer(question, embedder, index, cfg):
     return {
         "question": question,
         "answer": text,
+        "retrieval_query": query,  # CHUNKY-226 (US-12). The question joined with the previous one(s), if any
+        "clarifying": is_clarifying(text),  # CHUNKY-226 (US-12). True = the reply is one clarifying question
         "declined": declined,  # added: barissaka, CHUNKY-130 (US-06). True = the answer is the fixed out-of-scope reply
         "advice_notice": has_advice_notice(text),  # added: barissaka, CHUNKY-130 (US-06). True = the answer ends with the no-advice notice
         "sources": [citation_label(retrieved[i]) for i in cited if i in retrieved],
@@ -137,4 +162,4 @@ def answer(question, embedder, index, cfg):
         "llm_attempts": usage.get("llm_attempts"),  # added: barissaka, CHUNKY-191 (US-11). 2 = the first model call got no reply in time and was sent again
         "input_tokens": usage.get("prompt_tokens"),
         "output_tokens": usage.get("completion_tokens"),  # includes the model's reasoning tokens, if any
-    }
+    }
