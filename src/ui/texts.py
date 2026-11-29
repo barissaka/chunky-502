@@ -65,7 +65,10 @@ T = {
         "out_of_scope": "Bu soru trafik mevzuatının kapsamı dışında görünüyor. Asistan yalnızca Karayolları Trafik Kanunu ve ilgili yönetmelikler hakkında cevap verir.",
         "injection": "Bu girdi bir soru olarak işlenemedi.",
         "empty_or_invalid": "Lütfen trafik mevzuatıyla ilgili bir soru yazın.",
-        "not_in_corpus": "Elimdeki mevzuat metinlerinde bu sorunun cevabı yok.",
+        # changed: barissaka, CHUNKY-130 (US-06). was: "Elimdeki mevzuat metinlerinde bu sorunun cevabı yok."
+        # Must stay word for word the same as DECLINE_REPLY in src/chunky/guard.py (checked by tests/test_guard.py),
+        # so that local mode and API mode show one decline sentence.
+        "not_in_corpus": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.",
         "default": "Bu soruya cevap verilemedi.",
     },
 

@@ -13,6 +13,7 @@ itself declines the right questions is measured in notebooks/06_decline_check.ip
 Run from the repository root:  python -m pytest
 """
 
+import importlib.util  # added: barissaka, CHUNKY-130 (review of PR #30)
 from pathlib import Path
 
 import pytest
@@ -120,3 +121,15 @@ def test_prompt_in_use_contains_the_advice_notice():
     """The same for the no-advice notice."""
     name, text = _prompt_in_use()
     assert ADVICE_NOTICE in text, f"prompts/{name}.txt does not contain ADVICE_NOTICE word for word"
+
+
+# --- added: barissaka, CHUNKY-130 (US-06), review of PR #30 ----------------------------
+def test_interface_refusal_text_equals_the_decline_reply():
+    """In API mode the interface shows its own text for the reason "not_in_corpus"; it must be the same sentence."""
+    spec = importlib.util.spec_from_file_location("chunky_ui_texts", ROOT / "src" / "ui" / "texts.py")
+    texts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(texts)
+    assert texts.T["refusal"]["not_in_corpus"] == DECLINE_REPLY, (
+        'src/ui/texts.py: T["refusal"]["not_in_corpus"] differs from DECLINE_REPLY in src/chunky/guard.py'
+    )
+# --- end of addition: barissaka, CHUNKY-130 ---
