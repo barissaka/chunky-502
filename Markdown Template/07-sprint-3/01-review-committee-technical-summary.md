@@ -11,15 +11,15 @@
 
 | Team | Sprint | Last updated |
 |---|---|---|
-| Chunky | Sprint 3 (draft: completed after the formal run D8 and US-12) | 2026-11-29 |
+| Chunky | Sprint 3 (draft: completed after the formal run D8) | 2026-11-29 |
 
 ## 1. Summary
 
 <!-- In 3 to 5 sentences: what you tried this sprint, the main result compared with the baseline and the target, and what you will do next. -->
 
-This sprint we tried two ways to get the supporting articles of multi-article questions to the model, with every run tracked in W&B. A reranker on the hybrid-retrieval candidates (E4) ordered them better but kept fewer supporting articles than the baseline with 8 articles and added 43–118 s per question on the laptop CPU, so it was not adopted. Adding the articles that the retrieved articles refer to by number (one-hop reference expansion, E5) recovered two of the three articles the baseline missed (22 of 23 against 20) and raised citation recall from 0.70 to 0.79 ± 0.03 and citation precision from 0.70 to 0.76 ± 0.06, for about 20% more input tokens and no change in response time; it is now on in `config/rag.yaml`. All numbers are from the 10 development questions, on which the settings were tuned; the Objective 2 targets are checked on the 30 fixed test questions in the formal run D8 (CHUNKY-180), after the clarifying-question behaviour of US-12 is built.
+This sprint we tried two ways to get the supporting articles of multi-article questions to the model, with every run tracked in W&B. A reranker on the hybrid-retrieval candidates (E4) ordered them better but kept fewer supporting articles than the baseline with 8 articles and added 43–118 s per question on the laptop CPU, so it was not adopted. Adding the articles that the retrieved articles refer to by number (one-hop reference expansion, E5) recovered two of the three articles the baseline missed (22 of 23 against 20) and raised citation recall from 0.70 to 0.79 ± 0.03 and citation precision from 0.70 to 0.76 ± 0.06, for about 20% more input tokens and no change in response time; it is now on in `config/rag.yaml`. For US-12 we compared three answer prompts on 12 development cases with a missing detail (E6): `answer_v5` asks a clarifying question when it should and rarely otherwise (ask precision 0.92, recall 1.00), never asks twice, and its answers contain the expected numbers and citations more often than `answer_v3`'s; a check on the US-06 development sets showed that out-of-scope questions are still all declined, so it is now the product prompt. All numbers are from development questions, on which the settings were tuned; the Objective 2 targets are checked on the 30 fixed test questions in the formal run D8 (CHUNKY-180).
 
-**Decisions this sprint:** [AD-05](../11-system-architecture-design-document.md#ad-05-reranker--none-in-the-baseline-chosen-in-the-retrieval-spike) (no reranker, updated with E4), [AD-15](../11-system-architecture-design-document.md#ad-15-reference-expansion--add-the-articles-the-retrieved-articles-refer-to-one-hop) (one-hop reference expansion, E5).
+**Decisions this sprint:** [AD-05](../11-system-architecture-design-document.md#ad-05-reranker--none-in-the-baseline-chosen-in-the-retrieval-spike) (no reranker, updated with E4), [AD-15](../11-system-architecture-design-document.md#ad-15-reference-expansion--add-the-articles-the-retrieved-articles-refer-to-one-hop) (one-hop reference expansion, E5), prompt `answer_v5` for the clarify-or-answer rule of [AD-11](../11-system-architecture-design-document.md#ad-11-follow-up-questions-and-clarification) (E6).
 
 ## 2. Metrics
 
@@ -71,9 +71,19 @@ E4's context tokens were not measured (null). E3, the long-context baseline, has
 
 The longest answer was 8.7 ± 0.5 s with expansion; one baseline answer took 135 s because of a stalled model call (about 3 in 100 calls, measured in CHUNKY-191), so no configuration difference in time is claimed. The median response time is much lower than the 26.6 s measured for E1 on 14/11 (and close to the 5–11 s measured on 24/11 in CHUNKY-191); the cause, most likely the provider's load, was not investigated. Answer correctness (the `eval.py` judge) was not measured this sprint; it is part of D8.
 
+**Clarification** ([E6](../12-experiment-cards/E6-clarifying-question.md); evaluation set `docs/eval/dev-clarify-v1.csv`, 12 development cases written for US-12, so not comparable with the tables above; decision run 5, mean ± std over 3 repeats):
+
+| Prompt | Action accuracy | Ask precision | Ask recall | Second questions after a reply | Key-number recall | Citation recall | Cost per run of 12 cases (USD) | Repeats (n) |
+|---|---|---|---|---|---|---|---|---|
+| `answer_v3` (baseline) | 0.33 ± 0.00 | 0.00 | 0.00 | **0** | 0.85 ± 0.05 | 0.83 ± 0.02 | **0.015** | 3 |
+| `answer_v4` | 0.67 ± 0.00 | 0.53 ± 0.05 | 0.78 ± 0.16 | **0** | 0.78 ± 0.04 | 0.75 ± 0.03 | 0.017 | 3 |
+| `answer_v5` (adopted) | **0.83 ± 0.07** | **0.92 ± 0.12** | **1.00 ± 0.00** | **0** | **0.92 ± 0.03** | **0.89 ± 0.04** | 0.018 | 3 |
+
+`answer_v4` (without the named usual values) asked too often. On the US-06 development sets, `answer_v5` declined all out-of-scope questions, turned none into a clarifying question and added the no-advice notice as often as `answer_v3` or more; the notice itself is unstable for both prompts (raised with the US-06 owner). W&B runs and the breakdown by case are in the card.
+
 **Objective 2 levels:** not checked yet. They are measured on the 30 fixed test questions in D8 (CHUNKY-180), with the best configuration below.
 
-**Best configuration:** hybrid retrieval with bge-m3 (`sparse_weight` 0.3, top 8), one-hop reference expansion (`expand_refs: true`, `expand_per_hit: 1`, `expand_hub_min: 10`, `expand_max_chars: 10000`), no reranker, gpt-oss-120b, prompt `answer_v3`; runs [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) (retrieval) and the three E5 answer runs above. `config/rag.yaml` uses it since 29/11/2026.
+**Best configuration:** hybrid retrieval with bge-m3 (`sparse_weight` 0.3, top 8), one-hop reference expansion (`expand_refs: true`, `expand_per_hit: 1`, `expand_hub_min: 10`, `expand_max_chars: 10000`), no reranker, gpt-oss-120b, prompt `answer_v5` with the last turn of the session (`history_questions: 1`); runs [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) (retrieval), the three E5 answer runs above and the `answer_v5` runs of E6. `config/rag.yaml` uses it since 29/11/2026.
 
 ## 4. User story test results
 
@@ -84,7 +94,7 @@ Each story owner runs the tests of their story and adds its row here before the 
 | Story | Result | Note |
 |---|---|---|
 | US-02 Get a correct answer with its sources ([CHUNKY-129](https://chunky-502.atlassian.net/browse/CHUNKY-129)) | not tested yet | Multi-article retrieval improved by E5 (CHUNKY-179). Correctness and supported references are measured in D8; the quoted provision under each reference is not shown in the interface yet. |
-| US-12 Ask for a missing detail ([CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223)) | not built yet | Prompt `answer_v4` and the clarifying-question turn are in progress (CHUNKY-225, CHUNKY-226). |
+| US-12 Ask for a missing detail ([CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223)) | built, not tested yet | Prompt `answer_v5` (CHUNKY-225) and the clarifying-question turn with the session history and option buttons (CHUNKY-226) are in the product configuration; development results in E6. TC-12-1 to TC-12-6 to be run by the story owner. |
 
 ## Checklist before submitting
 

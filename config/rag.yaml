@@ -18,10 +18,11 @@ retrieval:
   expand_per_hit: 1          # each retrieved article adds at most its first reference
   expand_hub_min: 10         # skip articles referred to by 10 or more articles (KTK-m6, KTK-m35)
   expand_max_chars: 10000    # never add an article longer than this many characters
+  history_questions: 1       # later turns are searched with the previous question joined (AD-11); 0 = off. CHUNKY-226
 generation:
   project: di502-rag-chatbot
   location: us-central1
   model: openai/gpt-oss-120b-maas   # open model (Apache-2.0) served by Vertex AI as a managed API (MaaS)
   temperature: 0             # stable answers for evaluation
   thinking: null             # decided by experiment D8
-  prompt: answer_v3          # prompts/answer_v3.txt. changed: barissaka, CHUNKY-130 (US-06). was: answer_v1
+  prompt: answer_v5          # prompts/answer_v5.txt: clarify-or-answer rule of US-12; adopted in E6 (29/11/2026), CHUNKY-226. was: answer_v3 (CHUNKY-130)

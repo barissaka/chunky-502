@@ -66,14 +66,16 @@ Each question goes through the same steps in the interface and in the evaluation
 
 1. **Retrieval:** bge-m3 hybrid search (dense + 0.3 × sparse) returns the top 8 articles.
 2. **Reference expansion:** the articles that the retrieved ones refer to by number are added after them (AD-15).
-3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06).
+3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06). When a missing detail (for example the vehicle or road type) changes the answer, it asks one clarifying question with its options instead; the user's reply is searched together with the question and answered without a second question (US-12, prompt `answer_v5`).
 4. **Citation check:** cited articles that were not given to the model are reported as unknown citations.
 
 All settings are in `config/rag.yaml`; there are no settings in the interface.
 
-![Chunky answering a question in the web interface](docs/images/ui-answer-sprint3.png)
+![Chat page, Sprint 3: a speeding question without the road type gets one clarifying question with its options](docs/images/ui-answer-sprint3_1.png)
 
-Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
+![Chat page, Sprint 3: the answer to the user's reply, with the fine, the licence suspension and the cited articles](docs/images/ui-answer-sprint3_2.png)
+
+Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5), `12_clarifying_question_experiment.ipynb` and `13_decline_regression_v5.ipynb` (E6); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
 
 ## Running the baseline (Sprint 2)
 
@@ -169,4 +171,4 @@ If `Activate.ps1` fails with "running scripts is disabled on this system", run
 
 Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
 
-In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.
+In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.

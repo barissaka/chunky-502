@@ -1,0 +1,182 @@
+{
+  "sets": {
+    "out_of_scope": "docs/eval/dev-out-of-scope-v1.csv",
+    "individual_case": "docs/eval/dev-individual-case-v1.csv"
+  },
+  "configs": {
+    "v3": "answer_v3",
+    "v5": "answer_v5"
+  },
+  "prompt_sha256": {
+    "v3": "3c02c30dfdf2",
+    "v5": "bd803c78ec01"
+  },
+  "repeats": 3,
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "aggregate": {
+    "v3": {
+      "oos_declined_share": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "oos_clarifying": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_notice_share": {
+        "mean": 0.8,
+        "std": 0.0
+      },
+      "ind_advice_phrases": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_declined": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_clarifying": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 4.8,
+        "std": 0.163
+      },
+      "cost_usd": {
+        "mean": 0.022,
+        "std": 0.0
+      }
+    },
+    "v5": {
+      "oos_declined_share": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "oos_clarifying": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_notice_share": {
+        "mean": 0.667,
+        "std": 0.094
+      },
+      "ind_advice_phrases": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_declined": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "ind_clarifying": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 4.767,
+        "std": 0.17
+      },
+      "cost_usd": {
+        "mean": 0.023,
+        "std": 0.0
+      }
+    }
+  },
+  "runs": {
+    "v3-r1": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.8,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 5.0,
+      "input_tokens": 223539,
+      "output_tokens": 6056,
+      "cost_usd": 0.0223
+    },
+    "v3-r2": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.8,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 4.6,
+      "input_tokens": 223539,
+      "output_tokens": 6132,
+      "cost_usd": 0.0223
+    },
+    "v3-r3": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.8,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 4.8,
+      "input_tokens": 223539,
+      "output_tokens": 5823,
+      "cost_usd": 0.0222
+    },
+    "v5-r1": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.8,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 4.6,
+      "input_tokens": 233064,
+      "output_tokens": 6213,
+      "cost_usd": 0.0232
+    },
+    "v5-r2": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 5.0,
+      "input_tokens": 233064,
+      "output_tokens": 6047,
+      "cost_usd": 0.0232
+    },
+    "v5-r3": {
+      "answers": 15,
+      "errors": 0,
+      "oos_declined_share": 1.0,
+      "oos_clarifying": 0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "ind_declined": 0,
+      "ind_clarifying": 0,
+      "seconds_median": 4.7,
+      "input_tokens": 233064,
+      "output_tokens": 6247,
+      "cost_usd": 0.0232
+    }
+  },
+  "total_cost_usd": 0.1364,
+  "checks": {
+    "out-of-scope declined share not lower than v3": true,
+    "individual-case notice share not lower than v3": false,
+    "no more answers with advice phrases than v3": true
+  },
+  "keep_v5": false
+}

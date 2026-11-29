@@ -75,6 +75,7 @@ class UIError(Exception):
 # ----------------------------------------------------------------------------- local mode: the team pipeline
 if not API_MODE:
     from chunky.answer import answer as chunky_answer
+    from chunky.clarify import clarifying_options  # CHUNKY-226 (US-12)
     from chunky.index import ROOT as REPO_ROOT
     from chunky.index import Embedder, load_config, load_index
 
@@ -136,7 +137,7 @@ def _local_error(e: Exception) -> str:
     return T["err_generic"].format(code=type(e).__name__)
 
 
-def answer_local(question: str) -> dict:
+def answer_local(question: str, history: list[dict] | None = None) -> dict:
     """Answer a question with the team pipeline and shape the result for the page.
 
     Calls ``chunky.answer.answer`` with the settings of ``config/rag.yaml`` and converts its
@@ -146,6 +147,8 @@ def answer_local(question: str) -> dict:
     Args:
         question: the user's question, already stripped and cut to
             ``MAX_QUESTION_CHARS``.
+        history: earlier messages of this chat, oldest first, as ``role``/``content``
+            pairs (CHUNKY-226, US-12); ``None`` for the first question.
 
     Returns:
         dict: ``request_id``, ``question``, ``answer``, ``refused`` and ``refusal_reason``
@@ -162,7 +165,7 @@ def answer_local(question: str) -> dict:
     gen, ret = CFG["generation"], CFG["retrieval"]
     with st.spinner(T["spinner_answering"]):
         try:
-            r = chunky_answer(question, embedder, index, CFG)
+            r = chunky_answer(question, embedder, index, CFG, history=history)  # changed: CHUNKY-226 (US-12). was: no history
         except Exception as e:
             raise UIError(_local_error(e))
     text = (r["answer"] or "").strip()
@@ -188,6 +191,7 @@ def answer_local(question: str) -> dict:
         "answer": text or T["empty_answer"],
         "refused": declined or not text,  # changed: barissaka, CHUNKY-130 (US-06). was: not text
         "refusal_reason": "not_in_corpus" if declined else (None if text else "empty_or_invalid"),  # changed: barissaka, CHUNKY-130 (US-06). was: None if text else "empty_or_invalid"
+        "clarifying": bool(r.get("clarifying")),  # added: CHUNKY-226 (US-12). True = the reply is one clarifying question
         "advice_notice": bool(r.get("advice_notice")),  # added: barissaka, CHUNKY-130 (US-06). True = answer ends with the no-advice notice
         "sources": sources,
         "unknown_citations": r.get("unknown_citations", []),
@@ -427,6 +431,22 @@ with col_new:
                  disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         st.session_state.messages = []
         st.rerun()
+# --- added: CHUNKY-226 (US-12), session history for follow-ups and clarifying questions ---
+def session_history(messages: list[dict]) -> list[dict]:
+    """Return the earlier messages of the chat in the form ``chunky.answer.answer`` takes.
+
+    Args:
+        messages: ``st.session_state.messages`` without the question being answered now.
+
+    Returns:
+        list[dict]: ``role``/``content`` pairs, oldest first. Assistant messages without a result
+        (errors) are left out, so their questions are not taken as answered turns.
+    """
+    return [{"role": m["role"], "content": m["content"]} for m in messages
+            if m["role"] == "user" or m.get("result")]
+# --- end of addition: CHUNKY-226 ---
+
+
 cols = st.columns(len(T["examples"]))
 clicked = None
 for c, ex in zip(cols, T["examples"]):
@@ -438,6 +458,11 @@ for m in st.session_state.messages:
         show_answer(st, m["content"], m.get("result"))  # changed: barissaka, CHUNKY-130 (US-06). was: st.markdown(m["content"])
         if m["role"] == "assistant" and m.get("result"):
             render_sources(m["result"])
+            # added: CHUNKY-226 (US-12). The options of the last clarifying question are buttons that send the option.
+            if m is st.session_state.messages[-1] and m["result"].get("clarifying") and not API_MODE:
+                for i, option in enumerate(clarifying_options(m["content"])):
+                    if st.button(option, key=f"clarify-option-{i}", disabled=busy):
+                        clicked = option
 
 # --- changed: barissaka, CHUNKY-133 (US-11), sub-task CHUNKY-190 ---
 # was: the question was answered in the same run in which it was typed, with the question box
@@ -462,7 +487,8 @@ if busy:  # step 2: answer the stored question
         box = st.empty()
         result = None
         try:
-            result = answer_api(question, opts) if API_MODE else answer_local(question)
+            history = session_history(st.session_state.messages[:-1])  # added: CHUNKY-226 (US-12)
+            result = answer_api(question, opts) if API_MODE else answer_local(question, history)  # changed: CHUNKY-226 (US-12). was: answer_local(question)
             text = result["answer"]
             if result.get("refused") and result.get("refusal_reason") not in (None, "not_in_corpus"):
                 text = T["refusal"].get(result["refusal_reason"], result["answer"])
