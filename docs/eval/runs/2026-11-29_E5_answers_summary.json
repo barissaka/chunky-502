@@ -1,0 +1,207 @@
+{
+  "configs": {
+    "baseline": {
+      "top_k": 8,
+      "sparse_weight": 0.3,
+      "rerank": false,
+      "reranker": "Qwen3-Reranker-0.6B",
+      "expand_refs": false,
+      "expand_per_hit": 1,
+      "expand_hub_min": 10,
+      "expand_max_chars": 10000
+    },
+    "expansion": {
+      "top_k": 8,
+      "sparse_weight": 0.3,
+      "rerank": false,
+      "reranker": "Qwen3-Reranker-0.6B",
+      "expand_refs": true,
+      "expand_per_hit": 1,
+      "expand_hub_min": 10,
+      "expand_max_chars": 10000
+    }
+  },
+  "repeats": 3,
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "aggregate": {
+    "baseline": {
+      "citation_recall": [
+        0.7,
+        0.0
+      ],
+      "citation_precision": [
+        0.7,
+        0.017
+      ],
+      "unknown_citations": [
+        1,
+        1.0
+      ],
+      "declined": [
+        0,
+        0.0
+      ],
+      "seconds_median": [
+        6.217,
+        0.653
+      ],
+      "seconds_max": [
+        50.5,
+        73.353
+      ],
+      "answers_over_limit": [
+        0.333,
+        0.577
+      ],
+      "input_tokens_mean": [
+        8194,
+        0.0
+      ],
+      "output_tokens_mean": [
+        777.667,
+        14.503
+      ],
+      "cost_usd": [
+        0.01,
+        0.0
+      ]
+    },
+    "expansion": {
+      "citation_recall": [
+        0.791,
+        0.029
+      ],
+      "citation_precision": [
+        0.761,
+        0.059
+      ],
+      "unknown_citations": [
+        0.333,
+        0.577
+      ],
+      "declined": [
+        0,
+        0.0
+      ],
+      "seconds_median": [
+        6.0,
+        0.173
+      ],
+      "seconds_max": [
+        8.733,
+        0.462
+      ],
+      "answers_over_limit": [
+        0,
+        0.0
+      ],
+      "input_tokens_mean": [
+        9874,
+        0.0
+      ],
+      "output_tokens_mean": [
+        818.333,
+        15.567
+      ],
+      "cost_usd": [
+        0.012,
+        0.0
+      ]
+    }
+  },
+  "runs": {
+    "baseline-r1": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.7,
+      "citation_precision": 0.683,
+      "unknown_citations": 1,
+      "declined": 0,
+      "seconds_median": 6.95,
+      "seconds_max": 135.2,
+      "answers_over_limit": 1,
+      "input_tokens_mean": 8194,
+      "output_tokens_mean": 792,
+      "cost_usd": 0.010227
+    },
+    "baseline-r2": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.7,
+      "citation_precision": 0.717,
+      "unknown_citations": 0,
+      "declined": 0,
+      "seconds_median": 5.699999999999999,
+      "seconds_max": 8.4,
+      "answers_over_limit": 0,
+      "input_tokens_mean": 8194,
+      "output_tokens_mean": 763,
+      "cost_usd": 0.01012
+    },
+    "baseline-r3": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.7,
+      "citation_precision": 0.7,
+      "unknown_citations": 2,
+      "declined": 0,
+      "seconds_median": 6.0,
+      "seconds_max": 7.9,
+      "answers_over_limit": 0,
+      "input_tokens_mean": 8194,
+      "output_tokens_mean": 778,
+      "cost_usd": 0.010175
+    },
+    "expansion-r1": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.758,
+      "citation_precision": 0.7,
+      "unknown_citations": 1,
+      "declined": 0,
+      "seconds_median": 5.9,
+      "seconds_max": 8.2,
+      "answers_over_limit": 0,
+      "input_tokens_mean": 9874,
+      "output_tokens_mean": 833,
+      "cost_usd": 0.011885
+    },
+    "expansion-r2": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.808,
+      "citation_precision": 0.767,
+      "unknown_citations": 0,
+      "declined": 0,
+      "seconds_median": 5.9,
+      "seconds_max": 9.0,
+      "answers_over_limit": 0,
+      "input_tokens_mean": 9874,
+      "output_tokens_mean": 802,
+      "cost_usd": 0.011773
+    },
+    "expansion-r3": {
+      "answers": 10,
+      "errors": 0,
+      "citation_recall": 0.808,
+      "citation_precision": 0.817,
+      "unknown_citations": 0,
+      "declined": 0,
+      "seconds_median": 6.2,
+      "seconds_max": 9.0,
+      "answers_over_limit": 0,
+      "input_tokens_mean": 9874,
+      "output_tokens_mean": 820,
+      "cost_usd": 0.011837
+    }
+  },
+  "total_cost_usd": 0.066,
+  "answers_over_limit": {
+    "baseline": 1,
+    "expansion": 0
+  },
+  "switch_on": true
+}
