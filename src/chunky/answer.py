@@ -47,9 +47,12 @@ def call_llm(messages, gen):
     # --- changed: barissaka, CHUNKY-191 (EN-33, US-11), time limit and retry ---
     # was: r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=180)
     # About 3 of 100 calls stalled for 65-85 s, while a normal call takes 5-11 s
-    # (docs/eval/runs/2026-11-24_response_time.jsonl). A call that sends no reply within
-    # timeout_s seconds is now dropped and sent again, at most `attempts` times in total.
-    timeout_s, attempts = gen.get("timeout_s", 25), gen.get("attempts", 2)
+    # (docs/eval/runs/2026-11-24_response_time.jsonl). The time limit and the number of attempts
+    # can now be set as generation.timeout_s and generation.attempts in config/rag.yaml: a call
+    # that sends no reply within timeout_s seconds is dropped and sent again, at most `attempts`
+    # times in total. The defaults keep the earlier behaviour (180 s, one attempt): the team
+    # decides the values after the reranker is added. The second measured run used 25 s and 2 attempts.
+    timeout_s, attempts = gen.get("timeout_s", 180), gen.get("attempts", 1)
     for attempt in range(1, attempts + 1):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=timeout_s)
