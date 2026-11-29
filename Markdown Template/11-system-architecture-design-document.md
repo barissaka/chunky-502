@@ -2,7 +2,7 @@
 
 | Team | Sprint | Status | Last updated | Updated by |
 |---|---|---|---|---|
-| Chunky | Sprint 2 (review rework) | draft | 2026-11-25 | Özge Çalışkan |
+| Chunky | Sprint 3 | draft | 2026-11-29 | Özge Çalışkan |
 
 ## 1. Summary
 
@@ -75,7 +75,8 @@ flowchart LR
             mask -->|masked turn| guard["Query guard<br/>sanity · injection<br/>advice request<br/><i>rules, no LLM:</i><br/>• empty / too long → message<br/>• injection patterns (TR/EN) → fixed reply<br/>• advice request → fixed reply"]
             guard -.->|fixed reply · rejected turn| ui
             guard -->|question + last question| retriever["Retriever<br/>top-k · Python"]
-            retriever -->|candidate articles| rerank["Reranker<br/>off in the baseline (AD-05)<br/>candidate in Sprint 3"]
+            retriever -->|candidate articles| expand["Reference expansion<br/>one hop · rules (AD-15)"]
+            expand -->|articles + referred articles| rerank["Reranker<br/>off (AD-05)<br/>measured in E4, not adopted"]
             rerank -->|top articles| gen["Answer generator<br/>clarify or answer<br/>citation check"]
             gen -->|prompt + articles + history| gw["LLM gateway<br/>OpenAI-compatible client"]
             gen -->|"answer or refusal sentence · cited articles · quoted provision · version date<br/>or one clarifying question + options"| ui
@@ -96,7 +97,7 @@ flowchart LR
     classDef comp fill:#FFFFFF,stroke:#1B2A41,stroke-width:1.5px
     class src,vdb,log data
     class embed,rerank,hosted model
-    class user,extract,chunker,indexer,ui,mask,guard,retriever,gen,gw comp
+    class user,extract,chunker,indexer,ui,mask,guard,retriever,expand,gen,gw comp
     style laptop fill:#F7F9FC,stroke:#B8C4D2
     style offline fill:#FFFFFF,stroke:#C9D3DE
     style online fill:#FFFFFF,stroke:#C9D3DE
@@ -144,7 +145,8 @@ The default-state baseline (D3) is a timed test with people and no system, so it
 | PII masker | Masks personal data in every user turn before anything is logged, checked or sent to a model: national ID numbers (11 digits with the official check-digit rule) and licence plates (province code, letters, digits); no other data is masked (AD-10; C-12). Not built in the Sprint 2 baseline | Python, own code: regular expressions and the check-digit rule (AD-10) | — |
 | Query guard | Rule-based checks on the masked turn, in order: sanity (empty → "Lütfen bir soru yazın"; longer than a configured limit, for example 1,000 characters → a request to shorten it), prompt injection (a list of 15–20 Turkish and English patterns → fixed reply), request for advice on an individual case (pattern list → advice-refusal sentence). A rejected turn gets a fixed reply and never reaches retrieval or the LLM; the decision is logged. The system prompt repeats the injection and advice rules as a second safeguard | Python, own code: pattern lists (AD-10) | — |
 | Retriever | Builds the retrieval query (the current question; for a follow-up, joined with the user's previous question in the session, AD-11), embeds it, queries the vector store and returns the top-k candidate articles. There is no score-based scope gate: out-of-scope questions are declined by the LLM with the refusal sentence (AD-10) | Python, own code | — |
-| Reranker | Scores each (question, article) pair and keeps the best ones; can be switched off for comparison | None in the baseline; candidate chosen in the retrieval spike (AD-05) | AI SBOM: chosen model |
+| Reference expansion | Adds, after the retrieved articles, the articles they refer to by number (one hop): at most one per retrieved article, skipping articles referred to by 10 or more articles and articles longer than 10,000 characters; references to laws and regulations outside the document set are ignored | Rules in `src/chunky/refs.py`, applied in `answer()` when `retrieval.expand_refs` is true in `config/rag.yaml` (AD-15) | — |
+| Reranker | Scores each (question, article) pair and keeps the best ones; can be switched off for comparison | None: bge-reranker-v2-m3 and Qwen3-Reranker-0.6B were measured in E4 and not adopted (AD-05) | AI SBOM: chosen model |
 | Answer generator | One structured LLM call per turn that receives the question, the top articles and the masked session history, and returns either a clarifying question with its options or an answer with the IDs of the articles it rests on (AD-11). A rule-based citation check removes any cited ID that was not among the retrieved articles; it is not built in the Sprint 2 baseline, where 4 cited IDs in 2 answers were not among the retrieved articles (E1). If the LLM cannot be reached, the turn ends with the connection-error message (section 5, Answer format). The quoted provision and version date shown to the user are taken from the vector store by article ID, not generated | Python, own code; prompts versioned in `prompts/`; parameters in `config/rag.yaml` | — |
 | LLM gateway | Single client through which every LLM call passes. Reads backend, model name, model version and generation settings from `config/rag.yaml`; records input and output tokens per call for cost reporting. If the endpoint cannot be reached or returns an error, the gateway reports the error to the answer generator, which returns the connection-error message; there is no fallback model (AD-03) | Baseline: `requests` 2.34.2 to the OpenAI-compatible chat completions endpoint of Vertex AI, authenticated with Google Application Default Credentials (`google-auth` 2.62.2; `gcloud auth application-default login`), so no API key is stored (AD-03) | requests 2.34.2; google-auth 2.62.2 |
 | LLM backend | Generates clarifying questions and answers | Hosted model on Google Cloud Vertex AI, paid from the course credit (AD-03); baseline (Sprint 2): `openai/gpt-oss-120b-maas`, us-central1; no fallback model | AI SBOM: gpt-oss-120b (baseline) |
@@ -173,7 +175,8 @@ Every user turn passes through the following steps. A step that ends the turn sa
 2. **Query guard (rules).** In order: *sanity* (empty → "Lütfen bir soru yazın"; longer than the configured limit → a request to shorten the question); *prompt injection* (one of 15–20 Turkish and English patterns, such as attempts to change the assistant's role or rules or to obtain the system prompt) → fixed reply, decision logged; *advice on an individual case* (patterns such as asking whether an objection to one's own penalty will succeed) → fixed advice-refusal reply (C-11). The turn ends here if any check fails. The system prompt repeats the injection and advice rules as a second safeguard. The guard never calls the LLM (AD-10).
 3. **Retrieval query.** The first question of a session is used as it is. For a later turn, the user's previous question in the session is joined to the new one, so that a follow-up such as "And for motorcycles?" is searched together with the question it refers to. The same rule covers the user's reply to a clarifying question, which is joined to the question that was asked. The number of earlier questions joined is a parameter in `config/rag.yaml` (default 1). This step needs no LLM call (AD-11; Major Activities row 21).
 4. **Retrieval.** The retrieval query is embedded and the top-k candidate articles are retrieved. There is no score threshold: whether the question is in scope is decided by the LLM in step 6, following the system prompt (Objective 4; AD-10).
-5. **Reranking.** Off in the baseline (AD-05): the top-k retrieved articles go to step 6. If a reranker is adopted, it keeps the top-n articles for generation.
+   **Reference expansion.** The articles that the retrieved articles refer to by number are added after them (one hop, at most one per retrieved article; AD-15), so that an article the question does not name but that a retrieved article applies (for example KTK Art. 36, applied by Art. 118) reaches the model.
+5. **Reranking.** Off (AD-05; measured in E4 and not adopted): the top-k retrieved articles go to step 6. If a reranker is adopted, it keeps the top-n articles for generation.
 6. **Clarify or answer.** One structured LLM call receives the current question, the top-n articles and the masked session history (earlier questions and answers). It returns one of four actions (Major Activities row 28; C-05):
    - *answer* — an answer;
    - *assume* — an answer for an assumed condition, with the assumption stated;
@@ -206,7 +209,7 @@ Every user turn passes through the following steps. A step that ends the turn sa
 
 - **Selection, not training.** Every model is used as served (C-04, C-08).
 - **LLM backend.** A hosted model on Google Cloud Vertex AI (AD-03); the Sprint 2 baseline uses gpt-oss-120b. The model experiment compares models served on Vertex AI on the development set (section 5, Evaluation), with the same prompts and the same retrieved articles.
-- **Embedding model and reranker.** bge-m3 and no reranker in the baseline; the final choice is made in the retrieval spike (AD-04, AD-05). The same embedding model embeds chunks and questions; changing it rebuilds the index.
+- **Embedding model and reranker.** bge-m3 in the baseline, final choice in the retrieval spike (AD-04); no reranker, measured in E4 (AD-05). The same embedding model embeds chunks and questions; changing it rebuilds the index.
 - **Prompting.** Two prompt sets, versioned in `prompts/`: the clarify-or-answer prompt (structured output) and the judge prompts for evaluation. Rules in the clarify-or-answer prompt: answer only from the given articles; return the refusal sentence if they do not contain the answer; cite the article for every claim; give fine amounts as written; answer in short, plain Turkish. The active prompt version is a parameter in `config/rag.yaml` and is logged with every run.
 
 ### Evaluation
@@ -400,13 +403,15 @@ There is no fallback model. If the Vertex AI endpoint cannot be reached or retur
 | Hosted reranking service (EVREN if offered, Google Cloud or Azure) | No local load | Network and cost per question; Turkish support to be checked |
 | No reranker | One component fewer; fastest | Precision depends entirely on the embedding model |
 
-**Decision:** The baseline has no reranker (`rerank: false` in `config/rag.yaml`). The retrieval spike at the start of Sprint 3 measures each candidate against no reranker on the development set; a reranker is adopted only if it raises Recall@k or MRR within the latency budget. The reranker can always be switched off in configuration.
+**Decision:** No reranker (`rerank: false` in `config/rag.yaml`). The reranker can always be switched off in configuration.
 
-**Evidence:** [E1](12-experiment-cards/E1-baseline.md) (baseline without a reranker; low MRR on parallel questions); retrieval spike, start of Sprint 3.
+**Update (2026-11-29, E4):** bge-reranker-v2-m3 and Qwen3-Reranker-0.6B were measured on the development set against hybrid retrieval with 8 articles, with 20 or 30 candidates and 5 or 8 articles kept. bge-reranker-v2-m3 ordered the candidates better (article recall@5 0.86 against 0.79, MRR up to 0.86 against 0.76), but kept fewer supporting articles than the baseline (18 of 23 with 5 articles, 19 with 8, against 20) and took 43 to 66 seconds per question on the host CPU, which breaks the 60-second limit of US-11. Qwen3-Reranker-0.6B ranked worse and took 78 to 118 seconds. Neither is adopted. Most remaining misses are articles that retrieval does not return at all (relevant only through a cross-reference), which a reranker cannot fix; this is addressed next by adding the articles that the retrieved articles refer to (E5).
 
-**Owner and date:** Özge Çalışkan, 2026-10-25; updated 2026-11-14 and 2026-11-22
+**Evidence:** [E1](12-experiment-cards/E1-baseline.md) (baseline without a reranker; low MRR on parallel questions); [E4](12-experiment-cards/E4-reranker.md) (reranker candidates, 29/11/2026).
 
-**Status:** accepted for the baseline (no reranker); candidates measured in Sprint 3
+**Owner and date:** Özge Çalışkan, 2026-10-25; updated 2026-11-14, 2026-11-22 and 2026-11-29
+
+**Status:** accepted: no reranker (E4, 2026-11-29)
 
 ### AD-06: Vector store — numpy index on disk (Qdrant blocked on the host laptop)
 
@@ -605,6 +610,29 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 
 **Status:** accepted
 
+### AD-15: Reference expansion — add the articles the retrieved articles refer to (one hop)
+
+**Context:** Some questions need an article they do not name: it matters only because another article applies it by number (KTK Art. 118 applies the periods of Art. 36; KTY Art. 101 refers to the speed limits of Art. 100). Hybrid retrieval misses such articles even among 30 candidates, and a reranker cannot add them (E4).
+
+**Options considered:**
+
+| Option | Pros | Cons |
+|---|---|---|
+| Retrieve more articles (larger k) | Simple | E2: k = 10 found no article more than k = 8; more unrelated text in the prompt |
+| Reranker | Better order of the candidates | Cannot add articles that are not candidates; 43–118 s per question on the CPU (E4, AD-05) |
+| Store references in the chunk metadata when chunking | References visible in `chunks.jsonl` | Changes the data pipeline and the index for the same effect |
+| Read references from the article text at query time and add one hop | No change to the chunks or the index; deterministic; milliseconds | Adds unrelated articles too; the reference wording must be parsed |
+
+**Decision:** After retrieval (top 8), the articles referred to by the retrieved articles are added after them: at most one per retrieved article (its first reference), skipping articles referred to by 10 or more articles (KTK-m6, KTK-m35) and articles longer than 10,000 characters; references to laws and regulations outside the document set are ignored. Settings in `config/rag.yaml` (`expand_refs: true`, `expand_per_hit: 1`, `expand_hub_min: 10`, `expand_max_chars: 10000`); code in `src/chunky/refs.py` and `answer()` in `src/chunky/answer.py`.
+
+**Consequences:** About two more articles and 20% more input tokens per question (8,194 → 9,874; about $0.0010 → $0.0012 per question); response time unchanged (median 6 s). The share of supporting articles in the context falls (precision 0.25 → 0.23), but citation precision did not fall. Added articles count as given to the model in the citation check. The rules were tuned on the 10 development questions and are checked on the 30 test questions in D8.
+
+**Evidence:** [E5](12-experiment-cards/E5-reference-expansion.md): stage 1, 22 of 23 supporting articles against 20; stage 2, citation recall 0.79 ± 0.03 against 0.70 ± 0.00 and citation precision 0.76 ± 0.06 against 0.70 ± 0.02 (3 repeats).
+
+**Owner and date:** Özge Çalışkan, 2026-11-29
+
+**Status:** accepted (E5, 2026-11-29); checked again in D8
+
 ## 7. Open design areas
 
 | Area | What is open | Settled by |
@@ -612,7 +640,8 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 | LLM backend (AD-03) | Which model on Vertex AI (gpt-oss-120b in the baseline; Qwen3-235B not accessible) | Model experiment on the development set, Sprint 3 |
 | Hosted provider | Settled: Google Cloud Vertex AI for the LLM (AD-03); Anthropic API for the long-context baseline and the judge (AD-12, AD-13) | Settled (14/11/2026) |
 | Embedding model (AD-04) | bge-m3 in the baseline; final candidate | Retrieval spike, start of Sprint 3 |
-| Reranker (AD-05) | None in the baseline; which candidate, or none | Retrieval spike, start of Sprint 3 |
+| Reranker (AD-05) | Settled: none (bge-reranker-v2-m3 and Qwen3-Reranker-0.6B measured, not adopted) | Settled (E4, 29/11/2026) |
+| Reference expansion (AD-15) | Adopted on the development set; whether it holds on the test questions | Formal run D8 (CHUNKY-180), Sprint 3 |
 | Vector store (AD-06) | numpy index in the baseline; whether Qdrant is reconsidered | Retrieval spike, start of Sprint 3 |
 | Sub-chunking (AD-08) | Settled for bge-m3: no unit exceeds the input limit; checked again if the embedding model changes | Token counts in `04_index_check.ipynb` |
 | PII masker and query guard (AD-10) | Pattern lists and the length limit (design approved; neither is built yet) | Guard tests on D2, Sprint 3 |
@@ -623,7 +652,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 | Citation check (section 5, Query handling, step 7) | Designed; not built in the Sprint 2 baseline (E1: 4 cited IDs in 2 answers were not among the retrieved articles) | Sprint 3 build of the answer generator |
 | Latency budget | Confirm or correct the proposed 30-second median full-answer time (first measurement in E1: median 26.6 s, p95 62.1 s) | Measurement after the Sprint 3 pipeline changes |
 
-The baseline index was built on 14/11/2026. The retrieval spike for AD-04 and AD-05 moved to the start of Sprint 3 (team decision, 14/11/2026).
+The baseline index was built on 14/11/2026. The retrieval spike for AD-04 and AD-05 moved to the start of Sprint 3 (team decision, 14/11/2026). AD-05 was settled by E4 on 29/11/2026.
 
 ## 8. Change log
 
@@ -633,6 +662,8 @@ The baseline index was built on 14/11/2026. The retrieval spike for AD-04 and AD
 | v1.1 | 2026-11-03 | Data pipeline updated to the implementation: Word sources for all six texts (AD-09); extraction with `python-docx` 1.2.0, tables kept row by row; clean text in `data/clean/`, chunks in `data/chunks/chunks.jsonl`; chunk units, metadata fields and `documents.yaml` (AD-08, 550 units); Qdrant local mode proposed (AD-06); bge-m3 as first embedding candidate (AD-04); development environment | [PR] |
 | v1.2 | 2026-11-14 | Sprint 2 baseline decisions: amendment notes moved to metadata and repealed units dropped, 472 units, no sub-chunks (AD-08); bge-m3 run with `transformers`, chunk text embedded as it is, hybrid retrieval with top 8 (AD-04, E2); no reranker (AD-05); numpy index instead of Qdrant, which Windows Application Control blocked (AD-06); baseline generator gpt-oss-120b on Vertex AI, Qwen3-235B not accessible (AD-03); retrieval spike moved to Sprint 3; LLM decided as a hosted model on Google Cloud Vertex AI, local option and AD-07 withdrawn (AD-03); simplified PII masking, rule-based guard and prompt-based scope check approved by the course assistant (AD-10); evaluation with `eval.py`, DeepEval GEval and a Claude Opus 5.5 judge (AD-12); long-context baseline Claude Sonnet 5.5 on the full corpus, E3 (AD-13); Streamlit chosen by Spike 06 (AD-14); diagram v1.2 | [PR] |
 | v1.3 | 2026-11-25 | Rework after the Sprint 2 review: decision texts rewritten to the current decisions (AD-02 accepted; AD-03 hosted on Vertex AI with no fallback model; AD-04, AD-05, AD-06 with numpy among the options, AD-07, AD-08 with 472 units, AD-10, AD-12, AD-13); development and test sets defined (section 5, Evaluation); rule for answer, table, assume and ask (Query handling, step 6); connection-error message and mistakes notice (Answer format); scope of masking stated (AD-10); first latency measurement recorded; Interfaces rows for the numpy index; citation check, PII masker and guard marked as not built in the baseline | [PR] |
+| v1.4 | 2026-11-29 | Reranker measured and not adopted (AD-05, E4): components table, query handling step 5, diagram label in 3.1 (the PNG still shows the earlier label), open design areas | [PR] |
+| v1.5 | 2026-11-29 | One-hop reference expansion adopted (AD-15, E5): new component, query handling step 4, diagram node in 3.1 (the PNG still shows the earlier design), open design areas | [PR] |
 
 ## Checklist before submitting
 

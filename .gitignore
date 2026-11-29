@@ -9,4 +9,5 @@ index/
 *.npy
 *.egg-info/
 .ipynb_checkpoints/
+wandb/
 index/

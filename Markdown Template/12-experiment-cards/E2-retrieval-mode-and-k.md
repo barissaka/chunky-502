@@ -23,7 +23,7 @@ Links only:
 - The evaluation set version.
 - The prompt files. To change a prompt, add a new file to prompts/ instead of editing the old one.
 -->
-- W&B: not logged in Sprint 2. Results: cells 5 and 6 of [`notebooks/04_index_check.ipynb`](../../notebooks/04_index_check.ipynb).
+- W&B: not logged in Sprint 2, and the notebook cells that computed these results were not committed. The hybrid results at k = 5 and k = 8 were reproduced on 29 Nov 2026 as the baseline of [E4](E4-reranker.md) (article recall@5 0.79, article recall@8 0.92, 20 of 23 articles, MRR 0.76): [W&B run](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/h2u5jnqo), [`notebooks/09_reranker_experiment.ipynb`](../../notebooks/09_reranker_experiment.ipynb).
 - Evaluation set: [`docs/eval/trial_in_scope_10.csv`](../../docs/eval/trial_in_scope_10.csv) (10 in-scope questions, 23 supporting articles). These questions are the development set: retrieval parameters are tuned on them, and they are not counted in the final test score. They were selected from the 40 questions of D2 v1; the formal test runs use the other questions of D2 and 10 new questions added in their place, none of which is used for tuning.
 - Prompt: none (retrieval only).
 

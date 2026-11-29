@@ -14,6 +14,10 @@ retrieval:
   sparse_weight: 0.3         # hybrid = dense + 0.3 * sparse; 0 = dense only; tuned in the retrieval spike
   rerank: false              # not used yet; reranker decision in the retrieval spike (Sprint 3)
   reranker: Qwen3-Reranker-0.6B
+  expand_refs: true          # one-hop expansion by cross-references; adopted in E5 (29/11/2026), AD-15
+  expand_per_hit: 1          # each retrieved article adds at most its first reference
+  expand_hub_min: 10         # skip articles referred to by 10 or more articles (KTK-m6, KTK-m35)
+  expand_max_chars: 10000    # never add an article longer than this many characters
 generation:
   project: di502-rag-chatbot
   location: us-central1

@@ -18,6 +18,7 @@ import requests
 
 from chunky.guard import DECLINE_REPLY, has_advice_notice, is_decline  # added: barissaka, CHUNKY-130 (US-06)
 from chunky.index import ROOT, search
+from chunky.refs import build_reference_map, expand_hits, hub_articles  # CHUNKY-179 (E5)
 
 # Chunk IDs as produced by chunk.py, e.g. KTK-m48, SAĞLIK-m4, KTY-cetvel4, KTK-m65A, KTK-islenemeyen.
 # Models sometimes write the hyphen as a Unicode variant (e.g. U+2011 non-breaking hyphen), so any dash is accepted.
@@ -68,10 +69,40 @@ def call_llm(messages, gen):
     return data["choices"][0]["message"]["content"], usage
 
 
+# CHUNKY-179 (E5): reference map of the loaded index, built once per index (chunk ID -> referenced chunk IDs).
+_REFERENCES = {}
+
+
+def expand_by_references(hits, index, ret):
+    """Add the articles that the retrieved articles refer to (one hop), as configured in `retrieval`.
+
+    Args:
+        hits (list[tuple[float, dict]]): retrieved (score, payload) pairs, best first.
+        index (tuple): the loaded index (dense, sparse, payload) from index.load_index.
+        ret (dict): the `retrieval` section of config/rag.yaml; uses expand_per_hit, expand_max_added,
+            expand_hub_min and expand_max_chars (each optional).
+
+    Returns:
+        tuple[list[tuple[float, dict]], list[str]]: the hits followed by the added articles, and the added IDs.
+    """
+    payload = index[2]
+    if id(payload) not in _REFERENCES:
+        ref_map, _ = build_reference_map(payload)
+        _REFERENCES.clear()
+        _REFERENCES[id(payload)] = (ref_map, {c["chunk_id"]: c for c in payload})
+    ref_map, by_id = _REFERENCES[id(payload)]
+    skip = hub_articles(ref_map, ret["expand_hub_min"]) if ret.get("expand_hub_min") else ()
+    return expand_hits(hits, ref_map, by_id, max_added=ret.get("expand_max_added"),
+                       max_chars=ret.get("expand_max_chars"), per_hit=ret.get("expand_per_hit"), skip=skip)
+
+
 def answer(question, embedder, index, cfg):
     start = time.time()
     ret, gen = cfg["retrieval"], cfg["generation"]
     hits = search(question, embedder, index, k=ret["top_k"], sparse_weight=ret["sparse_weight"])
+    added = []
+    if ret.get("expand_refs"):  # CHUNKY-179 (E5): also give the model the articles the retrieved ones refer to
+        hits, added = expand_by_references(hits, index, ret)
     system_prompt = (ROOT / "prompts" / f"{gen['prompt']}.txt").read_text(encoding="utf-8")
     messages = [
         {"role": "system", "content": system_prompt},
@@ -98,7 +129,8 @@ def answer(question, embedder, index, cfg):
         "sources": [citation_label(retrieved[i]) for i in cited if i in retrieved],
         "cited": cited,
         "unknown_citations": [i for i in cited if i not in retrieved],
-        "retrieved": list(retrieved),
+        "retrieved": list(retrieved),  # includes the articles added by reference expansion
+        "added_by_expansion": added,  # CHUNKY-179 (E5). Articles added because a retrieved article refers to them
         "model": gen["model"],
         "prompt": gen["prompt"],
         "seconds": round(time.time() - start, 1),  # end-to-end: retrieval + LLM call
