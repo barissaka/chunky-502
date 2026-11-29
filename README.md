@@ -64,7 +64,7 @@ Parameters (embedding model and revision, `top_k`, sparse weight, LLM, temperatu
 
 Notes:
 - On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
-- If Windows reports *"An Application Control policy has blocked this file"* when a package is imported, see AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md); `FlagEmbedding` and `qdrant-client` are not used for this reason.
+- If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
 
 ## Running the web interface
 
@@ -89,6 +89,16 @@ python -m pytest tests
 ```
 
 `tests/test_guard.py` checks the decline path (US-06): the code that recognises the fixed out-of-scope reply and the no-advice notice, and that the prompt set in `config/rag.yaml` contains both sentences. Whether the model declines the right questions is measured in `notebooks/06_decline_check.ipynb`.
+
+## Tracking experiments (W&B)
+
+Experiment runs are tracked in Weights & Biases: team `chunky-502`, project `chunky-rag` (https://forge.coreweave.com/wandb/chunky-502/chunky-rag). Each member logs in once per laptop with their own API key, created at https://forge.coreweave.com/wandb/authorize:
+
+```powershell
+wandb login
+```
+
+The key is stored in your user folder (`_netrc`), never in the repository. `wandb` keeps local copies of the runs in `wandb/`, which is not committed.
 
 ## Where to look
 
@@ -117,12 +127,11 @@ cd chunky-502
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
-nbstripout --install
 ```
 
 If `Activate.ps1` fails with "running scripts is disabled on this system", run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
 
-`nbstripout --install` removes notebook outputs before each commit. It applies only to your own clone, so every team member needs to run it once.
+Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
 
 In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.
