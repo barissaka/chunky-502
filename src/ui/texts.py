@@ -14,6 +14,8 @@ T = {
     "heading_icon": "🚦",
     "ask_heading": "Trafik mevzuatı hakkında bir soru sorun",
     "ai_notice": "Chunky bir yapay zekâ asistanıdır ve hata yapabilir. Cevapları mevzuatın güncel metninden doğrulayın; para cezası tutarları her yıl yeniden değerleme oranında güncellenir.",
+    # added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice
+    "privacy_notice": "🔒 Kişisel verileriniz kaydedilmez; sayfayı kapattığınızda sohbet silinir.",
     "input_placeholder": "Örn. Seyir halinde cep telefonu kullanmanın cezası nedir?",
     "input_too_long": "Soru çok uzun ({n} karakter). En fazla {max} karakter yazabilirsiniz.",
 

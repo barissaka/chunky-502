@@ -431,6 +431,9 @@ with col_new:
                  disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         st.session_state.messages = []
         st.rerun()
+# --- added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice under the heading ---
+st.caption(T["privacy_notice"])
+# --- end of addition: ekindenizozturk, CHUNKY-132 ---
 # --- added: CHUNKY-226 (US-12), session history for follow-ups and clarifying questions ---
 def session_history(messages: list[dict]) -> list[dict]:
     """Return the earlier messages of the chat in the form ``chunky.answer.answer`` takes.
