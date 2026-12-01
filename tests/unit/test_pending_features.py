@@ -41,8 +41,10 @@ def _http_error(status):
 
 @pytest.mark.parametrize("exc, key", [
     ("auth", "err_auth"),
+    ("refresh", "err_auth"),
     (401, "err_permission"), (403, "err_permission"), (404, "err_permission"),
-    (429, "err_model_unavailable"), (500, "err_model_unavailable"), (503, "err_model_unavailable"),
+    (429, "err_model_unavailable"), (500, "err_model_unavailable"), (502, "err_model_unavailable"),
+    (503, "err_model_unavailable"),
     (requests.exceptions.ConnectionError("x"), "err_model_unavailable"),
     (requests.exceptions.Timeout("x"), "err_timeout"),
     (ValueError("x"), "err_generic"),
@@ -54,6 +56,9 @@ def test_local_error_maps_each_failure_to_its_message(exc, key):
     if exc == "auth":
         from google.auth.exceptions import DefaultCredentialsError
         exc = DefaultCredentialsError("Your default credentials were not found")
+    elif exc == "refresh":
+        from google.auth.exceptions import RefreshError
+        exc = RefreshError("Reauthentication is needed")
     elif isinstance(exc, int):
         exc = _http_error(exc)
     msg = local_error(exc, project="di502-rag-chatbot")

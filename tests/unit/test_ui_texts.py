@@ -67,3 +67,15 @@ def test_refusal_texts_cover_every_reason_of_the_ask_contract():
 
 def test_document_names_cover_the_six_texts():
     assert set(DOC_NAMES) == set(H.DOC_CODES)
+
+
+@pytest.mark.parametrize("key", ERROR_KEYS)
+def test_error_message_names_no_code_address_or_command(key):
+    """US-07 AC4: no status code, URL, project id or terminal command in what the user reads."""
+    assert not re.search(r"\{|gcloud|python -m|https?://|di502", T[key]), T[key]
+
+
+def test_retry_and_delay_texts_exist():
+    """US-07 AC2: the delay notice and the retry button have Turkish texts."""
+    assert "gecik" in T["delay_notice"].lower() and T["retry"] == "Tekrar dene"
+    assert T["empty_question"].strip()

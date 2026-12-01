@@ -276,16 +276,21 @@ def test_call_llm_raises_http_error_with_status(post, cfg, status):
     assert e.value.response.status_code == status
 
 
+@pytest.mark.parametrize("content", [None, ""])
+def test_call_llm_with_null_content_returns_empty_text(post, cfg, content):
+    """CHUNKY-185: a reply whose content is null no longer crashes; the page shows the empty-answer message."""
+    post(_response(200, {"choices": [{"message": {"content": content}}]}))
+    assert A.call_llm([], cfg["generation"])[0] == ""
+
+
 def test_call_llm_lets_connection_errors_through(post, cfg):
     post(requests.exceptions.ConnectionError("no network"))
     with pytest.raises(requests.exceptions.ConnectionError):
         A.call_llm([], cfg["generation"])
 
 
-@pytest.mark.pending
-@pytest.mark.xfail(reason="CHUNKY-185: generation.timeout_s is not set in rag.yaml, so the default 180 s applies; "
-                          "US-07/US-11 need at most 60 s", strict=False)
 def test_product_request_limit_is_at_most_60_seconds(post, cfg):
+    """US-07 AC2, US-11 (CHUNKY-185): the product configuration limits a model request to 60 s."""
     sent = post(_response(200, OK))
     A.call_llm([], cfg["generation"])
     assert sent[0]["timeout"] <= 60

@@ -93,7 +93,9 @@ def ask(at, text):
 
 
 def messages(at):
-    return [(m.name, " ".join(md.value for md in m.markdown)) for m in at.chat_message]
+    """(role, text) per chat message; an answer can be markdown, an info box or a red error box."""
+    return [(m.name, " ".join(e.value for kind in ("markdown", "info", "error") for e in getattr(m, kind)))
+            for m in at.chat_message]
 
 
 def button(at, label):
@@ -132,9 +134,10 @@ def test_quoted_provision_is_shown_without_the_switch(page):
 
 
 def test_blank_message_is_not_sent(page):
-    """US-01 AC4 (CHUNKY-163, fixed): a message of spaces is not sent and adds nothing to the chat."""
+    """US-01 AC4 (CHUNKY-163): a message of spaces is not sent, adds nothing to the chat and asks for a question."""
     ask(page, "   ")
     assert AskService.received == [] and messages(page) == []
+    assert [w.value for w in page.warning] == [T["empty_question"]]
 
 
 def test_long_question_is_cut_to_1000_characters(page):
@@ -143,9 +146,8 @@ def test_long_question_is_cut_to_1000_characters(page):
     assert len(messages(page)[0][1]) == 1000
 
 
-@pytest.mark.xfail(reason="the warning is drawn before st.rerun() and is gone when the page is redrawn",
-                   strict=False)
 def test_long_question_warning_stays_on_screen(page):
+    """US-01 (fixed in US-07): the "question too long" warning survives the page redraw."""
     ask(page, "kırmızı ışık " * 120)
     assert any("1000" in w.value for w in page.warning)
 
@@ -171,11 +173,18 @@ def test_service_failure_shows_turkish_message_and_keeps_question(page, question
     assert "Traceback" not in page_text(page) and "HTTPError" not in page_text(page)   # AC4
 
 
-@pytest.mark.xfail(reason="the red error box is drawn before st.rerun(); after the redraw the stored message "
-                          "is shown as plain text, so it no longer looks like an error", strict=False)
 def test_service_failure_is_shown_as_an_error_box(page):
+    """US-07 AC1: the message stays a red error box after the page redraw."""
     ask(page, "Kemer cezası [503]")
     assert [e.value for e in page.error] == [T["err_model_unavailable"]]
+
+
+def test_earlier_error_stays_red_after_the_next_question(page):
+    """US-07 AC1: an error in the chat history is still drawn as an error after a later answer."""
+    ask(page, "Kemer cezası [503]")
+    ask(page, "Kemer takmamanın cezası nedir?")
+    assert [e.value for e in page.error] == [T["err_model_unavailable"]]
+    assert messages(page)[3][0] == "assistant" and "[KTK-m78]" in messages(page)[3][1]
 
 
 def test_service_down_shows_connection_message(monkeypatch):
@@ -186,13 +195,15 @@ def test_service_down_shows_connection_message(monkeypatch):
     assert messages(at)[1] == ("assistant", T["err_connection"].format(url="http://127.0.0.1:9"))
 
 
-@pytest.mark.pending
-@pytest.mark.skip(reason="CHUNKY-185: delay notice and retry button at 60 s are not built yet")
-def test_delay_notice_and_retry_after_60_seconds(page):
+def test_delay_notice_and_retry(page):
+    """US-07 AC2 (CHUNKY-185): a late answer shows the delay notice and one retry button;
+    retry sends the same question again without adding a second user message."""
     ask(page, "Kemer cezası [slow]")
-    assert any("gecik" in w.value for w in page.warning)
-    button(page, "Tekrar dene").click().run()
-    assert AskService.received[-1]["question"] == AskService.received[-2]["question"]
+    assert any("gecik" in w.value.lower() for w in page.warning)
+    page.button(key="retry").click().run()
+    assert [r["question"] for r in AskService.received] == ["Kemer cezası [slow]"] * 2
+    assert [m for m in messages(page) if m[0] == "user"] == [("user", "Kemer cezası [slow]")]
+    assert len(page.error) == 1 and len([b for b in page.button if b.key == "retry"]) == 1
 
 
 # ----------------------------------------------------------------------------- US-04
