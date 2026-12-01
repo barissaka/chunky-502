@@ -31,8 +31,16 @@ def test_valid_tc_is_masked():
     assert TC_PLACEHOLDER in out
 
 
-def test_eleven_digits_with_wrong_check_digits_are_kept():
-    text = "Numara 12345678901 geçerli değil."
+# changed: ekindenizozturk, CHUNKY-132. was: an 11-digit number with wrong check digits was kept.
+def test_mistyped_id_and_phone_numbers_are_masked():
+    for number in ("10000000148", "12345678901", "05321234567"):
+        out = mask_personal_data(f"Numaram {number}, cezam ne?")
+        assert number not in out
+        assert out == f"Numaram {TC_PLACEHOLDER}, cezam ne?"
+
+
+def test_longer_and_shorter_numbers_are_kept():
+    text = "Ceza 1234567 TL değil, numara 123456789012 de değil."
     assert mask_personal_data(text) == text
 
 

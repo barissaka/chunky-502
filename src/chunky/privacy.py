@@ -13,8 +13,11 @@ import re
 TC_PLACEHOLDER = "[TC_KİMLİK]"
 PLATE_PLACEHOLDER = "[PLAKA]"
 
-# 11 digits, first digit not 0, not part of a longer number.
-_TC = re.compile(r"(?<!\d)[1-9]\d{10}(?!\d)")
+# Any 11-digit number that is not part of a longer number. Masked whether or not its check
+# digits are right: a user may mistype their own ID number, and an 11-digit number starting
+# with 0 is usually a phone number, which is personal data too. Traffic questions contain
+# no other 11-digit numbers (fines have at most 7 digits). changed: ekindenizozturk, CHUNKY-132
+_TC = re.compile(r"(?<!\d)\d{11}(?!\d)")
 
 # Province code 01-81, letters, digits, with or without spaces: "34 ABC 123", "06A1234".
 _PLATE = re.compile(
@@ -60,12 +63,13 @@ def mask_personal_data(text):
         text (str): a user question or message.
 
     Returns:
-        str: the text with each valid ID number replaced by TC_PLACEHOLDER and each plate
+        str: the text with any 11-digit number (a possible ID number, even if mistyped, or a
+        phone number) replaced by TC_PLACEHOLDER and each plate
         number by PLATE_PLACEHOLDER; everything else unchanged.
     """
     if not text:
         return text
-    text = _TC.sub(lambda m: TC_PLACEHOLDER if is_valid_tc(m.group(0)) else m.group(0), text)
+    text = _TC.sub(TC_PLACEHOLDER, text)
     return _PLATE.sub(_plate_or_text, text)
 
 
