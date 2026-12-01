@@ -1,0 +1,72 @@
+"""Tests for personal data masking (src/chunky/privacy.py).
+
+Added by ekindenizozturk for CHUNKY-132 (personal data not saved), sub-task EN-32.
+They call no model and need no index, Google Cloud login or network.
+
+Run from the repository root:  python -m pytest tests/test_privacy.py
+"""
+
+import pytest
+
+from chunky.privacy import (
+    PLATE_PLACEHOLDER,
+    TC_PLACEHOLDER,
+    is_valid_tc,
+    mask_history,
+    mask_personal_data,
+)
+
+VALID_TC = "10000000146"  # passes the check-digit rule; not a real person's number
+
+
+def test_valid_tc_is_recognised():
+    assert is_valid_tc(VALID_TC)
+    assert not is_valid_tc("12345678901")
+    assert not is_valid_tc("01234567890")
+
+
+def test_valid_tc_is_masked():
+    out = mask_personal_data(f"TC kimlik numaram {VALID_TC}, cezam var mı?")
+    assert VALID_TC not in out
+    assert TC_PLACEHOLDER in out
+
+
+def test_eleven_digits_with_wrong_check_digits_are_kept():
+    text = "Numara 12345678901 geçerli değil."
+    assert mask_personal_data(text) == text
+
+
+@pytest.mark.parametrize("plate", ["34 ABC 123", "06 A 1234", "34ABC123", "35 ab 4567", "81 AB 123"])
+def test_plates_are_masked(plate):
+    out = mask_personal_data(f"{plate} plakalı aracıma ceza geldi.")
+    assert plate not in out
+    assert PLATE_PLACEHOLDER in out
+
+
+@pytest.mark.parametrize("text", [
+    "Saatte 50 km 70 km hızla gittim, cezası ne?",
+    "Para cezası 2.500 TL mi?",
+    "2918 sayılı kanunun 48. maddesi nedir?",
+    "KTK-m48 ne diyor?",
+    "3 ay 15 gün ehliyetsiz kaldım.",
+    "Kırmızı ışıkta geçmenin cezası ne kadar?",
+    "18 yaşında ehliyet alınır mı?",
+    "90 km 110 km sınırı nerede?",
+])
+def test_ordinary_questions_are_unchanged(text):
+    assert mask_personal_data(text) == text
+
+
+def test_both_in_one_question():
+    out = mask_personal_data(f"TC {VALID_TC}, plaka 34 ABC 123. Puanım ne?")
+    assert out == f"TC {TC_PLACEHOLDER}, plaka {PLATE_PLACEHOLDER}. Puanım ne?"
+
+
+def test_history_is_masked_and_roles_kept():
+    history = [{"role": "user", "content": "34 ABC 123 plakam"},
+               {"role": "assistant", "content": "Netleştirmem gereken bir nokta var: ..."}]
+    out = mask_history(history)
+    assert out[0] == {"role": "user", "content": f"{PLATE_PLACEHOLDER} plakam"}
+    assert out[1] == history[1]
+    assert history[0]["content"] == "34 ABC 123 plakam"  # input not changed in place
+    assert mask_history(None) is None
