@@ -19,9 +19,10 @@ PLATE_PLACEHOLDER = "[PLAKA]"
 # no other 11-digit numbers (fines have at most 7 digits). changed: ekindenizozturk, CHUNKY-132
 _TC = re.compile(r"(?<!\d)\d{11}(?!\d)")
 
-# Province code 01-81, letters, digits, with or without spaces: "34 ABC 123", "06A1234".
+# Province code 01-81, letters, digits; the parts may be joined directly or with spaces,
+# dashes, dots or extra spaces: "34 ABC 123", "34abc123", "34-ABC-123". changed: ekindenizozturk, CHUNKY-132
 _PLATE = re.compile(
-    r"(?<![0-9A-Za-z])(0[1-9]|[1-7][0-9]|8[01])\s?([A-Za-z]{1,3})\s?([0-9]{2,5})(?![0-9A-Za-z])"
+    r"(?<![0-9A-Za-z])(0[1-9]|[1-7][0-9]|8[01])[\s.\-]{0,3}([A-Za-z]{1,3})[\s.\-]{0,3}([0-9]{2,5})(?![0-9A-Za-z])"
 )
 # Letter groups that are units or common words, not plate letters ("50 km 70", "3 ay 15").
 _NOT_PLATE_LETTERS = {"km", "kg", "cc", "cm", "mm", "lt", "gr", "kw", "hp", "tl", "sn", "dk", "m", "mt", "ay", "x"}

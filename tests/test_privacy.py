@@ -44,7 +44,8 @@ def test_longer_and_shorter_numbers_are_kept():
     assert mask_personal_data(text) == text
 
 
-@pytest.mark.parametrize("plate", ["34 ABC 123", "06 A 1234", "34ABC123", "35 ab 4567", "81 AB 123"])
+@pytest.mark.parametrize("plate", ["34 ABC 123", "06 A 1234", "34ABC123", "35 ab 4567", "81 AB 123",
+                                   "34abc123", "34-ABC-123", "34.ABC.123", "34 ABC  123", "06-A-1234"])  # added: ekindenizozturk, CHUNKY-132
 def test_plates_are_masked(plate):
     out = mask_personal_data(f"{plate} plakalı aracıma ceza geldi.")
     assert plate not in out
