@@ -14,6 +14,7 @@ from chunky.privacy import (
     is_valid_tc,
     mask_history,
     mask_personal_data,
+    mask_pii,  # added: ekindenizozturk, CHUNKY-132 (name used by TC-08-4)
 )
 
 VALID_TC = "10000000146"  # passes the check-digit rule; not a real person's number
@@ -64,6 +65,13 @@ def test_plates_are_masked(plate):
 ])
 def test_ordinary_questions_are_unchanged(text):
     assert mask_personal_data(text) == text
+
+
+# added: ekindenizozturk, CHUNKY-132. mask_pii is the name in TC-08-4; scope: ID and plate numbers only.
+def test_mask_pii_is_the_same_masking():
+    text = f"TC {VALID_TC}, plaka 34 ABC 123, adım Ahmet Yılmaz."
+    assert mask_pii(text) == mask_personal_data(text)
+    assert mask_pii(text) == f"TC {TC_PLACEHOLDER}, plaka {PLATE_PLACEHOLDER}, adım Ahmet Yılmaz."
 
 
 def test_both_in_one_question():

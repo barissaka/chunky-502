@@ -74,6 +74,23 @@ def mask_personal_data(text):
     return _PLATE.sub(_plate_or_text, text)
 
 
+# --- added: ekindenizozturk, CHUNKY-132, interface named in TC-08-4 (docs/testing/test-cases-v2.md) ---
+def mask_pii(text):
+    """Mask personal data in a question: the name the test cases use (TC-08-4, CHUNKY-188).
+
+    Scope agreed for US-08: Turkish ID numbers (any 11-digit number) and plate numbers only.
+    Names, addresses, e-mail addresses, spaced phone numbers and licence numbers are not masked.
+
+    Args:
+        text (str): a user question or message.
+
+    Returns:
+        str: the same result as mask_personal_data(text).
+    """
+    return mask_personal_data(text)
+# --- end of addition: ekindenizozturk, CHUNKY-132 ---
+
+
 def mask_history(history):
     """Mask every message of a session history.
 
