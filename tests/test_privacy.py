@@ -113,3 +113,19 @@ def test_model_request_has_no_personal_data(monkeypatch):
         assert raw not in everything
     assert TC_PLACEHOLDER in everything and PLATE_PLACEHOLDER in everything
 # --- end of addition: ekindenizozturk, CHUNKY-132 ---
+
+
+# --- added: ekindenizozturk, CHUNKY-132 (EN-32): the answer prompt must not ask for personal data ---
+def test_prompt_in_use_forbids_asking_for_personal_data():
+    """The prompt named in config/rag.yaml holds the personal data rule (rule 8 of answer_v6)."""
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    cfg = yaml.safe_load((root / "config" / "rag.yaml").read_text(encoding="utf-8"))
+    name = cfg["generation"]["prompt"]
+    text = (root / "prompts" / f"{name}.txt").read_text(encoding="utf-8")
+    assert "Never ask the user for their name, Turkish ID number" in text, name
+    assert TC_PLACEHOLDER in text and PLATE_PLACEHOLDER in text, name
+# --- end of addition: ekindenizozturk, CHUNKY-132 ---
