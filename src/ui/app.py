@@ -30,6 +30,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 
+from chunky.privacy import mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
 from texts import DOC_NAMES, T
 
 ROOT = Path(__file__).resolve().parent
@@ -477,8 +478,12 @@ asked = st.chat_input(T["input_placeholder"], disabled=busy) or clicked
 if asked and not busy:  # step 1: take the question
     asked = asked.strip()
     if asked:
+        # added: ekindenizozturk, CHUNKY-132 (EN-32). ID and plate numbers are masked before the question
+        # is kept in the session, shown or sent (local pipeline and /ask service alike).
+        typed_chars = len(asked)
+        asked = mask_personal_data(asked)
         st.session_state.messages.append({"role": "user", "content": asked[:MAX_QUESTION_CHARS]})
-        st.session_state.pending = {"question": asked[:MAX_QUESTION_CHARS], "typed_chars": len(asked)}
+        st.session_state.pending = {"question": asked[:MAX_QUESTION_CHARS], "typed_chars": typed_chars}  # changed: ekindenizozturk, CHUNKY-132. was: len(asked)
         st.rerun()
 
 if busy:  # step 2: answer the stored question

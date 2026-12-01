@@ -70,3 +70,37 @@ def test_history_is_masked_and_roles_kept():
     assert out[1] == history[1]
     assert history[0]["content"] == "34 ABC 123 plakam"  # input not changed in place
     assert mask_history(None) is None
+
+
+# --- added: ekindenizozturk, CHUNKY-132 (EN-32): what is sent to the model provider ---
+def test_model_request_has_no_personal_data(monkeypatch):
+    """answer() must search, send to the model and return only masked text (EN-32, step 3).
+
+    The search and the model call are replaced with fakes, so no index, login or network is used.
+    """
+    import chunky.answer as answer_module
+    from chunky.index import load_config
+
+    sent, searched = {}, {}
+
+    def fake_search(query, embedder, index, k, sparse_weight):
+        searched["query"] = query
+        return []
+
+    def fake_call_llm(messages, gen):
+        sent["messages"] = messages
+        return "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.", {}
+
+    monkeypatch.setattr(answer_module, "search", fake_search)
+    monkeypatch.setattr(answer_module, "call_llm", fake_call_llm)
+    cfg = load_config()
+    cfg["retrieval"] = {**cfg["retrieval"], "expand_refs": False}  # no index in this test
+    history = [{"role": "user", "content": "Plakam 06 A 1234, cezam ne?"},
+               {"role": "assistant", "content": "Netleştirmem gereken bir nokta var: ..."}]
+    result = answer_module.answer(f"TC {VALID_TC}, plaka 34 ABC 123. Puanım ne?", None, None, cfg, history=history)
+
+    everything = " ".join(m["content"] for m in sent["messages"]) + searched["query"] + result["question"]
+    for raw in (VALID_TC, "34 ABC 123", "06 A 1234"):
+        assert raw not in everything
+    assert TC_PLACEHOLDER in everything and PLATE_PLACEHOLDER in everything
+# --- end of addition: ekindenizozturk, CHUNKY-132 ---

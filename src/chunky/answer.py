@@ -23,6 +23,7 @@ import requests
 from chunky.clarify import history_messages, is_clarifying, retrieval_query  # CHUNKY-226 (US-12)
 from chunky.guard import DECLINE_REPLY, has_advice_notice, is_decline  # added: barissaka, CHUNKY-130 (US-06)
 from chunky.index import ROOT, search
+from chunky.privacy import mask_history, mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
 from chunky.refs import build_reference_map, expand_hits, hub_articles  # CHUNKY-179 (E5)
 
 # Chunk IDs as produced by chunk.py, e.g. KTK-m48, SAĞLIK-m4, KTY-cetvel4, KTK-m65A, KTK-islenemeyen.
@@ -115,6 +116,12 @@ def answer(question, embedder, index, cfg, history=None):
     Returns:
         dict: the answer, its citations and the run details (see the keys below).
     """
+    # --- added: ekindenizozturk, CHUNKY-132 (EN-32), personal data masking ---
+    # ID and plate numbers are replaced before the question is searched, sent to the model
+    # or returned, so they do not leave this process (see src/chunky/privacy.py).
+    question = mask_personal_data(question)
+    history = mask_history(history)
+    # --- end of addition: ekindenizozturk, CHUNKY-132 ---
     start = time.time()
     ret, gen = cfg["retrieval"], cfg["generation"]
     # CHUNKY-226 (US-12, AD-11): a later turn is searched together with the user's previous question(s),
