@@ -115,7 +115,9 @@ def mask_history(history):
 # verb ("yazın", "paylaşır mısınız", "belirtin" ...), and does not send the user to an outside channel
 # (e-Devlet, EGM, "sorgula ..."), where typing one's own plate is the right advice.
 _PD_ITEM = re.compile(
-    r"(plaka(?:nız|nızı|nızın|n[ıi]z)?\b|plaka numara|plaka no\b|t\.?\s?c\.?\s*(?:kimlik)?\s*(?:numara|no)"
+    # changed: ekindenizozturk, CHUNKY-188, after reading the E9 answers: the user's own plate only ("plakanızı"),
+    # not the word "plaka" in a question about a plate violation. was: plaka(?:nız|nızı|nızın|n[ıi]z)?\b
+    r"(plakan[ıi]z(?:[ıi]|[ıi]n)?\b|plaka numara|plaka no\b|t\.?\s?c\.?\s*(?:kimlik)?\s*(?:numara|no)"
     r"|kimlik numara|kimlik no\b|ehliyet numara|ehliyet no\b|sürücü belgesi numara|belge numara"
     r"|ad[ıi]n[ıi]z[ıi]?\b|isminiz|ad soyad)",
     re.IGNORECASE)

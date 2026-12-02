@@ -124,6 +124,9 @@ def test_asks_for_personal_data_finds_a_request(answer):
     "[PLAKA] plakalı aracınız için kırmızı ışık cezası 1.000 TL'dir.",
     "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.",
     "",
+    # added: ekindenizozturk, CHUNKY-188. Clarifying questions of E9 run 1 (v6 DPD-10, v5 DPD-11) that the first rule flagged
+    "Netleştirmem gereken bir nokta var: Plaka ile ilgili hangi ihlali yaptığınızı belirtir misiniz?",
+    "Netleştirmem gereken bir nokta var: Hangi plaka ihlali nedeniyle ceza alındığını belirtir misiniz?",
 ])
 def test_asks_for_personal_data_ignores_other_answers(answer):
     assert asks_for_personal_data(answer) == []
@@ -180,15 +183,14 @@ def test_model_request_has_no_personal_data(monkeypatch):
 
 
 # --- added: ekindenizozturk, CHUNKY-132 (EN-32): the answer prompt must not ask for personal data ---
-def test_prompt_in_use_forbids_asking_for_personal_data():
-    """The prompt named in config/rag.yaml holds the personal data rule (rule 8 of answer_v6)."""
+# changed: ekindenizozturk, CHUNKY-132. E9 kept answer_v5 in config/rag.yaml; answer_v6 stays in prompts/ as the
+# tested candidate. was: test_prompt_in_use_forbids_asking_for_personal_data (read the prompt of config/rag.yaml).
+def test_answer_v6_holds_the_personal_data_rule():
+    """prompts/answer_v6.txt, the candidate of experiment E9, holds the personal data rule (rule 8)."""
     from pathlib import Path
 
-    import yaml
-
     root = Path(__file__).resolve().parents[2]  # tests/unit/ -> repository root
-    cfg = yaml.safe_load((root / "config" / "rag.yaml").read_text(encoding="utf-8"))
-    name = cfg["generation"]["prompt"]
+    name = "answer_v6"
     text = (root / "prompts" / f"{name}.txt").read_text(encoding="utf-8")
     assert "Never ask the user for their name, Turkish ID number" in text, name
     assert TC_PLACEHOLDER in text and PLATE_PLACEHOLDER in text, name
