@@ -65,7 +65,13 @@ def local_error(e: Exception, project: str) -> str:
     """
     name = type(e).__name__
     print(f"[app] local pipeline error: {name}", flush=True)
-    if name in ("DefaultCredentialsError", "RefreshError") or "credentials" in str(e).lower():
+        # changed: zehranur, CHUNKY-185 (US-07, found in E8). was: TransportError fell through to err_generic.
+    # google.auth.exceptions.TransportError: the login token could not be refreshed because of the network.
+    # Checked first, because its message can contain "credentials" (that would make it err_auth).
+    if name == "TransportError":
+        print("[app] hint: network error while refreshing the Google Cloud login; check the connection", flush=True)
+        key = "err_model_unavailable"
+    elif name in ("DefaultCredentialsError", "RefreshError") or "credentials" in str(e).lower():
         print("[app] hint: run `gcloud auth application-default login` and reload the page", flush=True)
         key = "err_auth"
     elif isinstance(e, requests.exceptions.HTTPError) and e.response is not None:
