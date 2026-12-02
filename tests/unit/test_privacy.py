@@ -76,6 +76,31 @@ def test_mask_pii_is_the_same_masking():
     assert mask_pii(text) == f"TC {TC_PLACEHOLDER}, plaka {PLATE_PLACEHOLDER}, adım Ahmet Yılmaz."
 
 
+# --- added: ekindenizozturk, CHUNKY-188: the development set of personal data (docs/eval/dev-personal-data-v1.csv) ---
+# Known limit, kept on purpose: a plate glued to a word ("plakam34abc123") is not masked, because a looser
+# rule would also change ordinary text. The held-out test set (test-personal-data-v1.csv) is not used here:
+# it is run once in experiment E9, after the rule is frozen.
+DEV_KNOWN_MISSES = {"DPD-13"}
+
+
+def _dev_rows():
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "docs" / "eval" / "dev-personal-data-v1.csv"
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+@pytest.mark.parametrize("row", _dev_rows(), ids=lambda r: r["Case ID"])
+def test_development_set(row):
+    """Each case of the development set gives exactly its expected masked question."""
+    if row["Case ID"] in DEV_KNOWN_MISSES:
+        pytest.xfail("known limit: plate glued to a word")
+    assert mask_pii(row["Question"]) == row["Expected masked question"]
+# --- end of addition: ekindenizozturk, CHUNKY-188 ---
+
+
 def test_both_in_one_question():
     out = mask_personal_data(f"TC {VALID_TC}, plaka 34 ABC 123. Puanım ne?")
     assert out == f"TC {TC_PLACEHOLDER}, plaka {PLATE_PLACEHOLDER}. Puanım ne?"
