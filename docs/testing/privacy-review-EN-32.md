@@ -1,0 +1,76 @@
+# Privacy review of the chat assistant (EN-32, US-08)
+
+Chunky · US-08 Keep my personal data private ([CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132)) · EN-32 Add the privacy notice and review logs and API calls ([CHUNKY-189](https://chunky-502.atlassian.net/browse/CHUNKY-189)) · logging decision ([CHUNKY-187](https://chunky-502.atlassian.net/browse/CHUNKY-187))
+
+| Date | Reviewer(s) | Status |
+|---|---|---|
+| 2026-12-02 | Ekin Deniz Öztürk (Business Analyst); log and request review to be confirmed by the Data Science Architect | draft, to be approved by the team |
+
+Reviewed version: branch `CHUNKY-132-privacy`, merged with `main` at `64fd027` (PR #43 and #44); prompt `answer_v5` (kept in [E9](../../Markdown%20Template/12-experiment-cards/E9-personal-data.md)); local mode on the host laptop, the set-up of the pilot (AD-01).
+
+## 1. Logging decision (input of EN-32, CHUNKY-187)
+
+What the system may keep, from this sprint on. Basis: C-12 and AD-10 of the [design document](../../Markdown%20Template/11-system-architecture-design-document.md): national ID numbers and licence plates are masked before anything is logged or sent to a model, and only these are masked.
+
+| What | Rule |
+|---|---|
+| Chat history | Only in the browser session (`st.session_state`); cleared by **Yeni Sohbet** and when the tab is closed. Never written to disk or to a database. |
+| Question text | Masked by `chunky.privacy.mask_pii` as soon as it is typed (step 1 of `app.py`) and again in `answer()`, before it is shown, kept in the session, searched or sent to Vertex AI. |
+| Console output of the app | Only error class names, HTTP status codes and set-up hints. Never the question or the answer. |
+| Interaction log (US-13, Sprint 4; not built yet) | May keep only masked turns, guard decisions, retrieved article ids, answers and timings (design document, section 4). No session id, user id, IP address or browser data. Local file on the host laptop, listed in `.gitignore`, deleted at the end of the course. |
+| Model provider (Vertex AI) | Receives only masked text. Request-response logging and Data Access audit logs of the Vertex AI API stay off in the project `di502-rag-chatbot`. |
+| Experiment files (`docs/eval/runs/`, W&B) | Question ids, answers and metrics of development and test questions. Personal values only from the fake values of `dev-personal-data-v1.csv` and `test-personal-data-v1.csv`; never from a pilot participant. |
+| Pilot | Participant codes only (`docs/pilot/`); names and contact details stay outside the repository. |
+
+## 2. Step 1: the one-sentence privacy notice
+
+| Check | Result | Evidence |
+|---|---|---|
+| Text | "🔒 Kişisel verileriniz kaydedilmez; sayfayı kapattığınızda sohbet silinir." (one sentence) | `src/ui/texts.py`, key `privacy_notice` |
+| Shown on the page | Under the heading, on every load, also with the sidebar closed | `st.caption(T["privacy_notice"])` in `src/ui/app.py`; screenshot of 01/12/2026 |
+| Test | The key exists and is used by the page | `test_ui_texts.py::test_every_key_used_in_app_exists` (TC-08-5: Pass) |
+
+**Pass.**
+
+## 3. Step 2: the interface asks for no ID, licence or plate number and has no login
+
+| Check | Result | Evidence |
+|---|---|---|
+| No account or login | The chat page opens with the question box and no login (TC-08-2) | Manual check on localhost:8501; the Google Cloud login is the host laptop's, not the user's |
+| No form field for personal data | The page has only the question box, the example questions and **Yeni Sohbet** | `src/ui/app.py` |
+| The assistant does not ask for a name, ID, licence or plate number (TC-08-1) | **0 of 246 answers** ask for one (`answer_v5` and `answer_v6`, 3 repeats, 20 questions with an ID or plate number, 6 questions that invite such a request, 15 US-06 questions); the 2 answers flagged by the rule-based check were read and are questions about *which plate violation*, not requests for a plate number | E9 run 1: `docs/eval/runs/2026-12-02_E9_prompts_run1.jsonl`; manual check of 3 questions on 01/12/2026 ("Bana ceza geldi…", "Plakama kaç ceza var?", "Ehliyetime el konur mu?") |
+| Closing the page keeps nothing (TC-08-3) | After closing the tab and opening the page again the chat is empty; no file or database row is written | Manual check; section 4 below |
+
+**Pass.**
+
+## 4. Step 3: logs and requests to the model provider
+
+Test values used: fake ID numbers (`10000000146`, `10000000148`) and plates (`34 ABC 123`, `34-ABC-123`), typed into the chat page and the E9 sets.
+
+| Place | Result | How it was checked |
+|---|---|---|
+| Console output of the page (Streamlit) | No question text; only `[app] …` lines with error class names, HTTP status codes and hints | Code review of every `print` in `src/` (`app.py`, `logic.py`); Streamlit `gatherUsageStats = false` |
+| Files written while the page runs | None. The only files the package writes are the index and the chunks, built offline from the legal texts (`chunky.index`, `chunky.chunk`) | Code review of every `open(…, "w")` and `.write(` in `src/` |
+| Chat history | Only in `st.session_state`; the masked question is what is kept and shown | Code review; screenshot of 01/12/2026 (question shown with `[TC_KİMLİK]` and `[PLAKA]`) |
+| Requests to Vertex AI | Only masked text. Unit test: `answer()` with the search and the model call replaced; no raw ID or plate number in the messages, the search query or the result. E9: every one of the 246 requests captured; a raw value reached the model only for DPD-13 ("plakam34abc123", a plate glued to a word), the known limit of the rule | `test_privacy.py::test_model_request_has_no_personal_data`; E9 stage 3, check "no raw ID or plate number reaches the model except in the known misses of stage 2": PASS |
+| Search query (retrieval) | Built from the masked question and masked history | Same unit test |
+| Experiment files and W&B | No question text; question ids, answers, metrics; personal values only fake ones from the PD sets | Fields of the E9 run file; W&B group `E9-personal-data` |
+| Vertex AI request-response logging and Data Access audit logs in `di502-rag-chatbot` | **To confirm** | Project owner: Google Cloud console → IAM & Admin → Audit Logs → Vertex AI API (Data Read and Data Write unchecked) |
+| `/ask` service (API mode, CHUNKY-162) | Not reviewed: not in this repository; the pilot uses the local mode | Ask the service owner what it logs before the API mode is used with participants |
+
+**No personal data found in the logs or in the requests to the model, apart from the known limit (a plate glued to a word).** One item is still to confirm (Google Cloud audit logs).
+
+## 5. Findings and follow-ups (separate Jira items)
+
+| # | Finding | Where found | Suggested item |
+|---|---|---|---|
+| 1 | The plate rule changes some ordinary questions: "50 ile 70", "75 ile 120", "20 bin 500", "18 ton 500 kg", "08.30 ile 09.00" are read as plates, so their numbers do not reach the model (5 of 15 on the held-out test set) | E9, test set | Exclude common short Turkish words; measure on a new held-out set |
+| 2 | An ID number written with dashes ("234-567-890-60") is not masked | E9, test set | Add the dashed 3-3-3-2 form |
+| 3 | A plate glued to a word ("plakam34abc123") is not masked and reaches the model | E9, DPD-13 | Known limit; keep or tighten with item 1 |
+| 4 | The model sometimes writes `[PLAKA]` into its answer | E9, DPD-12 | Replace the placeholder with "aracınız" before showing the answer |
+| 5 | Vague own-case questions are often declined ("[PLAKA] plakalı aracıma radar cezası geldi.", "Ehliyetime el konur mu?"), with `answer_v5` as well | E9; manual check of 01/12/2026 | US-06 / US-12 decline behaviour |
+| 6 | "Plakama kaç ceza var?" is answered as "fines about plates", not "the assistant cannot look up your own record" | Manual check of 01/12/2026 | Prompt rule for own-record questions (point to e-Devlet) |
+
+## 6. Result
+
+Done when of EN-32: **one-sentence notice shown — yes; no personal data found in logs — yes**, with the Google Cloud audit log setting to be confirmed by the project owner.
