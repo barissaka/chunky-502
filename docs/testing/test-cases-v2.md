@@ -33,6 +33,8 @@ pytest markers: `unit`, `integration`, `live` (needs bge-m3 and a Google Cloud l
 | FOLLOW-10 | `tests/dataset/followup_set.csv` (CHUNKY-199) | 10 two-turn chats: 4 follow-ups, 2 topic changes, 2 corrections, 2 "missing part" turns | TC-03-1 |
 | AMBIG-8 | `tests/dataset/ambiguous_set.csv` | 8 questions missing a detail that changes the penalty, with the scripted option | TC-12-x |
 | CASE-5 | `tests/dataset/individual_case_set.csv` (CHUNKY-183) | 5 requests for advice on one's own case | TC-06-2 |
+| PD-DEV-46 | `docs/eval/dev-personal-data-v1.csv` (CHUNKY-188) | 20 questions with an ID or plate number (fake values), 20 hard negatives, 6 invite questions; the masking rule is tuned on it | TC-08-1, TC-08-4, E9 |
+| PD-TEST-30 | `docs/eval/test-personal-data-v1.csv` (CHUNKY-188) | 15 + 15 held-out cases, committed before the rule was tuned; scored once in E9 | TC-08-4, E9 |
 
 An answer counts as **correct** when the `eval.py` judge score is ≥ 0.7. TC-02-6 checks that threshold against the Domain Expert.
 
@@ -118,7 +120,7 @@ An answer counts as **correct** when the `eval.py` judge score is ≥ 0.7. TC-02
 
 | TC | Acceptance criterion | Type | Test | Pass if | Automated in | Status |
 |---|---|---|---|---|---|---|
-| TC-08-1 | Never asks for name, ID, licence or plate number | Dataset | Search the 40 D2 answers and the FOLLOW-10 / AMBIG-8 replies for such requests. | 0 requests | — | To run |
+| TC-08-1 | Never asks for name, ID, licence or plate number | Dataset | Search the 40 D2 answers and the FOLLOW-10 / AMBIG-8 replies for such requests (`chunky.privacy.asks_for_personal_data`, then every flagged answer read). | 0 requests | `notebooks/15_personal_data_experiment.ipynb` (E9) | Pass on the PD-DEV-46 and US-06 development questions (E9 run 1: 0 of 246 answers, ekindenizozturk); D2 and FOLLOW-10 to run |
 | TC-08-2 | No account or login | Manual | Open the address in a new private window. | The question box opens with no login | — | To run |
 | TC-08-3 | Closing the page keeps nothing linked to the user | Integration + Manual | Ask, close, reopen in a new private window; inspect server memory and logs. | Empty chat; no stored record has a session or user id | — | To run |
 | TC-08-4 | Personal data in a question is not stored beyond the chat | Unit + Integration | Unit: `mask_pii` on 5 sentences with an ID or plate number (two plate forms, dashes, lower case) and 10 legal sentences (article numbers, km/s, TL, dates, licence classes); scope: ID and plate numbers only (C-12, AD-10). Integration: `answer()` with the search and the model call replaced; the messages sent to Vertex AI, the search query and the returned question are checked. | Unit: 5 of 5 masked, 0 of 10 legal sentences changed. Integration: no raw ID or plate number in the request to the model | `test_pending_features.py::test_mask_pii_*`, `test_privacy.py::test_model_request_has_no_personal_data` | Pass (CHUNKY-188, ekindenizozturk) |

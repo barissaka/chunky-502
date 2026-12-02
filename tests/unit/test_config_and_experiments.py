@@ -19,7 +19,8 @@ BASELINE_CARDS = ("E1-baseline.md", "E3-")      # RAG baseline and long-context 
 # the test then guards it (an XPASS in the report means: remove it now).
 NOT_YET_IN_WANDB = {"E4-reranker", "E5-reference-expansion", "E6-clarifying-question", "E7-deepseek-evren-longcontext"}
 SPRINT3_START = date(2026, 11, 18)          # W&B tracking is required from Sprint 3 on
-WANDB = re.compile(r"https://(?:wandb\.ai|api\.wandb\.ai)/\S+")
+# changed: zehranur, CHUNKY-186. was: wandb.ai links only; the team's W&B runs on CoreWeave (README, "Tracking experiments")
+WANDB = re.compile(r"https://(?:wandb\.ai|api\.wandb\.ai|forge\.coreweave\.com/wandb)/\S+")
 
 
 def test_rag_yaml_has_only_product_sections(cfg):
