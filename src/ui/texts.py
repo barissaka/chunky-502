@@ -59,7 +59,8 @@ T = {
     "spinner_waiting_api": "Cevap hazırlanıyor… (bu işlem birkaç dakika sürebilir)",
     "writing": "_cevap yazılıyor…_",
     "cursor": " ▌",
-    "empty_answer": "Cevap boş geldi. Lütfen soruyu yeniden sorun; sorun sürerse soru numarasını bildirin.",
+    # changed: zehranur, CHUNKY-185 (US-07). was: "Cevap boş geldi. Lütfen soruyu yeniden sorun; sorun sürerse soru numarasını bildirin."
+    "empty_answer": "Bu soru için cevap oluşturulamadı. Lütfen tekrar deneyin.",
     "interpreted_as": "Soru şu şekilde yorumlandı: _{q}_",
 
     # --- ret sebepleri (refusal_reason → kullanıcıya gösterilen açıklama)
@@ -91,15 +92,32 @@ T = {
     "rerank_off": "kapalı",
 
     # --- hatalar
+    # --- changed: zehranur, CHUNKY-184 (US-07), error texts ---
+    # Each text says what happened and what the user can do next (AC1), and holds no technical
+    # details: no HTTP code, URL, project name, exception name or command (AC4). The developer
+    # hints that were here (gcloud login, building the index, the project name) are printed to the
+    # terminal by src/ui/logic.py and listed in the README. err_local was not used and is removed.
+    # was:
+    #   err_auth:          "Google Cloud girişi bulunamadı. Terminalde `gcloud auth application-default login` komutunu çalıştırıp sayfayı yenileyin."
+    #   err_permission:    "Google Cloud'daki cevap modeline erişim izni yok (kod {code}). Hesabınızın `{project}` projesine erişimi olduğundan emin olun."
+    #   err_index_missing: "Arama dizini bulunamadı. Proje klasöründe `python -m chunky.index` komutunu çalıştırıp sayfayı yenileyin."
+    #   err_timeout:       "Cevap süresi aşıldı. Lütfen soruyu kısaltıp tekrar deneyin."
+    #   err_connection:    "Servise bağlanılamadı ({url}). Servisin çalıştığından emin olun."
+    #   err_generic:       "Beklenmeyen bir hata oluştu (kod {code}). Lütfen tekrar deneyin."
     "err_bad_request": "Soru gönderilemedi (geçersiz istek). Lütfen soruyu kontrol edip tekrar deneyin.",
     "err_model_unavailable": "Cevap modeli şu anda kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
-    "err_auth": "Google Cloud girişi bulunamadı. Terminalde `gcloud auth application-default login` komutunu çalıştırıp sayfayı yenileyin.",
-    "err_permission": "Google Cloud'daki cevap modeline erişim izni yok (kod {code}). Hesabınızın `{project}` projesine erişimi olduğundan emin olun.",
-    "err_index_missing": "Arama dizini bulunamadı. Proje klasöründe `python -m chunky.index` komutunu çalıştırıp sayfayı yenileyin.",
-    "err_timeout": "Cevap süresi aşıldı. Lütfen soruyu kısaltıp tekrar deneyin.",
-    "err_connection": "Servise bağlanılamadı ({url}). Servisin çalıştığından emin olun.",
-    "err_generic": "Beklenmeyen bir hata oluştu (kod {code}). Lütfen tekrar deneyin.",
-    "err_local": "Yerel pipeline hatası: {err}",
+    "err_auth": "Cevap servisine şu anda erişilemiyor. Lütfen biraz sonra tekrar deneyin.",
+    "err_permission": "Cevap modeline şu anda erişilemiyor. Lütfen biraz sonra tekrar deneyin; sorun sürerse sistem yöneticisine bildirin.",
+    "err_index_missing": "Asistan henüz hazır değil. Lütfen biraz sonra tekrar deneyin.",
+    "err_timeout": "Cevap 60 saniye içinde hazırlanamadı. Lütfen tekrar deneyin.",
+    "err_connection": "Cevap servisine bağlanılamadı. Lütfen biraz sonra tekrar deneyin.",
+    "err_generic": "Beklenmeyen bir sorun oluştu. Lütfen tekrar deneyin.",
+    # added: zehranur, CHUNKY-185 (US-07 AC2). Shown with err_timeout, above the retry button.
+    "delay_notice": "Cevap gecikti. Aynı soruyu yeniden göndermek için «Tekrar dene» düğmesine basın.",
+    "retry": "Tekrar dene",
+    # added: zehranur, CHUNKY-163 (US-01 AC4). Shown when the user sends a blank message; nothing is sent.
+    "empty_question": "Lütfen bir soru yazın.",
+    # --- end of change: zehranur, CHUNKY-184 ---
 }
 
 # Belge kısaltmaları → tam ad (kaynak satırlarında ve raporlarda)

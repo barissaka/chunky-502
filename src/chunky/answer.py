@@ -59,7 +59,13 @@ def call_llm(messages, gen):
     # that sends no reply within timeout_s seconds is dropped and sent again, at most `attempts`
     # times in total. The defaults keep the earlier behaviour (180 s, one attempt): the team
     # decides the values after the reranker is added. The second measured run used 25 s and 2 attempts.
-    timeout_s, attempts = gen.get("timeout_s", 180), gen.get("attempts", 1)
+    # --- changed: zehranur, CHUNKY-185 (US-07 AC2), default time limit 60 s ---
+    # was: timeout_s, attempts = gen.get("timeout_s", 180), gen.get("attempts", 1)
+    # US-07 and US-11 allow at most 60 s for an answer, so without a setting in config/rag.yaml the
+    # request now waits 60 s (one attempt) instead of 180 s. With retries, keep timeout_s x attempts
+    # below 60 s in config/rag.yaml (for example 25 s x 2 attempts), otherwise the user waits longer.
+    timeout_s, attempts = gen.get("timeout_s", 60), gen.get("attempts", 1)
+    # --- end of change: zehranur, CHUNKY-185 ---
     for attempt in range(1, attempts + 1):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {creds.token}"}, json=body, timeout=timeout_s)
@@ -72,7 +78,13 @@ def call_llm(messages, gen):
     data = r.json()
     usage = dict(data.get("usage") or {})  # changed: barissaka, CHUNKY-191. was: data.get("usage", {}) passed on directly
     usage["llm_attempts"] = attempt  # added: barissaka, CHUNKY-191. 1 = answered at the first try, 2 = after one retry
-    return data["choices"][0]["message"]["content"], usage
+    # --- changed: zehranur, CHUNKY-185 (US-07) ---
+    # was: return data["choices"][0]["message"]["content"], usage
+    # The model may return "content": null (for example when its reasoning used all tokens). Return ""
+    # so that the page shows the Turkish "empty answer" message instead of crashing on None.
+    content = data["choices"][0]["message"].get("content") or ""
+    # --- end of change: zehranur, CHUNKY-185 ---
+    return content, usage
 
 
 # CHUNKY-179 (E5): reference map of the loaded index, built once per index (chunk ID -> referenced chunk IDs).

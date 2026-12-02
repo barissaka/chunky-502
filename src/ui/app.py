@@ -31,10 +31,11 @@ import requests
 import streamlit as st
 
 from chunky.privacy import mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
+from logic import MAX_QUESTION_CHARS, DelayError, UIError, check_question, local_error  # added: zehranur, CHUNKY-185 (US-07)
 from texts import DOC_NAMES, T
 
 ROOT = Path(__file__).resolve().parent
-MAX_QUESTION_CHARS = 1000
+# removed: zehranur, CHUNKY-185 (US-07). MAX_QUESTION_CHARS = 1000 now comes from logic.py
 
 
 # ----------------------------------------------------------------------------- .env settings
@@ -65,12 +66,11 @@ def _load_env() -> None:
 
 _load_env()
 API_URL = os.environ.get("CHUNKY_API_URL", "").strip().rstrip("/")
-API_TIMEOUT = float(os.environ.get("CHUNKY_API_TIMEOUT_S", "600"))
+# changed: zehranur, CHUNKY-185 (US-07 AC2, US-11). was: "600". An answer may take at most 60 s.
+API_TIMEOUT = float(os.environ.get("CHUNKY_API_TIMEOUT_S", "60"))
 API_MODE = bool(API_URL)
 
-
-class UIError(Exception):
-    """Error whose message is a Turkish text meant to be shown to the user as is."""
+# removed: zehranur, CHUNKY-185 (US-07). class UIError now comes from logic.py
 
 
 # ----------------------------------------------------------------------------- local mode: the team pipeline
@@ -103,39 +103,15 @@ if not API_MODE:
         try:
             index = load_index()
         except FileNotFoundError:
+            print("[app] hint: index/bge-m3 not found; run `python -m chunky.index`", flush=True)  # added: zehranur, CHUNKY-185 (US-07 AC4)
             raise UIError(T["err_index_missing"])
         embedder = Embedder(emb["model"], emb["revision"], emb["max_tokens"])
         by_id = {c["chunk_id"]: c for c in index[2]}
         return embedder, index, by_id
 
 
-def _local_error(e: Exception) -> str:
-    """Turn an error of the local pipeline into a Turkish message that says what to do.
-
-    The technical details are printed to the terminal; the user sees only the message.
-
-    Args:
-        e: the exception raised by ``chunky.answer.answer``.
-
-    Returns:
-        str: one of the error texts of ``texts.T``: missing Google Cloud login, no access
-        to the project (HTTP 401/403/404), model unavailable (HTTP 429/5xx or a network
-        error), timeout, or a generic error with the exception name.
-    """
-    print(f"[app] yerel pipeline hatası: {type(e).__name__}: {e}", flush=True)
-    if type(e).__name__ == "DefaultCredentialsError" or "credentials" in str(e).lower():
-        return T["err_auth"]
-    if isinstance(e, requests.exceptions.HTTPError) and e.response is not None:
-        code = e.response.status_code
-        if code in (401, 403, 404):
-            return T["err_permission"].format(code=code, project=CFG["generation"]["project"])
-        if code in (429, 500, 502, 503):
-            return T["err_model_unavailable"]
-    if isinstance(e, requests.exceptions.Timeout):
-        return T["err_timeout"]
-    if isinstance(e, requests.exceptions.RequestException):
-        return T["err_model_unavailable"]
-    return T["err_generic"].format(code=type(e).__name__)
+# removed: zehranur, CHUNKY-185 (US-07). _local_error moved to logic.py as local_error(e, project),
+# so that it can be unit-tested without starting Streamlit.
 
 
 def answer_local(question: str, history: list[dict] | None = None) -> dict:
@@ -160,7 +136,9 @@ def answer_local(question: str, history: list[dict] | None = None) -> dict:
         (prompt and completion tokens).
 
     Raises:
-        UIError: if the pipeline fails; the message comes from ``_local_error``.
+        DelayError: if the model sends no reply within ``generation.timeout_s`` (US-07 AC2).
+        UIError: if the pipeline fails in any other way, or the model returns an empty answer;
+            the message comes from ``logic.local_error``.
     """
     embedder, index, by_id = _pipeline()
     gen, ret = CFG["generation"], CFG["retrieval"]
@@ -168,8 +146,15 @@ def answer_local(question: str, history: list[dict] | None = None) -> dict:
         try:
             r = chunky_answer(question, embedder, index, CFG, history=history)  # changed: CHUNKY-226 (US-12). was: no history
         except Exception as e:
-            raise UIError(_local_error(e))
+            # changed: zehranur, CHUNKY-185 (US-07). was: raise UIError(_local_error(e))
+            # A timeout raises DelayError, so that the page offers "Tekrar dene".
+            cls = DelayError if isinstance(e, requests.exceptions.Timeout) else UIError
+            raise cls(local_error(e, gen["project"]))
     text = (r["answer"] or "").strip()
+    # added: zehranur, CHUNKY-185 (US-07 AC1). An empty answer is a system failure, not a refusal:
+    # before, it was shown as "Lütfen trafik mevzuatıyla ilgili bir soru yazın", as if the user were at fault.
+    if not text:
+        raise UIError(T["empty_answer"])
     sources = []
     for cid in r["cited"]:
         c = by_id.get(cid)
@@ -189,9 +174,12 @@ def answer_local(question: str, history: list[dict] | None = None) -> dict:
     return {
         "request_id": "local-" + time.strftime("%Y%m%d-%H%M%S"),
         "question": question,
-        "answer": text or T["empty_answer"],
-        "refused": declined or not text,  # changed: barissaka, CHUNKY-130 (US-06). was: not text
-        "refusal_reason": "not_in_corpus" if declined else (None if text else "empty_or_invalid"),  # changed: barissaka, CHUNKY-130 (US-06). was: None if text else "empty_or_invalid"
+        # changed: zehranur, CHUNKY-185 (US-07). An empty answer now raises UIError above, so text is never empty here.
+        # was: "answer": text or T["empty_answer"], "refused": declined or not text,
+        #      "refusal_reason": "not_in_corpus" if declined else (None if text else "empty_or_invalid")
+        "answer": text,
+        "refused": declined,  # changed: barissaka, CHUNKY-130 (US-06)
+        "refusal_reason": "not_in_corpus" if declined else None,  # changed: barissaka, CHUNKY-130 (US-06)
         "clarifying": bool(r.get("clarifying")),  # added: CHUNKY-226 (US-12). True = the reply is one clarifying question
         "advice_notice": bool(r.get("advice_notice")),  # added: barissaka, CHUNKY-130 (US-06). True = answer ends with the no-advice notice
         "sources": sources,
@@ -234,8 +222,9 @@ def answer_api(question: str, opts: dict | None) -> dict:
         answer with ``refused = True`` and the matching Turkish refusal text.
 
     Raises:
-        UIError: on a timeout, a connection error, or HTTP 400, 503, 504 or any other
-        error status, with a Turkish message.
+        DelayError: on a timeout or HTTP 504 (US-07 AC2).
+        UIError: on a connection error, or HTTP 400, 503 or any other error status, with a
+            Turkish message.
     """
     payload: dict = {"question": question, "client": {"name": "streamlit-ui", "version": "0.2"}}
     if opts:
@@ -244,9 +233,9 @@ def answer_api(question: str, opts: dict | None) -> dict:
         with st.spinner(T["spinner_waiting_api"]):
             r = requests.post(f"{API_URL}/ask", json=payload, timeout=API_TIMEOUT)
     except requests.exceptions.Timeout:
-        raise UIError(T["err_timeout"])
+        raise DelayError(T["err_timeout"])  # changed: zehranur, CHUNKY-185 (US-07 AC2). was: UIError
     except requests.exceptions.RequestException:
-        raise UIError(T["err_connection"].format(url=API_URL))
+        raise UIError(T["err_connection"])  # changed: zehranur, CHUNKY-185 (US-07 AC4). was: .format(url=API_URL)
     if r.status_code == 200:
         data = r.json()
         for key, default in (("refused", False), ("refusal_reason", None), ("sources", []),
@@ -270,8 +259,9 @@ def answer_api(question: str, opts: dict | None) -> dict:
     if r.status_code == 503:
         raise UIError(T["err_model_unavailable"])
     if r.status_code == 504:
-        raise UIError(T["err_timeout"])
-    raise UIError(T["err_generic"].format(code=r.status_code))
+        raise DelayError(T["err_timeout"])  # changed: zehranur, CHUNKY-185 (US-07 AC2). was: UIError
+    print(f"[app] /ask service returned HTTP {r.status_code}", flush=True)  # added: zehranur, CHUNKY-185 (US-07 AC4)
+    raise UIError(T["err_generic"])  # changed: zehranur, CHUNKY-185 (US-07 AC4). was: .format(code=r.status_code)
 
 
 # ----------------------------------------------------------------------------- page
@@ -457,9 +447,44 @@ for c, ex in zip(cols, T["examples"]):
     if c.button(ex, use_container_width=True, disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         clicked = ex
 
+# --- added: zehranur, CHUNKY-185 (US-07 AC2), "Tekrar dene" ---
+def retry_question(question: str) -> None:
+    """Send the same question again after a delay (callback of the "Tekrar dene" button).
+
+    Runs before the page is drawn again: the delayed error message is removed (the user's
+    question stays on screen, AC3) and the question is stored in ``pending``, so step 2 below
+    answers it under the progress indicator, as for a newly typed question (CHUNKY-133).
+
+    Args:
+        question: the question of the delayed answer, as it was sent.
+
+    Returns:
+        None. Changes ``st.session_state.messages`` and ``st.session_state.pending``.
+    """
+    msgs = st.session_state.messages
+    if msgs and msgs[-1].get("delayed"):
+        msgs.pop()
+    st.session_state.pending = {"question": question, "typed_chars": len(question)}
+# --- end of addition: zehranur, CHUNKY-185 ---
+
+
+last_message = st.session_state.messages[-1] if st.session_state.messages else None  # added: zehranur, CHUNKY-185
 for m in st.session_state.messages:
     with st.chat_message(m["role"], avatar=T["avatar_user"] if m["role"] == "user" else T["avatar_assistant"]):
+        # --- added: zehranur, CHUNKY-185 (US-07) ---
+        # An error stays a red error box after the page is drawn again (before, it became plain text).
+        # Under the latest message only, a delayed answer also shows the delay notice and "Tekrar dene" (AC2).
+        if m.get("error"):
+            st.error(m["content"])
+            if m.get("delayed") and m is last_message:
+                st.warning(T["delay_notice"])
+                st.button(T["retry"], key="retry", icon=":material/refresh:", disabled=busy,
+                          on_click=retry_question, args=(m["question"],))
+            continue
+        # --- end of addition: zehranur, CHUNKY-185 ---
         show_answer(st, m["content"], m.get("result"))  # changed: barissaka, CHUNKY-130 (US-06). was: st.markdown(m["content"])
+        if m.get("note"):  # added: zehranur, CHUNKY-163 (US-01 AC4). The question was cut to MAX_QUESTION_CHARS
+            st.warning(m["note"])
         if m["role"] == "assistant" and m.get("result"):
             render_sources(m["result"])
             # added: CHUNKY-226 (US-12). The options of the last clarifying question are buttons that send the option.
@@ -476,24 +501,32 @@ for m in st.session_state.messages:
 asked = st.chat_input(T["input_placeholder"], disabled=busy) or clicked
 
 if asked and not busy:  # step 1: take the question
-    asked = asked.strip()
-    if asked:
+    # --- changed: zehranur, CHUNKY-163 (US-01 AC4) ---
+    # was: asked = asked.strip(); a blank message was silently dropped, without telling the user.
+    # now: logic.check_question strips the text; a blank one is not sent and the user is asked to type a question.
+    question, note = check_question(asked)
+    if question is None:
+        st.warning(T["empty_question"])
+    else:
         # added: ekindenizozturk, CHUNKY-132 (EN-32). ID and plate numbers are masked before the question
         # is kept in the session, shown or sent (local pipeline and /ask service alike).
-        typed_chars = len(asked)
-        asked = mask_personal_data(asked)
-        st.session_state.messages.append({"role": "user", "content": asked[:MAX_QUESTION_CHARS]})
-        st.session_state.pending = {"question": asked[:MAX_QUESTION_CHARS], "typed_chars": typed_chars}  # changed: ekindenizozturk, CHUNKY-132. was: len(asked)
+        question = mask_personal_data(question)
+        user_message = {"role": "user", "content": question}
+        if note:  # longer than MAX_QUESTION_CHARS: cut; the warning is kept with the message, so it outlives st.rerun()
+            user_message["note"] = T["input_too_long"].format(n=len(asked.strip()), max=MAX_QUESTION_CHARS)
+        st.session_state.messages.append(user_message)
+        st.session_state.pending = {"question": question, "typed_chars": len(asked.strip())}
         st.rerun()
+    # --- end of change: zehranur, CHUNKY-163 ---
 
 if busy:  # step 2: answer the stored question
     question = st.session_state.pending["question"]
-    typed_chars = st.session_state.pending["typed_chars"]
-    if typed_chars > MAX_QUESTION_CHARS:
-        st.warning(T["input_too_long"].format(n=typed_chars, max=MAX_QUESTION_CHARS))
+    # removed: zehranur, CHUNKY-163 (US-01 AC4). The "input_too_long" warning was drawn here and
+    # disappeared at the st.rerun() below; it is now stored with the user message and drawn with it.
     with st.chat_message("assistant", avatar=T["avatar_assistant"]):
         box = st.empty()
         result = None
+        failure: dict = {}  # added: zehranur, CHUNKY-185 (US-07). Filled when the answer fails
         try:
             history = session_history(st.session_state.messages[:-1])  # added: CHUNKY-226 (US-12)
             result = answer_api(question, opts) if API_MODE else answer_local(question, history)  # changed: CHUNKY-226 (US-12). was: answer_local(question)
@@ -503,16 +536,30 @@ if busy:  # step 2: answer the stored question
             if result.get("question") and result["question"] != question:
                 st.caption(T["interpreted_as"].format(q=result["question"]))
             show_answer(box, text, result)  # changed: barissaka, CHUNKY-130 (US-06). was: box.markdown(text)
+        # --- changed: zehranur, CHUNKY-185 (US-07) ---
+        # DelayError must come before UIError (it is a subclass). The failure is stored with the message,
+        # so that the error box, the delay notice and "Tekrar dene" are drawn again after st.rerun().
+        except DelayError as e:  # no answer within the time limit (AC2)
+            text = str(e)
+            box.error(text)
+            failure = {"error": True, "delayed": True, "question": question}
         except UIError as e:
             text = str(e)
             box.error(text)
-        except Exception as e:  # unexpected error: Turkish message to the user, details to the terminal
-            print(f"[app] beklenmeyen hata: {type(e).__name__}: {e}", flush=True)
-            text = T["err_generic"].format(code=type(e).__name__)
+            failure = {"error": True}
+        except Exception as e:  # unexpected error: Turkish message to the user, class name to the terminal (AC4)
+            # was: print(f"... {type(e).__name__}: {e}") and T["err_generic"].format(code=type(e).__name__)
+            # str(e) is no longer printed (it may hold the question, US-08) and the name is no longer shown.
+            print(f"[app] unexpected error: {type(e).__name__}", flush=True)
+            text = T["err_generic"]
             box.error(text)
+            failure = {"error": True}
+        # --- end of change: zehranur, CHUNKY-185 ---
         if result:
             render_sources(result)
-    st.session_state.messages.append({"role": "assistant", "content": text, "result": result})
+    # changed: zehranur, CHUNKY-185 (US-07). was: {"role": "assistant", "content": text, "result": result}
+    # An error message keeps result = None, so session_history (US-12) still leaves it out.
+    st.session_state.messages.append({"role": "assistant", "content": text, "result": result, **failure})
     st.session_state.pending = None
     st.rerun()  # draw the page again with the question box and the buttons enabled
 # --- end of change: barissaka, CHUNKY-133 ---
