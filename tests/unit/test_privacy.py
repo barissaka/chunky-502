@@ -3,7 +3,7 @@
 Added by ekindenizozturk for CHUNKY-132 (personal data not saved), sub-task EN-32.
 They call no model and need no index, Google Cloud login or network.
 
-Run from the repository root:  python -m pytest tests/test_privacy.py
+Run from the repository root:  python -m pytest tests/unit/test_privacy.py
 """
 
 import pytest
@@ -16,6 +16,8 @@ from chunky.privacy import (
     mask_personal_data,
     mask_pii,  # added: ekindenizozturk, CHUNKY-132 (name used by TC-08-4)
 )
+
+pytestmark = pytest.mark.unit
 
 VALID_TC = "10000000146"  # passes the check-digit rule; not a real person's number
 
@@ -130,7 +132,7 @@ def test_prompt_in_use_forbids_asking_for_personal_data():
 
     import yaml
 
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]  # tests/unit/ -> repository root
     cfg = yaml.safe_load((root / "config" / "rag.yaml").read_text(encoding="utf-8"))
     name = cfg["generation"]["prompt"]
     text = (root / "prompts" / f"{name}.txt").read_text(encoding="utf-8")

@@ -69,12 +69,13 @@ def test_local_error_maps_each_failure_to_its_message(exc, key):
 
 
 # ----------------------------------------------------------------------------- US-08 (CHUNKY-188)
+# changed: ekindenizozturk, CHUNKY-188 (US-08). National ID numbers and licence plates only: the design document
+# says only these are masked (C-12, AD-10, agreed with the course assistant). was: also a name, an address,
+# a spaced phone number, an e-mail address and a licence number (not in the scope of US-08).
 PERSONAL = [
     "T.C. kimlik numaram 12345678950, cezam ne?", "34 ABC 123 plakalı aracım için ceza nedir?",
-    "06A1234 plakalı aracım çekildi.", "Ben Ahmet Yılmaz, ehliyetim alındı.",
-    "Adresim Atatürk Mah. 12. Sok. No: 5 Çankaya/Ankara.", "Telefonum 0532 123 45 67.",
-    "Ayşe Demir'in arabası bana çarptı.", "Ehliyet numaram 123456, ne yapmalıyım?",
-    "E-postam ahmet.yilmaz@example.com", "Mehmet Kaya adına kayıtlı 35 KL 4567 plakalı araç.",
+    "06A1234 plakalı aracım çekildi.", "Kayıtlı 35 KL 4567 plakalı araç.",
+    "Plakam 34-abc-123, TC 10000000146.",
 ]
 CLEAN = ["2918 sayılı Kanun Madde 48 nedir?", "50 km/s hız sınırı", "1.234 TL para cezası",
          "17/10/1996 tarihli değişiklik", "B sınıfı ehliyet", "KTK-m48 ve KTY-m97",
@@ -83,11 +84,10 @@ CLEAN = ["2918 sayılı Kanun Madde 48 nedir?", "50 km/s hız sınırı", "1.234
 
 @pytest.mark.parametrize("text", PERSONAL)
 def test_mask_pii_hides_personal_data(text):
-    """src/chunky/privacy.py: mask_pii(text) -> text with personal data replaced by [MASKED]-style tags."""
+    """src/chunky/privacy.py: mask_pii(text) -> text with ID and plate numbers replaced by [TC_KİMLİK], [PLAKA]."""
     mask = _need("chunky.privacy", "mask_pii")
     out = mask(text)
-    for secret in ("12345678950", "34 ABC 123", "06A1234", "Ahmet", "Yılmaz", "Atatürk Mah", "0532",
-                   "Ayşe", "123456", "example.com", "Mehmet", "35 KL 4567"):
+    for secret in ("12345678950", "34 ABC 123", "06A1234", "35 KL 4567", "34-abc-123", "10000000146"):
         assert secret not in out
 
 
