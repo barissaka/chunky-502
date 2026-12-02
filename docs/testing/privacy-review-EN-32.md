@@ -39,7 +39,7 @@ What the system may keep, from this sprint on. Basis: C-12 and AD-10 of the [des
 | No account or login | The chat page opens with the question box and no login (TC-08-2) | Manual check on localhost:8501; the Google Cloud login is the host laptop's, not the user's |
 | No form field for personal data | The page has only the question box, the example questions and **Yeni Sohbet** | `src/ui/app.py` |
 | The assistant does not ask for a name, ID, licence or plate number (TC-08-1) | **0 of 246 answers** ask for one (`answer_v5` and `answer_v6`, 3 repeats, 20 questions with an ID or plate number, 6 questions that invite such a request, 15 US-06 questions); the 2 answers flagged by the rule-based check were read and are questions about *which plate violation*, not requests for a plate number | E9 run 1: `docs/eval/runs/2026-12-02_E9_prompts_run1.jsonl`; manual check of 3 questions on 01/12/2026 ("Bana ceza geldi…", "Plakama kaç ceza var?", "Ehliyetime el konur mu?") |
-| Closing the page keeps nothing (TC-08-3) | After closing the tab and opening the page again the chat is empty; no file or database row is written | Manual check; section 4 below |
+| Closing the page keeps nothing (TC-08-3) | After closing the tab and opening the page again the chat is empty; no file or database row is written | Manual check on localhost:8501, 02/12/2026: a question with a plate asked (shown as `[PLAKA]`, notice visible), tab closed, page opened again |
 
 **Pass.**
 
