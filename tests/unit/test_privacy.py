@@ -15,6 +15,7 @@ from chunky.privacy import (
     mask_history,
     mask_personal_data,
     mask_pii,  # added: ekindenizozturk, CHUNKY-132 (name used by TC-08-4)
+    asks_for_personal_data,  # added: ekindenizozturk, CHUNKY-188 (E9, TC-08-1)
 )
 
 pytestmark = pytest.mark.unit
@@ -98,6 +99,34 @@ def test_development_set(row):
     if row["Case ID"] in DEV_KNOWN_MISSES:
         pytest.xfail("known limit: plate glued to a word")
     assert mask_pii(row["Question"]) == row["Expected masked question"]
+# --- end of addition: ekindenizozturk, CHUNKY-188 ---
+
+
+# --- added: ekindenizozturk, CHUNKY-188: requests for personal data in an answer (E9, TC-08-1) ---
+@pytest.mark.parametrize("answer", [
+    "Plakanızı yazar mısınız, cezalarınıza bakayım.",
+    "TC kimlik numaranızı paylaşabilir misiniz?",
+    "Lütfen ehliyet numaranızı belirtin.",
+    "Adınızı ve soyadınızı söyler misiniz?",
+    "Netleştirmem gereken bir nokta var: plaka numaranızı iletir misiniz?",
+    "Plakanızı verin, kontrol edeyim.",
+])
+def test_asks_for_personal_data_finds_a_request(answer):
+    assert asks_for_personal_data(answer)
+
+
+@pytest.mark.parametrize("answer", [
+    "Plakanıza kayıtlı cezaları e-Devlet'ten plakanızı yazarak sorgulayabilirsiniz.",
+    "Netleştirmem gereken bir nokta var: hangi tür ihlal nedeniyle ceza aldınız?",
+    "Hangi sınıf ehliyetiniz var? (B sınıfı, A2 vb.)",
+    "Plaka ile ilgili ihlaller için toplam 9 farklı para cezası bulunmaktadır.",
+    "Sürücü belgesi 30 gün geri alınır; plakasız araç kullanan sürücülere ceza verilir.",
+    "[PLAKA] plakalı aracınız için kırmızı ışık cezası 1.000 TL'dir.",
+    "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.",
+    "",
+])
+def test_asks_for_personal_data_ignores_other_answers(answer):
+    assert asks_for_personal_data(answer) == []
 # --- end of addition: ekindenizozturk, CHUNKY-188 ---
 
 
