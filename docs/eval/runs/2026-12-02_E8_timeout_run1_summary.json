@@ -1,0 +1,288 @@
+{
+  "run": "run1",
+  "commit": "64fd027",
+  "cases": "docs/eval/dev-clarify-v1.csv",
+  "repeats": 3,
+  "time_limit_s": 60,
+  "configs": {
+    "t180-a1": {
+      "timeout_s": 180,
+      "attempts": 1
+    },
+    "t60-a1": {
+      "timeout_s": 60,
+      "attempts": 1
+    },
+    "t25-a2": {
+      "timeout_s": 25,
+      "attempts": 2
+    }
+  },
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "tests": {
+    "report": "2026-12-02_E8_tests_run1.xml",
+    "summary": {
+      "passed": 107,
+      "failed": 0,
+      "error": 0,
+      "skipped": 24,
+      "xfailed": 2,
+      "total": 133,
+      "pass_rate": 1.0
+    },
+    "pass": true
+  },
+  "aggregate": {
+    "t180-a1": {
+      "within_60s": {
+        "mean": 0.952,
+        "std": 0.067
+      },
+      "delay_notice": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0.048,
+        "std": 0.067
+      },
+      "retried": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "answered_over_60s": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 6.233,
+        "std": 0.047
+      },
+      "seconds_p95": {
+        "mean": 7.833,
+        "std": 0.125
+      },
+      "seconds_max": {
+        "mean": 10.267,
+        "std": 3.137
+      },
+      "cost_usd": {
+        "mean": 0.017,
+        "std": 0.001
+      }
+    },
+    "t60-a1": {
+      "within_60s": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "delay_notice": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "retried": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "answered_over_60s": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 6.133,
+        "std": 0.094
+      },
+      "seconds_p95": {
+        "mean": 7.833,
+        "std": 0.34
+      },
+      "seconds_max": {
+        "mean": 9.5,
+        "std": 0.668
+      },
+      "cost_usd": {
+        "mean": 0.017,
+        "std": 0.001
+      }
+    },
+    "t25-a2": {
+      "within_60s": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "delay_notice": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "retried": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "answered_over_60s": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 6.467,
+        "std": 0.236
+      },
+      "seconds_p95": {
+        "mean": 7.8,
+        "std": 0.0
+      },
+      "seconds_max": {
+        "mean": 25.2,
+        "std": 15.85
+      },
+      "cost_usd": {
+        "mean": 0.018,
+        "std": 0.0
+      }
+    }
+  },
+  "runs": {
+    "t180-a1-r1": {
+      "turns": 14,
+      "within_60s": 0.857,
+      "delay_notice": 0.0,
+      "errors": 0.143,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.3,
+      "seconds_p95": 7.8,
+      "seconds_max": 14.7,
+      "input_tokens": 144217,
+      "output_tokens": 7125,
+      "cost_usd": 0.0155
+    },
+    "t180-a1-r2": {
+      "turns": 14,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.2,
+      "seconds_p95": 8.0,
+      "seconds_max": 8.2,
+      "input_tokens": 163812,
+      "output_tokens": 8253,
+      "cost_usd": 0.0177
+    },
+    "t180-a1-r3": {
+      "turns": 15,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.2,
+      "seconds_p95": 7.7,
+      "seconds_max": 7.9,
+      "input_tokens": 169699,
+      "output_tokens": 8565,
+      "cost_usd": 0.0184
+    },
+    "t60-a1-r1": {
+      "turns": 14,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.2,
+      "seconds_p95": 8.3,
+      "seconds_max": 8.6,
+      "input_tokens": 163773,
+      "output_tokens": 8315,
+      "cost_usd": 0.0177
+    },
+    "t60-a1-r2": {
+      "turns": 14,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.0,
+      "seconds_p95": 7.7,
+      "seconds_max": 9.7,
+      "input_tokens": 163899,
+      "output_tokens": 8831,
+      "cost_usd": 0.0179
+    },
+    "t60-a1-r3": {
+      "turns": 13,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.2,
+      "seconds_p95": 7.5,
+      "seconds_max": 10.2,
+      "input_tokens": 147305,
+      "output_tokens": 7882,
+      "cost_usd": 0.0161
+    },
+    "t25-a2-r1": {
+      "turns": 14,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.3,
+      "seconds_p95": 7.8,
+      "seconds_max": 8.1,
+      "input_tokens": 163806,
+      "output_tokens": 8893,
+      "cost_usd": 0.0179
+    },
+    "t25-a2-r2": {
+      "turns": 13,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.3,
+      "seconds_p95": 7.8,
+      "seconds_max": 21.2,
+      "input_tokens": 157931,
+      "output_tokens": 11348,
+      "cost_usd": 0.0183
+    },
+    "t25-a2-r3": {
+      "turns": 14,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.8,
+      "seconds_p95": 7.8,
+      "seconds_max": 46.3,
+      "input_tokens": 163828,
+      "output_tokens": 8965,
+      "cost_usd": 0.018
+    }
+  },
+  "total_cost_usd": 0.1575,
+  "feasible": [
+    "t60-a1",
+    "t25-a2"
+  ],
+  "chosen": "t60-a1"
+}
