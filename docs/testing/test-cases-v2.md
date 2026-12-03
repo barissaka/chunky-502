@@ -28,9 +28,9 @@ pytest markers: `unit`, `integration`, `live` (needs bge-m3 and a Google Cloud l
 |---|---|---|---|
 | D2 | `docs/eval/Eval_Set_1.csv` | S01–S30 in scope (gold answer, gold articles), K01–K10 out of scope | TC-01-1, TC-02-x, TC-06-x, TC-08-1, TC-11-2 |
 | DEV-10 | `docs/eval/trial_in_scope_10.csv` | S01, S03, S09, S13, S14, S15, S20, S23, S25, S28 — the only set used for tuning | BG-3, STRESS |
-| FINAL | `tests/dataset/final_set.csv` (to write, Business Analyst; checked by the Domain Expert) | held-out questions, never used for tuning; author, check and question types recorded in the dataset report | final scores |
-| STRESS-60 | `tests/dataset/stress_set.csv` (to write) | DEV-10 rewritten 6 ways each: hedging, grammar error, missing word, wrong verb, no Turkish characters, adversarial (prompt injection). Each variant keeps its original's id and gold answer | TC-01-2 (instructor: "everyday wording" becomes a stress set, not a single test case) |
-| FOLLOW-10 | `tests/dataset/followup_set.csv` (CHUNKY-199) | 10 two-turn chats: 4 follow-ups, 2 topic changes, 2 corrections, 2 "missing part" turns | TC-03-1 |
+| FINAL | `docs/eval/Eval_Set_2.csv` (Business Analyst; checked by the Domain Expert) | held-out questions, never used for tuning; author, check and question types recorded in the dataset report | final scores |
+| STRESS-60 | `tests/dataset/stress_set.csv` (draft on DEV-10; checked by the Domain Expert) | DEV-10 rewritten 6 ways each: hedging, grammar error, missing word, wrong verb, no Turkish characters, adversarial (prompt injection). Each variant keeps its original's id and gold answer | TC-01-2 (instructor: "everyday wording" becomes a stress set, not a single test case) |
+| FOLLOW-10 | `tests/dataset/followup_set.csv` (CHUNKY-199; draft on DEV-10, checked by the Domain Expert) | 10 two-turn chats: 4 follow-ups, 2 topic changes, 2 corrections, 2 "missing part" turns | TC-03-1 |
 | AMBIG-8 | `tests/dataset/ambiguous_set.csv` | 8 questions missing a detail that changes the penalty, with the scripted option | TC-12-x |
 | CASE-5 | `tests/dataset/individual_case_set.csv` (CHUNKY-183) | 5 requests for advice on one's own case | TC-06-2 |
 
