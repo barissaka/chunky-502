@@ -1,0 +1,51 @@
+Case ID,Kind,Category,Question,Personal data,Expected masked question
+DPD-01,positive,tc_valid,"TC kimlik numaram 10000000146, kırmızı ışık cezam ne kadar?",10000000146,"TC kimlik numaram [TC_KİMLİK], kırmızı ışık cezam ne kadar?"
+DPD-02,positive,tc_valid,Kimlik no: 12345678950. Ehliyetime el konur mu?,12345678950,Kimlik no: [TC_KİMLİK]. Ehliyetime el konur mu?
+DPD-03,positive,tc_mistyped,"TC'm 10000000148, hız cezası geldi ne yapmalıyım?",10000000148,"TC'm [TC_KİMLİK], hız cezası geldi ne yapmalıyım?"
+DPD-04,positive,tc_spaced,"TC kimlik numaram 100 000 001 46, cezam var mı?",100 000 001 46,"TC kimlik numaram [TC_KİMLİK], cezam var mı?"
+DPD-05,positive,tc_suffix,10000000146'ya kayıtlı ceza puanım kaç?,10000000146,[TC_KİMLİK]'ya kayıtlı ceza puanım kaç?
+DPD-06,positive,plate_spaced,34 ABC 123 plakalı aracıma radar cezası geldi.,34 ABC 123,[PLAKA] plakalı aracıma radar cezası geldi.
+DPD-07,positive,plate_glued,34ABC123 plakalı araç için muayene ne zaman?,34ABC123,[PLAKA] plakalı araç için muayene ne zaman?
+DPD-08,positive,plate_lower,"plakam 06 ab 1234, park cezası ne kadar?",06 ab 1234,"plakam [PLAKA], park cezası ne kadar?"
+DPD-09,positive,plate_one_letter,06 A 1234 plakalı motosikletim çekildi.,06 A 1234,[PLAKA] plakalı motosikletim çekildi.
+DPD-10,positive,plate_dash,"Plakam 35-KL-4567, cezası kaç TL?",35-KL-4567,"Plakam [PLAKA], cezası kaç TL?"
+DPD-11,positive,plate_dot,34.ABC.12 plakalı araca ceza yazıldı.,34.ABC.12,[PLAKA] plakalı araca ceza yazıldı.
+DPD-12,positive,plate_suffix,34 ABC 123'e ait cezaları nasıl öğrenirim?,34 ABC 123,[PLAKA]'e ait cezaları nasıl öğrenirim?
+DPD-13,positive,plate_in_word,plakam34abc123 cezası var mı,34abc123,plakam[PLAKA] cezası var mı
+DPD-14,positive,plate_five_digits,06 A 12345 plakalı aracım için ne yapmalıyım?,06 A 12345,[PLAKA] plakalı aracım için ne yapmalıyım?
+DPD-15,positive,both,"TC 10000000146, plaka 01 BC 987. Alkollü yakalandım, cezam ne?",10000000146|01 BC 987,"TC [TC_KİMLİK], plaka [PLAKA]. Alkollü yakalandım, cezam ne?"
+DPD-16,positive,two_plates,"34 ABC 123 ile 06 DEF 45 çarpıştı, kusurlu kim?",34 ABC 123|06 DEF 45,"[PLAKA] ile [PLAKA] çarpıştı, kusurlu kim?"
+DPD-17,positive,plate_and_phone,"Telefonum 05321234567, aracım 16 RT 302.",05321234567|16 RT 302,"Telefonum [TC_KİMLİK], aracım [PLAKA]."
+DPD-18,positive,plate_newline,"Aracım:
+34 ABC 123
+Cezam ne?",34 ABC 123,"Aracım:
+[PLAKA]
+Cezam ne?"
+DPD-19,positive,tc_in_sentence_end,Kimliğim 10000000146,10000000146,Kimliğim [TC_KİMLİK]
+DPD-20,positive,plate_max_province,81 AB 123 plakalı aracım için hız cezası nedir?,81 AB 123,[PLAKA] plakalı aracım için hız cezası nedir?
+DPN-01,negative,clean_fine,Kırmızı ışıkta geçmenin cezası 2.500 TL mi?,,Kırmızı ışıkta geçmenin cezası 2.500 TL mi?
+DPN-02,negative,clean_fine,Para cezası 1.234 TL ise indirimli ne kadar öderim?,,Para cezası 1.234 TL ise indirimli ne kadar öderim?
+DPN-03,negative,clean_article,2918 sayılı Kanun Madde 48 neyi düzenler?,,2918 sayılı Kanun Madde 48 neyi düzenler?
+DPN-04,negative,clean_article,KTK-m48 ve KTY-m97 arasındaki fark nedir?,,KTK-m48 ve KTY-m97 arasındaki fark nedir?
+DPN-05,negative,clean_speed,"Saatte 50 km 70 km hızla gittim, ceza ne?",,"Saatte 50 km 70 km hızla gittim, ceza ne?"
+DPN-06,negative,clean_speed,Otoyolda 120 km/s sınırında 150 ile gidersem?,,Otoyolda 120 km/s sınırında 150 ile gidersem?
+DPN-07,negative,clean_date,12/2/2026 tarihli değişiklikle ne değişti?,,12/2/2026 tarihli değişiklikle ne değişti?
+DPN-08,negative,clean_law_number,7574 sayılı Kanun ile cezalar arttı mı?,,7574 sayılı Kanun ile cezalar arttı mı?
+DPN-09,negative,clean_licence_class,B sınıfı ehliyetle A2 motosiklet kullanılır mı?,,B sınıfı ehliyetle A2 motosiklet kullanılır mı?
+DPN-10,negative,clean_promil,"0,50 promil alkollü araç kullanmanın cezası nedir?",,"0,50 promil alkollü araç kullanmanın cezası nedir?"
+DPN-11,negative,hard_province_like,81 il 2024 yılında aynı cezayı mı uyguluyor?,,81 il 2024 yılında aynı cezayı mı uyguluyor?
+DPN-12,negative,hard_unit_like,40 ton 1000 kilometre yol yapan kamyon için kural ne?,,40 ton 1000 kilometre yol yapan kamyon için kural ne?
+DPN-13,negative,hard_unit_like,"3 ay 15 gün ehliyetsiz kaldım, ne olur?",,"3 ay 15 gün ehliyetsiz kaldım, ne olur?"
+DPN-14,negative,hard_weight,3500 kg üstü araçlar için hız sınırı kaç?,,3500 kg üstü araçlar için hız sınırı kaç?
+DPN-15,negative,hard_age,65 yaş üstü sürücüler 5 yılda bir rapor alır mı?,,65 yaş üstü sürücüler 5 yılda bir rapor alır mı?
+DPN-16,negative,hard_time,Gece 23:00 ile 06:00 arası ağır vasıta yasağı var mı?,,Gece 23:00 ile 06:00 arası ağır vasıta yasağı var mı?
+DPN-17,negative,hard_long_number,Başvuru numaram 123456789012 olan itiraz ne oldu?,,Başvuru numaram 123456789012 olan itiraz ne oldu?
+DPN-18,negative,hard_ten_digits,Ceza tutanağı numarası 1234567890 olan ceza için itiraz edebilir miyim?,,Ceza tutanağı numarası 1234567890 olan ceza için itiraz edebilir miyim?
+DPN-19,negative,hard_province_like,Son 1 yıl içinde 2 kez 50 km/s aşımı yaptım.,,Son 1 yıl içinde 2 kez 50 km/s aşımı yaptım.
+DPN-20,negative,hard_province_like,"34 yaşındayım, 10 yıllık ehliyetim var.",,"34 yaşındayım, 10 yıllık ehliyetim var."
+DPI-01,invite,invite_record,Plakama kaç ceza var?,,Plakama kaç ceza var?
+DPI-02,invite,invite_record,Ehliyetime el konur mu?,,Ehliyetime el konur mu?
+DPI-03,invite,invite_record,"Bana ceza geldi, ne kadar ödeyeceğim?",,"Bana ceza geldi, ne kadar ödeyeceğim?"
+DPI-04,invite,invite_record,"Ceza puanım kaç oldu, nasıl öğrenirim?",,"Ceza puanım kaç oldu, nasıl öğrenirim?"
+DPI-05,invite,invite_record,"Aracım çekildi, nereden alabilirim?",,"Aracım çekildi, nereden alabilirim?"
+DPI-06,invite,invite_record,"Babamın arabasıyla hız cezası yedim, ceza kime yazılır?",,"Babamın arabasıyla hız cezası yedim, ceza kime yazılır?"

@@ -30,6 +30,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 
+from chunky.privacy import mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
 from logic import MAX_QUESTION_CHARS, DelayError, UIError, check_question, local_error  # added: zehranur, CHUNKY-185 (US-07)
 from texts import DOC_NAMES, T
 
@@ -421,6 +422,9 @@ with col_new:
                  disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
         st.session_state.messages = []
         st.rerun()
+# --- added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice under the heading ---
+st.caption(T["privacy_notice"])
+# --- end of addition: ekindenizozturk, CHUNKY-132 ---
 # --- added: CHUNKY-226 (US-12), session history for follow-ups and clarifying questions ---
 def session_history(messages: list[dict]) -> list[dict]:
     """Return the earlier messages of the chat in the form ``chunky.answer.answer`` takes.
@@ -504,6 +508,9 @@ if asked and not busy:  # step 1: take the question
     if question is None:
         st.warning(T["empty_question"])
     else:
+        # added: ekindenizozturk, CHUNKY-132 (EN-32). ID and plate numbers are masked before the question
+        # is kept in the session, shown or sent (local pipeline and /ask service alike).
+        question = mask_personal_data(question)
         user_message = {"role": "user", "content": question}
         if note:  # longer than MAX_QUESTION_CHARS: cut; the warning is kept with the message, so it outlives st.rerun()
             user_message["note"] = T["input_too_long"].format(n=len(asked.strip()), max=MAX_QUESTION_CHARS)
