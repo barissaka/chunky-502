@@ -42,6 +42,7 @@ def _http_error(status):
 @pytest.mark.parametrize("exc, key", [
     ("auth", "err_auth"),
     ("refresh", "err_auth"),
+    ("transport", "err_model_unavailable"),                       # network error while refreshing the login (E8)
     (401, "err_permission"), (403, "err_permission"), (404, "err_permission"),
     (429, "err_model_unavailable"), (500, "err_model_unavailable"), (502, "err_model_unavailable"),
     (503, "err_model_unavailable"),
@@ -59,6 +60,10 @@ def test_local_error_maps_each_failure_to_its_message(exc, key):
     elif exc == "refresh":
         from google.auth.exceptions import RefreshError
         exc = RefreshError("Reauthentication is needed")
+    elif exc == "transport":
+        from google.auth.exceptions import TransportError
+        exc = TransportError("HTTPSConnectionPool(host='oauth2.googleapis.com'): Max retries exceeded "
+                             "while refreshing credentials")
     elif isinstance(exc, int):
         exc = _http_error(exc)
     msg = local_error(exc, project="di502-rag-chatbot")
