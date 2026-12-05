@@ -1,0 +1,156 @@
+{
+  "cases": "tests/dataset/ambiguous_set.csv",
+  "prompt": "answer_v5",
+  "prompt_sha256": "f7b3ef28c438",
+  "repeats": 3,
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "aggregate": {
+    "action_accuracy": {
+      "mean": 0.22,
+      "std": 0.069
+    },
+    "ask_precision": {
+      "mean": 0.333,
+      "std": 0.236
+    },
+    "ask_recall": {
+      "mean": 0.222,
+      "std": 0.157
+    },
+    "asked": {
+      "mean": 1.333,
+      "std": 0.943
+    },
+    "ask_without_amount": {
+      "mean": 1.333,
+      "std": 0.943
+    },
+    "table_ok": {
+      "mean": 0,
+      "std": 0.0
+    },
+    "assume_ok": {
+      "mean": 1,
+      "std": 0.816
+    },
+    "second_questions": {
+      "mean": 0,
+      "std": 0.0
+    },
+    "key_number_recall": {
+      "mean": 0.668,
+      "std": 0.136
+    },
+    "citation_recall": {
+      "mean": 0.655,
+      "std": 0.042
+    },
+    "citation_precision": {
+      "mean": 0.631,
+      "std": 0.008
+    },
+    "unknown_citations": {
+      "mean": 0,
+      "std": 0.0
+    },
+    "declined": {
+      "mean": 1,
+      "std": 0.0
+    },
+    "seconds_median_turn": {
+      "mean": 5.333,
+      "std": 0.094
+    },
+    "turns_over_limit": {
+      "mean": 0,
+      "std": 0.0
+    },
+    "cost_usd": {
+      "mean": 0.011,
+      "std": 0.001
+    }
+  },
+  "runs": {
+    "r1": {
+      "cases": 8,
+      "errors": 0,
+      "action_accuracy": 0.125,
+      "ask_precision": 0.5,
+      "ask_recall": 0.333,
+      "asked": 2,
+      "ask_without_amount": 2,
+      "table_ok": 0,
+      "assume_ok": 0,
+      "second_questions": 0,
+      "key_number_recall": 0.604,
+      "citation_recall": 0.625,
+      "citation_precision": 0.625,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 9,
+      "seconds_median_turn": 5.4,
+      "turns_over_limit": 0,
+      "input_tokens": 101638,
+      "output_tokens": 6598,
+      "cost_usd": 0.0115
+    },
+    "r2": {
+      "cases": 8,
+      "errors": 0,
+      "action_accuracy": 0.25,
+      "ask_precision": 0.5,
+      "ask_recall": 0.333,
+      "asked": 2,
+      "ask_without_amount": 2,
+      "table_ok": 0,
+      "assume_ok": 1,
+      "second_questions": 0,
+      "key_number_recall": 0.542,
+      "citation_recall": 0.625,
+      "citation_precision": 0.625,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 9,
+      "seconds_median_turn": 5.4,
+      "turns_over_limit": 0,
+      "input_tokens": 101641,
+      "output_tokens": 5979,
+      "cost_usd": 0.0113
+    },
+    "r3": {
+      "cases": 7,
+      "errors": 1,
+      "action_accuracy": 0.286,
+      "ask_precision": 0.0,
+      "ask_recall": 0.0,
+      "asked": 0,
+      "ask_without_amount": 0,
+      "table_ok": 0,
+      "assume_ok": 2,
+      "second_questions": 0,
+      "key_number_recall": 0.857,
+      "citation_recall": 0.714,
+      "citation_precision": 0.643,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 7,
+      "seconds_median_turn": 5.2,
+      "turns_over_limit": 0,
+      "input_tokens": 78575,
+      "output_tokens": 5325,
+      "cost_usd": 0.009
+    }
+  },
+  "total_cost_usd": 0.0318,
+  "checks": {
+    "TC-12-1 ask recall >= 0.70 (R-15)": false,
+    "ask precision >= 0.70 (R-15)": false,
+    "TC-12-2 no amount in any clarifying question": true,
+    "TC-12-3 every table case answered with a table in most repeats": false,
+    "TC-12-4 every assume case states its assumption in most repeats": false,
+    "TC-12-5 no second question after a reply": true
+  }
+}

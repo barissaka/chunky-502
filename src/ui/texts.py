@@ -76,7 +76,7 @@ T = {
     },
 
     # --- kaynaklar
-    "sources_label": "Kullanılan parçalar · toplam {total:.1f} sn",
+    "sources_label": "Kaynaklar · toplam {total:.1f} sn",  # changed: CHUNKY-179. was: "Kullanılan parçalar · toplam {total:.1f} sn"
     "sources_label_detail": " (arama {retr:.1f} sn, ilk kelime {ttft:.1f} sn)",
     "sources_label_detail_no_ttft": " (arama {retr:.1f} sn)",
     "source_line": "**{header}** — puan {score:.3f}",
@@ -84,12 +84,8 @@ T = {
     "source_version": " · sürüm {date}",
     "source_pages": " · s. {pages}",
     "unknown_citations": "Dikkat: cevap, aranan maddeler arasında olmayan şu atıfları içeriyor: {ids}. Bu atıfları kaynak olarak kabul etmeyin.",
-    "request_line": "istek {request_id}",
-    "tokens_line": "Token: soru+bağlam {prompt} · cevap {completion}",
-    "config_line": "Model `{model}` · prompt `{prompt}` · k={k} · top={top} · reranker {rerank} · istek {request_id}",
-    "config_line_local": "Model `{model}` · prompt `{prompt}` · top_k={k} · hybrid ağırlığı {sw} · istek {request_id}",
-    "rerank_on": "açık",
-    "rerank_off": "kapalı",
+    # removed: CHUNKY-179. request_line, tokens_line, config_line, config_line_local, rerank_on, rerank_off
+    # (request id, token counts, model, prompt and settings are no longer shown under the answer)
 
     # --- hatalar
     # --- changed: zehranur, CHUNKY-184 (US-07), error texts ---
