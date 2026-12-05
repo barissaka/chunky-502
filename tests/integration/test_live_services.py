@@ -123,4 +123,4 @@ def test_local_page_answers_with_sources(pipeline, monkeypatch):
     at.run()
     at.chat_input[0].set_value("Kemer takmamanın cezası nedir?").run()
     assert not at.exception and not at.error
-    assert any(e.label.startswith("Kullanılan parçalar") for e in at.expander)
+    assert any(c.value.startswith("Kaynaklar") for c in at.caption)  # changed: CHUNKY-179. was: the "Kullanılan parçalar" expander
