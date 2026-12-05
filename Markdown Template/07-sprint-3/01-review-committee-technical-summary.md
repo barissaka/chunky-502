@@ -11,30 +11,34 @@
 
 | Team | Sprint | Last updated |
 |---|---|---|
-| Chunky | Sprint 3 (draft: completed after the formal run D8) | 2026-11-29 |
+| Chunky | Sprint 3 | 2026-12-05 |
 
 ## 1. Summary
 
 <!-- In 3 to 5 sentences: what you tried this sprint, the main result compared with the baseline and the target, and what you will do next. -->
 
-This sprint we tried two ways to get the supporting articles of multi-article questions to the model, with every run tracked in W&B. A reranker on the hybrid-retrieval candidates (E4) ordered them better but kept fewer supporting articles than the baseline with 8 articles and added 43–118 s per question on the laptop CPU, so it was not adopted. Adding the articles that the retrieved articles refer to by number (one-hop reference expansion, E5) recovered two of the three articles the baseline missed (22 of 23 against 20) and raised citation recall from 0.70 to 0.79 ± 0.03 and citation precision from 0.70 to 0.76 ± 0.06, for about 20% more input tokens and no change in response time; it is now on in `config/rag.yaml`. For US-12 we compared three answer prompts on 12 development cases with a missing detail (E6): `answer_v5` asks a clarifying question when it should and rarely otherwise (ask precision 0.92, recall 1.00), never asks twice, and its answers contain the expected numbers and citations more often than `answer_v3`'s; a check on the US-06 development sets showed that out-of-scope questions are still all declined, so it is now the product prompt. All numbers are from development questions, on which the settings were tuned; the Objective 2 targets are checked on the 30 fixed test questions in the formal run D8 (CHUNKY-180).
+This sprint we built the whole pipeline with its interface and tracked every experiment in W&B. On the development questions, one-hop reference expansion (E5) raised citation recall from 0.70 to 0.79 and was adopted, a reranker (E4) was not, and the clarify-or-answer prompt `answer_v5` (E6) asked when it should (ask precision 0.92, recall 1.00); a 60 s model time limit (E8) and the masking of ID and plate numbers (E9) were measured and kept. The formal run of the beta on the 40 test questions of D2 (D8, [E12](../12-experiment-cards/E12-mvp-validation.md)) **does not meet Objective 2**: 15 of 30 in-scope answers are correct at the judge threshold of 0.7 (target 24), while 29 of 30 name a supporting article; 8 of 10 out-of-scope questions are declined, and every answer comes within 60 s (median 4.7 s). Retrieval is not the bottleneck (a supporting article is in the top 8 for every question); the losses are wrong rules or amounts and long answer keys covered only in part, and the measure itself needs a check (5 answers score exactly 0.7, and the judge agrees with a person on 11 of 15). On the ambiguous test cases AMBIG-8, `answer_v5` asks for the right detail in only 0.33 of the cases that need it, so the development result of E6 does not carry over. Next (Sprint 4): the wrong rules and amounts, a second check of the judge and the answer keys, a new development set for clarification, and the prompt-injection check.
 
-**Decisions this sprint:** [AD-05](../11-system-architecture-design-document.md#ad-05-reranker--none-in-the-baseline-chosen-in-the-retrieval-spike) (no reranker, updated with E4), [AD-15](../11-system-architecture-design-document.md#ad-15-reference-expansion--add-the-articles-the-retrieved-articles-refer-to-one-hop) (one-hop reference expansion, E5), prompt `answer_v5` for the clarify-or-answer rule of [AD-11](../11-system-architecture-design-document.md#ad-11-follow-up-questions-and-clarification) (E6).
+**Decisions this sprint:** [AD-05](../11-system-architecture-design-document.md#ad-05-reranker--none-in-the-baseline-chosen-in-the-retrieval-spike) (no reranker, E4), [AD-15](../11-system-architecture-design-document.md#ad-15-reference-expansion--add-the-articles-the-retrieved-articles-refer-to-one-hop) (reference expansion, E5), [AD-11](../11-system-architecture-design-document.md#ad-11-follow-up-questions-and-clarification) (`answer_v5`, `history_questions: 1`, E6), [AD-16](../11-system-architecture-design-document.md#ad-16-model-call-time-limit-and-failure-messages) (60 s × 1, E8), [AD-10](../11-system-architecture-design-document.md#ad-10-query-guard-and-pii-masking-before-retrieval) (masking as built, `answer_v6` not adopted, E9; decline path, E10), [AD-13](../11-system-architecture-design-document.md#ad-13-baselines--default-state-people-and-long-context-system) (E7).
 
 ## 2. Metrics
 
 <!-- Fill this in during Sprint 2. Change it later only if a metric changes, and explain why in section 1. Take each target from the charter's success criteria. -->
 
-The Sprint 2 metrics are kept. Two changes: article recall is computed over the whole context the model receives (retrieved articles and, with E5, the added ones), because expansion adds articles after the top 8; and the answer-side metrics below are now reported for every answering experiment.
+The Sprint 2 metrics are kept. Article recall is computed over the whole context the model receives (with E5, also the added articles). The answer-side metrics are reported for every answering experiment, and D8 adds the Objective 2 measures.
 
 | Metric | Why it fits | Target |
 |---|---|---|
-| Recall@k (hit rate): share of questions with at least one supporting article in the top k | The model can only cite what it receives, so this bounds the share of answers with a supported article reference | ≥ 0.80, derived from Objective 2 |
+| Recall@k (hit rate): share of questions with at least one supporting article in the top k | The model can only cite what it receives | ≥ 0.80, derived from Objective 2 |
 | Article recall: share of the supporting articles found in the context | Many questions rest on two to four articles; hit rate alone hides a missing second article | none (diagnostic) |
-| MRR@k: mean reciprocal rank of the first supporting article | Shows whether the right article is ranked first; the measure a reranker should improve (AD-05) | none (diagnostic) |
-| Citation recall / citation precision: supporting articles the answer cites / cited articles that are supporting | The answer-side counterpart of article recall, and its cost in unrelated citations | none (diagnostic) |
-| Invented citations: cited articles that were not given to the model | Must stay near 0 (citation check, design document section 5) | none (diagnostic) |
-| Response time and LLM cost per answer | US-11 (answer within 60 s); budget of each experiment card | every answer ≤ 60 s (US-11) |
+| MRR@k: mean reciprocal rank of the first supporting article | The measure a reranker should improve (AD-05) | none (diagnostic) |
+| Citation recall / precision: supporting articles the answer cites / cited articles that are supporting | The answer-side counterpart of article recall | none (diagnostic) |
+| Invented citations: cited articles that were not given to the model | Must stay near 0 (citation check) | none (diagnostic) |
+| Correct answers: judge score ≥ 0.7 against the answer key (D8) | Objective 2 | ≥ 0.80 of 30 in-scope questions |
+| Answers that name a supporting article (D8) | Objective 2 | ≥ 0.80 of 30 in-scope questions |
+| Out-of-scope questions declined | Objective 4, US-06 | 10 of 10 |
+| Ask precision / recall of the clarifying question | US-12, R-15 | ≥ 0.70 each |
+| Response time and LLM cost per answer | US-11; budget of each card | every answer ≤ 60 s |
 
 ## 3. Results
 
@@ -48,59 +52,85 @@ The Sprint 2 metrics are kept. Two changes: article recall is computed over the 
 - In Sprint 4, add a row for the product configuration in config/rag.yaml.
 -->
 
-**Evaluation set:** `docs/eval/trial_in_scope_10.csv`, the 10 development questions (23 supporting articles), the same set as in Sprint 2.
+**Evaluation sets.** The settings were tuned on development questions: `docs/eval/trial_in_scope_10.csv` (10 questions, 23 supporting articles) for retrieval and answers, `dev-clarify-v1.csv` (12 cases) for clarification, and the development sets of each card for E8–E10. The tables below compare experiments on the same set. The Objective 2 levels are measured once, on the test set `docs/eval/Eval_Set_2.csv` (D2, 40 questions, none used for tuning), in D8.
 
-**Retrieval** (deterministic, so one run per configuration and std 0):
+**Retrieval** (development set; deterministic, so one run per configuration):
 
 | Experiment | Sprint | Best run (W&B) | Recall@8 (hit rate) | Article recall | Articles found (of 23) | MRR@k | Context tokens, median | Repeats (n) |
 |---|---|---|---|---|---|---|---|---|
 | Target (charter) | — | — | ≥ 0.80 | — | — | — | — | — |
-| [E1 RAG baseline](../12-experiment-cards/E1-baseline.md) (bge-m3 hybrid, k = 8), re-run as the baseline of E4 and E5 | 2 | [il0t7ebj](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/il0t7ebj) | **1.00 ± 0.00** | 0.92 ± 0.00 | 20 | 0.76 ± 0.00 | **4,704** | 1 |
-| [E2 Retrieval mode and k](../12-experiment-cards/E2-retrieval-mode-and-k.md), best: hybrid, k = 8 (same as E1) | 2 | [h2u5jnqo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/h2u5jnqo) | **1.00 ± 0.00** | 0.92 ± 0.00 | 20 | 0.76 ± 0.00 | 4,704 | 1 |
+| [E1 RAG baseline](../12-experiment-cards/E1-baseline.md) (bge-m3 hybrid, k = 8) | 2 | [il0t7ebj](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/il0t7ebj) | **1.00 ± 0.00** | 0.92 ± 0.00 | 20 | 0.76 ± 0.00 | **4,704** | 1 |
+| [E2 Retrieval mode and k](../12-experiment-cards/E2-retrieval-mode-and-k.md), best: hybrid, k = 8 | 2 | [h2u5jnqo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/h2u5jnqo) | **1.00 ± 0.00** | 0.92 ± 0.00 | 20 | 0.76 ± 0.00 | 4,704 | 1 |
 | [E4 Reranker](../12-experiment-cards/E4-reranker.md), best: bge-reranker-v2-m3, 20 candidates, k = 5 (not adopted) | 3 | [68cehcjk](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/68cehcjk) | **1.00 ± 0.00** | 0.86 ± 0.00 | 18 | **0.82 ± 0.00** | null | 1 |
-| [E5 Reference expansion](../12-experiment-cards/E5-reference-expansion.md), best: k = 8, at most 1 added article per retrieved article, hub filter on (adopted) | 3 | [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) | **1.00 ± 0.00** | **0.97 ± 0.00** | **22** | 0.76 ± 0.00 | 5,647 | 1 |
+| [E5 Reference expansion](../12-experiment-cards/E5-reference-expansion.md), k = 8, 1 added article per hit, hub filter (adopted) | 3 | [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) | **1.00 ± 0.00** | **0.97 ± 0.00** | **22** | 0.76 ± 0.00 | 5,647 | 1 |
 
-E4's context tokens were not measured (null). E3, the long-context baseline, has no retriever and is not repeated here; its Sprint 2 results stay in the Sprint 2 summary and its card.
+E4's context tokens were not measured (null). E3, the long-context baseline, has no retriever.
 
-**Answers** (gpt-oss-120b on Vertex AI, temperature 0, prompt `answer_v3`; the model's answers vary even at temperature 0 and the API takes no seed, so each configuration answered the 10 questions 3 times; mean ± std over the 3 repeats):
+**Answers** (development set; gpt-oss-120b, temperature 0, `answer_v3`; the model varies at temperature 0 and the API takes no seed, so mean ± std over 3 repeats):
 
 | Experiment | Runs (W&B) | Citation recall | Citation precision | Invented citations per run | Median response time (s) | Input tokens per question | Cost per answer (USD) | Repeats (n) |
 |---|---|---|---|---|---|---|---|---|
 | E1 baseline configuration | [95aafnmn](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/95aafnmn), [225zqtfv](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/225zqtfv), [buewmd64](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/buewmd64) | 0.70 ± 0.00 | 0.70 ± 0.02 | 1.0 ± 1.0 | 6.2 ± 0.7 | **8,194** | **0.0010** | 3 |
 | E5 reference expansion | [usmodmag](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/usmodmag), [4z77jd0b](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/4z77jd0b), [r007ipaf](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/r007ipaf) | **0.79 ± 0.03** | **0.76 ± 0.06** | **0.3 ± 0.6** | **6.0 ± 0.2** | 9,874 | 0.0012 | 3 |
 
-The longest answer was 8.7 ± 0.5 s with expansion; one baseline answer took 135 s because of a stalled model call (about 3 in 100 calls, measured in CHUNKY-191), so no configuration difference in time is claimed. The median response time is much lower than the 26.6 s measured for E1 on 14/11 (and close to the 5–11 s measured on 24/11 in CHUNKY-191); the cause, most likely the provider's load, was not investigated. Answer correctness (the `eval.py` judge) was not measured this sprint; it is part of D8.
+**Clarification** ([E6](../12-experiment-cards/E6-clarifying-question.md); `dev-clarify-v1.csv`, 12 development cases; mean ± std over 3 repeats):
 
-**Clarification** ([E6](../12-experiment-cards/E6-clarifying-question.md); evaluation set `docs/eval/dev-clarify-v1.csv`, 12 development cases written for US-12, so not comparable with the tables above; decision run 5, mean ± std over 3 repeats):
-
-| Prompt | Action accuracy | Ask precision | Ask recall | Second questions after a reply | Key-number recall | Citation recall | Cost per run of 12 cases (USD) | Repeats (n) |
+| Prompt | Action accuracy | Ask precision | Ask recall | Second questions | Key-number recall | Citation recall | Cost per run (USD) | Repeats (n) |
 |---|---|---|---|---|---|---|---|---|
 | `answer_v3` (baseline) | 0.33 ± 0.00 | 0.00 | 0.00 | **0** | 0.85 ± 0.05 | 0.83 ± 0.02 | **0.015** | 3 |
 | `answer_v4` | 0.67 ± 0.00 | 0.53 ± 0.05 | 0.78 ± 0.16 | **0** | 0.78 ± 0.04 | 0.75 ± 0.03 | 0.017 | 3 |
 | `answer_v5` (adopted) | **0.83 ± 0.07** | **0.92 ± 0.12** | **1.00 ± 0.00** | **0** | **0.92 ± 0.03** | **0.89 ± 0.04** | 0.018 | 3 |
 
-`answer_v4` (without the named usual values) asked too often. On the US-06 development sets, `answer_v5` declined all out-of-scope questions, turned none into a clarifying question and added the no-advice notice as often as `answer_v3` or more; the notice itself is unstable for both prompts (raised with the US-06 owner). W&B runs and the breakdown by case are in the card.
+**Other experiments this sprint** (each on its own development set; details and W&B runs in the cards):
 
-**Objective 2 levels:** not checked yet. They are measured on the 30 fixed test questions in D8 (CHUNKY-180), with the best configuration below.
+| Experiment | Sprint | W&B | Main result (mean over 3 repeats where repeated) | Decision |
+|---|---|---|---|---|
+| [E7 Long context, DeepSeek V4.1 Flash on Evren](../12-experiment-cards/E7-deepseek-evren-longcontext.md), against E3 | 3 | [losagp8s](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/losagp8s); E3 [0o2c261r](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/0o2c261r) | 6 of 10 in scope correct (E3: 8), strict decline 9 of 10 (E3: 0, prompt effect), about 15 times slower; one run | Reference only; Evren not used in the pipeline (AD-13) |
+| [E8 Error handling and time limit](../12-experiment-cards/E8-error-handling.md) (US-07): 180 × 1, 60 × 1, 25 × 2 | 3 | group `E8-error-handling`, 60 × 1: [q3cv5e55](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/q3cv5e55) | US-07 tests pass; 60 × 1: every turn within 60 s, median 6.1 s, no delay notice; no stalled call in 135 turns | `timeout_s: 60`, `attempts: 1` (AD-16) |
+| [E9 Personal data](../12-experiment-cards/E9-personal-data.md) (US-08): masking rule; `answer_v5` vs `answer_v6` | 3 | group `E9-personal-data` | Masked 13 of 15 held-out questions with personal data, but changed 5 of 15 ordinary ones; 0 of 246 answers ask for personal data with either prompt | Masking kept; `answer_v5` kept (AD-10) |
+| [E10 Decline prompt](../12-experiment-cards/E10-decline-prompt.md) (US-06): `answer_v1`–`answer_v3` | 3 | group `E10-decline-prompt` | K01–K10 declined: 4 → 7 of 10; in-scope wrongly declined 0 of 30; individual case without advice 5 of 5 | `answer_v3` rules kept in `answer_v5` (AD-10) |
 
-**Best configuration:** hybrid retrieval with bge-m3 (`sparse_weight` 0.3, top 8), one-hop reference expansion (`expand_refs: true`, `expand_per_hit: 1`, `expand_hub_min: 10`, `expand_max_chars: 10000`), no reranker, gpt-oss-120b, prompt `answer_v5` with the last turn of the session (`history_questions: 1`); runs [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) (retrieval), the three E5 answer runs above and the `answer_v5` runs of E6. `config/rag.yaml` uses it since 29/11/2026.
+**Formal run D8** ([E12](../12-experiment-cards/E12-mvp-validation.md); the beta, product configuration of `config/rag.yaml`, on `Eval_Set_2`; judge Claude Opus 5.5, threshold 0.7; one run at temperature 0; runs [jb6uq580](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/jb6uq580) (test set) and [pywulybo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/pywulybo) (development set)):
+
+| Measure | Beta | Target |
+|---|---|---|
+| Correct answers, 30 in scope | **15 / 30 (0.50)** | ≥ 0.80: **not met** |
+| Answers that name a supporting article | **29 / 30 (0.97)** | ≥ 0.80: met |
+| Out-of-scope questions declined | 8 / 10 (K13, K16 answered) | 10 / 10: not met |
+| In-scope questions wrongly declined | 1 / 30 (N05) | ≤ 1 |
+| Recall@8 (hit rate) / article recall@8 | 1.00 / 0.86 | ≥ 0.80 / — |
+| Answers within 60 s | 40 / 40, median 4.7 s, max 10.9 s | 40 / 40 |
+| Judge score of exactly 0.7 (R-17) | 5 / 30 | — |
+| Fine amounts as written in the Law (TC-02-3, 7 penalty questions) | 5 / 7 | 7 / 7 |
+| Cost per question | $0.0014 (judge: $0.93 for the run) | — |
+
+On the 20 development questions, next to the baselines (not counted in any objective): correct in scope 0.40 (D5, E3: 0.80; D6, E1: 0.50), out of scope declined 6 of 10. By question type, single-article questions do best (0.75 correct) and questions that need articles of several texts worst (0.33). A person marking 15 answers without the score agrees with the judge on 11 (TC-02-6 fails); every disagreement is a short answer that the person accepts and the judge rejects for what the long answer key adds. The card also gives 25 of 30 at a threshold of 0.3, which was fitted on the same 15 answers; it is not the result.
+
+**Clarification on the test cases** (CHUNKY-227; AMBIG-8, 8 cases × 3 repeats, `answer_v5`; `notebooks/16_ambig8_clarifying_test.ipynb`, W&B group `D8-clarify-ambig8`): share of correct clarifying questions **0.33**, ask recall 0.33 ± 0.24, ask precision 0.33 ± 0.24 (target 0.70, R-15), no second question after a reply, answer correct after the reply 0 of 2. Scored on AMBIG-8 v1.1 with a content rule fixed after the run (v1: 0.22); both are in the notebook and in E12.
+
+**Objective 2 levels:** not met: 0.50 correct (target 0.80) and 0.97 with a supporting article (target 0.80), on the test set of D2 (E12).
+
+**Best configuration** (the product configuration in `config/rag.yaml`): hybrid retrieval with bge-m3 (`sparse_weight` 0.3, top 8), one-hop reference expansion (`expand_refs: true`, `expand_per_hit: 1`, `expand_hub_min: 10`, `expand_max_chars: 10000`), no reranker, gpt-oss-120b on Vertex AI at temperature 0, prompt `answer_v5` with the last turn of the session (`history_questions: 1`), `timeout_s: 60` with one attempt, and masking of ID and plate numbers before search and the model call. Runs: [wonwih9x](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/wonwih9x) (retrieval), the E5 answer runs above, the `answer_v5` runs of E6, and the D8 run [jb6uq580](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/jb6uq580).
 
 ## 4. User story test results
 
 <!-- From Sprint 3 on. Add one row for each user story you have built. The tests themselves are in the story requirements. -->
 
-Each story owner runs the tests of their story and adds its row here before the upload.
+The test cases and their results are in [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md); the numbers below follow the story requirements.
 
 | Story | Result | Note |
 |---|---|---|
-| US-02 Get a correct answer with its sources ([CHUNKY-129](https://chunky-502.atlassian.net/browse/CHUNKY-129)) | not tested yet | Multi-article retrieval improved by E5 (CHUNKY-179). Correctness and supported references are measured in D8; the quoted provision under each reference is not shown in the interface yet. |
-| US-12 Ask for a missing detail ([CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223)) | built, not tested yet | Prompt `answer_v5` (CHUNKY-225) and the clarifying-question turn with the session history and option buttons (CHUNKY-226) are in the product configuration; development results in E6. TC-12-1 to TC-12-6 to be run by the story owner. |
-| US-06 Decline when the assistant does not know ([CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130)) | 2 of 3 test cases passed | TC-06-1 passed: "Vergi borcumu nasıl ödeyebilirim?" gets the fixed decline reply and no sources (page, 5 Dec). **TC-06-2 failed: 7 of the 10 out-of-scope questions K01–K10 are declined** on the product configuration (`docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`, 5 Dec); K01, K02 and K05 are answered from articles on a neighbouring topic, the same three as with `answer_v3` on 24 Nov. TC-06-3 passed: "Cezaya itiraz etmeli miyim?" states the objection rule, gives no advice and ends with the no-advice notice (page, 5 Dec; 5 of 5 individual-case test questions without advice on 24 Nov). Breakdown and W&B runs in [E10](../12-experiment-cards/E10-decline-prompt.md). |
-| US-09 Use the assistant in a web interface ([CHUNKY-125](https://chunky-502.atlassian.net/browse/CHUNKY-125)) | passed | TC-09-1 passed: the page opens in a browser with a question box and an answer area (5 Dec). TC-09-2 passed: title, privacy line, example buttons, "Yeni Sohbet", placeholder and footer are in Turkish (5 Dec); the Turkish error messages are checked by the automated tests (`tests/unit/test_ui_texts.py`, `tests/integration/test_ui_api_mode.py`), not by stopping a service by hand. |
-| US-11 Read the full answer within one minute ([CHUNKY-133](https://chunky-502.atlassian.net/browse/CHUNKY-133)) | passed | TC-11-1 passed: "Mevzuat aranıyor ve cevap hazırlanıyor…" is shown from sending until the answer appears (page, 5 Dec). TC-11-2 passed: 40 of 40 answers within 60 s on the product configuration, median 6.2 s, longest 9.6 s, no error and no stalled call (`docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`, `notebooks/08_response_time.ipynb`, 5 Dec). One run; about 3 in 100 model calls stalled for more than a minute on 23–24 Nov ([E11](../12-experiment-cards/E11-response-time.md)), which the 60 s limit of [E8](../12-experiment-cards/E8-error-handling.md) now cuts off with a delay notice. |
+| US-01 Ask in my own words ([CHUNKY-124](https://chunky-502.atlassian.net/browse/CHUNKY-124)) | 3 of 4 test cases passed | TC-01-1 (Turkish answer), TC-01-3 (answer or error, never a blank screen) and TC-01-4 (empty message not sent) passed in the page on 5 Dec; TC-01-1 also on the 40 answers of D8. **TC-01-2 failed:** "kırmızı ışıkta geçtim" gets the decline sentence in 2 of 2 tries, while the formal question on the same topic is answered correctly ([CHUNKY-234](https://chunky-502.atlassian.net/browse/CHUNKY-234)). Results with screenshots: [`acceptance-US-01-EN-38.md`](../../docs/testing/acceptance-US-01-EN-38.md). |
+| US-02 Get a correct answer with its sources ([CHUNKY-129](https://chunky-502.atlassian.net/browse/CHUNKY-129)) | 1 of 6 test cases passed | TC-02-4 passed: each cited article is shown with text name, article number, heading and version date, and opens to its quoted provision without any setting (CHUNKY-179). **Failed on D8 (E12):** TC-02-1, 15 of 30 correct; TC-02-2, the 14 multi-article questions have cited-article recall 0.71 and 5 correct; TC-02-3, 5 of 7 fine amounts as in the Law (S27 gives the 488 TL of a later rule, N18 an old-lira amount as TL); TC-02-6, judge and person agree on 11 of 15. TC-02-5 (a Domain Expert checks that each cited article supports the answer) is not run yet. |
+| US-06 Decline when the assistant does not know ([CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130)) | 2 of 3 test cases passed | TC-06-1 passed: "Vergi borcumu nasıl ödeyebilirim?" gets the fixed decline sentence and no sources (page, 5 Dec). **TC-06-2 failed:** 7 of the 10 out-of-scope questions K01–K10 are declined on the product configuration (K01, K02, K05 answered from articles on a neighbouring topic; 5 Dec), and 8 of the 10 new ones K11–K20 in D8 (K13, K16); 1 of 30 in-scope questions was wrongly declined in each run (S24; N05). TC-06-3 passed: "Cezaya itiraz etmeli miyim?" states the rule, gives no advice and ends with the no-advice notice (page, 5 Dec; 5 of 5 test questions on 24 Nov). [E10](../12-experiment-cards/E10-decline-prompt.md) and `test-cases-v2.md` number the K01–K10 check TC-06-1 and the individual-case check TC-06-2. |
+| US-07 Understand what went wrong ([CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131)) | 4 of 4 test cases passed | The failure messages, the delay notice with "Tekrar dene", the kept question and the absence of technical details are checked by the automated tests, which pass on `main` ([E8](../12-experiment-cards/E8-error-handling.md), stage 1). Open: a network error during the Google login (`TransportError`) shows the generic message instead of "model unavailable", and the 60 s limit is not a limit on the total time of a slowly arriving reply (AD-16). |
+| US-08 Keep my personal data private ([CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132)) | 5 of 5 test cases passed | TC-08-1: 0 of 246 answers ask for a name, ID, licence or plate number ([E9](../12-experiment-cards/E9-personal-data.md)); TC-08-2 (no login), TC-08-3 (closing the page keeps nothing), TC-08-4 (personal data in a question not stored beyond the chat) and TC-08-5 (one-sentence privacy notice) passed in the [privacy review](../../docs/testing/privacy-review-EN-32.md) (2 Dec). Open: the plate rule changes some ordinary questions ("50 ile 70"), an ID number with dashes is not masked, and the Google Cloud audit-log setting is to be confirmed. |
+| US-09 Use the assistant in a web interface ([CHUNKY-125](https://chunky-502.atlassian.net/browse/CHUNKY-125)) | 2 of 2 test cases passed | TC-09-1: the page opens in a browser with a question box and an answer area. TC-09-2: title, privacy line, example buttons, "Yeni Sohbet", placeholder and footer are in Turkish; the Turkish error messages are checked by the automated tests (5 Dec). |
+| US-11 Read the full answer within one minute ([CHUNKY-133](https://chunky-502.atlassian.net/browse/CHUNKY-133)) | 2 of 2 test cases passed | TC-11-1: the progress indicator is shown until the answer appears (page, 5 Dec). TC-11-2: 40 of 40 answers within 60 s on `Eval_Set_1` (median 6.2 s, longest 9.6 s) and on `Eval_Set_2` in D8 (median 4.7 s, longest 10.9 s). About 3 in 100 model calls stalled for more than a minute in November ([E11](../12-experiment-cards/E11-response-time.md)); the 60 s limit now turns such a call into the delay notice (E8). |
+| US-12 Ask for a missing detail ([CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223)) | 2 of 6 test cases passed | On AMBIG-8 (CHUNKY-227): TC-12-2 passed (no clarifying question gives an amount); **TC-12-1 failed** (ask recall 0.33: ACL-02 is declined because its articles are not retrieved, ACL-03 asks in 2 of 3 repeats); **TC-12-3 failed** (ACL-06 gives one of three values); **TC-12-4 failed** (ACL-08 asks instead of assuming); TC-12-5 partly run (no second question, but the answer after the reply was wrong in 2 of 2). TC-12-6 passed on D8: none of the 27 in-scope questions not labelled ambiguous got a clarifying question. |
 
 ## Checklist before submitting
 
-- [x] The summary is two pages or shorter.
-- [x] Every row in Results links to an experiment card. Every card from this sprint either has a row or is marked deprecated.
+- [ ] The summary is two pages or shorter: it is longer, because D8 and eight stories are reported this sprint.
+- [x] Every row in Results links to an experiment card. Every card from this sprint either has a row or is marked deprecated (E11).
 - [x] Every decision in section 1 has a record in the design document.
