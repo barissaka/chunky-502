@@ -355,23 +355,26 @@ def render_sources(result: dict) -> None:
 
     Returns:
         None. Writes to the page: a warning for citations outside the retrieved set; for a
-        refused answer or one without sources only the request id; otherwise a collapsed
-        "used chunks" section with one line per source (title, version date, pages, score
-        if any, and the text when the sidebar switch is on), token counts and the settings
-        of the run. Uses ``show_text`` from the sidebar.
+        refused answer or one without sources nothing more; otherwise a "Kaynaklar" box with
+        the total time and one collapsed section per source, whose label is the source line
+        (title, version date, pages, score if any) and whose body is the quoted provision
+        (US-02 AC4, CHUNKY-179). The sections are open when the sidebar switch ``show_text``
+        is on. Model, prompt, settings, token counts and the request id are not shown.
     """
-    tm, us, cf = result.get("timings", {}), result.get("usage", {}), result.get("config", {})
+    tm = result.get("timings", {})
     if result.get("unknown_citations"):
         st.warning(T["unknown_citations"].format(ids=", ".join(result["unknown_citations"])))
+    # changed: CHUNKY-179 (US-02 AC4). was: the request id under a refused answer, and one collapsed
+    # "Kullanılan parçalar" section with the source lines, the text only with the sidebar switch on,
+    # token counts and the model, prompt and settings of the run. These are not for the user.
     if result.get("refused") or not result.get("sources"):
-        if result.get("request_id"):
-            st.caption(T["request_line"].format(request_id=result["request_id"]))
         return
     label = T["sources_label"].format(total=tm.get("total_s") or 0)
     if tm.get("retrieval_s") is not None:
         label += (T["sources_label_detail"].format(retr=tm["retrieval_s"], ttft=tm["first_token_s"])
                   if tm.get("first_token_s") else T["sources_label_detail_no_ttft"].format(retr=tm["retrieval_s"]))
-    with st.expander(label, expanded=False):
+    with st.container(border=True):
+        st.caption(label)
         for s in result["sources"]:
             header = s.get("header", s.get("id"))
             line = (T["source_line"].format(header=header, score=s["score"]) if s.get("score") is not None
@@ -381,19 +384,11 @@ def render_sources(result: dict) -> None:
             if s.get("pages"):
                 p = s["pages"]
                 line += T["source_pages"].format(pages=f"{p[0]}–{p[1]}" if p[0] != p[1] else p[0])
-            st.markdown(line)
-            if show_text and s.get("text"):
-                st.text(s["text"][:1500])
-        if us.get("prompt_tokens") or us.get("completion_tokens"):
-            st.caption(T["tokens_line"].format(prompt=us.get("prompt_tokens", "-"), completion=us.get("completion_tokens", "-")))
-        if "sparse_weight" in cf:
-            st.caption(T["config_line_local"].format(
-                model=cf.get("model", "-"), prompt=cf.get("prompt", "-"), k=cf.get("k", "-"),
-                sw=cf.get("sparse_weight", "-"), request_id=result.get("request_id", "-")))
-        else:
-            st.caption(T["config_line"].format(
-                model=cf.get("model", "-"), prompt=cf.get("prompt", "-"), k=cf.get("k", "-"), top=cf.get("top", "-"),
-                rerank=T["rerank_on"] if cf.get("rerank") else T["rerank_off"], request_id=result.get("request_id", "-")))
+            if s.get("text"):
+                with st.expander(line, expanded=show_text):
+                    st.text(s["text"])
+            else:
+                st.markdown(line)
 
 
 # In local mode bge-m3 is loaded on first open; if the index is missing, the user is told how to build it.
@@ -498,7 +493,10 @@ for m in st.session_state.messages:
 # still enabled; a second question sent during the wait stopped the first one without an answer.
 # now: step 1 stores the question and reruns the page, so the box and the buttons are drawn
 # disabled; step 2 answers it under the progress indicator; then the page is enabled again.
-asked = st.chat_input(T["input_placeholder"], disabled=busy) or clicked
+# changed: CHUNKY-179. was: st.chat_input(T["input_placeholder"], ...); the example question stayed in the
+# empty box after the first question. Now it is shown only while the chat is empty (also after "Yeni Sohbet").
+placeholder = "" if st.session_state.messages else T["input_placeholder"]
+asked = st.chat_input(placeholder, disabled=busy) or clicked
 
 if asked and not busy:  # step 1: take the question
     # --- changed: zehranur, CHUNKY-163 (US-01 AC4) ---
