@@ -19,7 +19,8 @@ BASELINE_CARDS = ("E1-baseline.md", "E3-")      # RAG baseline and long-context 
 # the test then guards it (an XPASS in the report means: remove it now).
 # changed: zehranur, CHUNKY-186. E4 and E5 removed: their forge.coreweave.com W&B links are accepted now.
 # changed: ozge, CHUNKY-226. E6 removed: its Aim links the baseline card (E1).
-NOT_YET_IN_WANDB = {"E7-deepseek-evren-longcontext"}
+# changed: Ekin Deniz Öztürk, CHUNKY-228. E7 removed: its run and the E3 baseline run are logged now.
+NOT_YET_IN_WANDB = set()
 SPRINT3_START = date(2026, 11, 18)          # W&B tracking is required from Sprint 3 on
 # changed: zehranur, CHUNKY-186. was: wandb.ai links only; the team's W&B runs on CoreWeave (README, "Tracking experiments")
 WANDB = re.compile(r"https://(?:wandb\.ai|api\.wandb\.ai|forge\.coreweave\.com/wandb)/\S+")

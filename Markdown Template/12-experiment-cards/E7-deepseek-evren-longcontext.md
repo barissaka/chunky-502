@@ -23,13 +23,13 @@ Links only:
 - The evaluation set version.
 - The prompt files. To change a prompt, add a new file to prompts/ instead of editing the old one.
 -->
-- W&B: not used; answers and scores are kept as files
+- W&B: logged after the run from the score files with `log_wandb.py` (no new model calls; W&B was not set up when E7 ran). Project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag); E7 run [losagp8s](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/losagp8s) (group `E7-deepseek-evren-longcontext`); baseline run, E3 ([E3-claude-longcontext-baseline.md](E3-claude-longcontext-baseline.md)), [0o2c261r](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/0o2c261r) (group `E3-claude-longcontext-baseline`)
 - Evaluation set: same as E3. Traffic-Law RAG Q&A Gold Set v1.4, Baseline v1 subset (datasheet D26), `trial_full_20.json`, with the v1.5 expected behaviour of K01 and K09 (D33). sha256 fb04df3c28028677, computed by `card_stats.py` over the raw file bytes; E3's value (acc5a745001db394) was recorded by `run.py` and is not computed the same way
 - Prompt: `prompts/evren_v1_system.txt` (sha256 33d4134e90f647c6), identical to `SYSTEM` in `run_evren.py`
 - Corpus: `mevzuat.txt` (sha256 6e1e91998cd2bdb5), the six files of `corpus/` joined in alphabetical order, each preceded by a `=== BELGE: <KOD> ===` line; no other change
 - Answers: `results_deepseek.jsonl`; `results_deepseek_yedek.jsonl` keeps the first, truncated S23 answer
 - Judge scores: `scores_deepseek.csv` (all 20 records with score and reason; summary in `scores_deepseek_summary.json`); `scores_deepseek_etiketli.csv` adds the column `failure_cause_manual` (see *Summary of Results*)
-- Code: `run_evren.py` (generation), `eval.py` (scoring), `card_stats.py` (numbers on this card, no model calls)
+- Code: `run_evren.py` (generation), `eval.py` (scoring), `card_stats.py` (numbers on this card, no model calls), `log_wandb.py` (W&B runs of E7 and E3 from the score files, no model calls)
 
 **Design:**
 <!-- The parameter space you tested. Add one row for each parameter you varied. For the baseline, give the single value each main parameter had. Then give the search method (grid, random or Bayesian) and the number of runs. -->
