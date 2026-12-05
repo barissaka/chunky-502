@@ -97,7 +97,7 @@ Missing condition (D8 criterion 5). D2 labels 3 in-scope questions as ambiguous 
 
 Not every one of the 5 extra cases is a mistake: S04 (the list of first-aid items) is a table for its form, not for a missing condition, while S11 (licence class) and S21 (vehicle type) rest on a condition the question does not state and could be labelled ambiguous. The 3 ambiguous questions were handled as the rule says but judged incorrect, because their answer keys cover every case and the answers cover one case (S06) or leave out details (S12, S18).
 
-Incorrect in-scope answers by cause (from the judge's reasons, read one by one; to be checked by the Domain Expert under TC-02-6):
+Incorrect in-scope answers by cause (from the judge's reasons, read one by one; the person's verdicts of TC-02-6 below agree on S24, S22, N09 and N12 and not on S06, S12, S17 and N17):
 
 | Cause | Questions | Example |
 |---|---|---|
@@ -106,6 +106,34 @@ Incorrect in-scope answers by cause (from the judge's reasons, read one by one; 
 | Wrongly declined | N05 (1) | e-scooter helmet question declined although the texts cover it |
 
 Other observations: the model twice expands KTY as "Kıyı Trafik Yönetmeliği" (S07, S08); out-of-scope K13 (taxi plate price) and K16 (how to get a lower alcohol reading) were answered with citations instead of declined.
+
+TC-02-6, the judge against a person (15 of the 30 answers, passes and fails mixed; marked correct or incorrect without the judge score; verdicts in [`docs/eval/runs/2026-12-05_E10_tc0206.csv`](../../docs/eval/runs/2026-12-05_E10_tc0206.csv)):
+
+| Question | Judge score | Judge (≥ 0.7) | Person | Agree |
+|---|---|---|---|---|
+| S04 | 1.0 | correct | correct | yes |
+| S26 | 0.9 | correct | correct | yes |
+| S08 | 0.8 | correct | correct | yes |
+| S16 | 0.8 | correct | correct | yes |
+| N22 | 0.7 | correct | correct | yes |
+| S30 | 0.7 | correct | correct | yes |
+| S10 | 0.7 | correct | correct | yes |
+| S17 | 0.6 | incorrect | correct | **no** |
+| N17 | 0.6 | incorrect | correct | **no** |
+| S12 | 0.5 | incorrect | correct | **no** |
+| S22 | 0.5 | incorrect | incorrect | yes |
+| S06 | 0.3 | incorrect | correct | **no** |
+| N12 | 0.2 | incorrect | incorrect | yes |
+| N09 | 0.1 | incorrect | incorrect | yes |
+| S24 | 0.1 | incorrect | incorrect | yes |
+
+| Threshold | 0.1 | 0.2 | **0.3** | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 |
+|---|---|---|---|---|---|---|---|---|
+| Agreement (of 15) | 11 | 13 | **14** | 13 | 13 | 13 | 11 | 8 |
+
+At 0.7 the judge and the person agree on 11 of 15 (target 12), so **TC-02-6 fails**. All four disagreements go the same way: the person accepts a short answer that is right for the case asked, the judge marks it down for what the long answer key adds (S06 after the *assume* action, S12, S17, N17). The threshold that agrees best is 0.3 (14 of 15; the one disagreement is S22). Re-scored at 0.3, TC-02-1 gives **25 of 30 correct (0.83)**, against 15 of 30 (0.50) at 0.7.
+
+Limits of this check: the threshold of 0.3 is fitted on the same 15 answers it is judged on; at 0.3 some answers that contradict the key also count as correct (S07 0.6, N16 0.5, N18 0.3 were not in the sample; S22 0.5 was, and the person marked it incorrect); the person is one team member, not an outside Domain Expert, who wrote part of the answer keys and had seen some of the results before marking.
 
 Development set (not counted in any objective):
 
@@ -121,16 +149,16 @@ Judge score of exactly 0.7 on the development set: 2 / 10 (S09, S13).
 <!-- What the numbers mean and what you will do next. Link the decision they led to (D?), if any. -->
 **Objective 2 is not met by the beta:** 15 of 30 answers are correct (target 24), while 29 of 30 name a supporting article. Retrieval is not the bottleneck: for every in-scope question at least one gold article is among the top 8 (hit@8 = 1.00), and article recall@8 is 0.86. The losses are in the answers: eight state a rule or amount that contradicts the answer key (for example S24, N09, N12), six give the core of a long answer key and leave out the rest, and one in-scope question is declined. The questions that need several articles do worst (0.33 and 0.40 correct). On the development set the beta (0.40) is below the first RAG pipeline (0.50) and the long-context baseline (0.80); with 10 questions one answer is 10 points, so this comparison is weak.
 
-The measure itself needs a check before the number is used for a decision. Five of the 15 correct answers sit exactly on the threshold of 0.7 (R-17), so a threshold a hair higher gives 10 of 30. The answer keys of D2 are long and cover every case; a short, correct answer to the case the user asked about (S06 after the *assume* action, S07, S17) loses points for what it leaves out. TC-02-6 (Domain Expert marks 15 answers without the judge score) is the planned check of how far the judge agrees with a person; it should be run on these answers before Objective 2 is reported as final.
+The measure itself needs a check before the number is used for a decision. Five of the 15 correct answers sit exactly on the threshold of 0.7 (R-17), so a threshold a hair higher gives 10 of 30. The answer keys of D2 are long and cover every case; a short, correct answer to the case the user asked about (S06 after the *assume* action, S07, S17) loses points for what it leaves out. TC-02-6 confirms this: a person marking 15 answers without the score agrees with the judge on 11 (fail), and every disagreement is a short answer the person accepts and the judge rejects. Objective 2 is therefore reported with both figures: **0.50 at the agreed threshold of 0.7**, and 0.83 at the threshold of 0.3 that agrees best with the person. Neither is final: 0.3 is fitted on the sample and lets some contradicting answers pass, while 0.7 rejects answers a person accepts.
 
 US-01 and US-11 on this run: **TC-01-1 passes** (40 of 40 answers in Turkish) and **TC-11-2 passes** (40 of 40 within 60 s, maximum 10.9 s). TC-02-1 (≥ 24 of 30 correct) fails on the dataset part. TC-06-1 fails on the dataset part (8 of 10 out-of-scope questions declined); the wrongly declined in-scope share (1 of 30) is within its limit.
 
 Criterion 7 of D8 (the 5 follow-up questions) does not apply: D2 holds no follow-up questions. Follow-up questions are in FOLLOW-10 and are measured in Sprint 4 with US-03 (TC-03-1), so the two Objective 2 shares above are on all 30 in-scope questions.
 
 Next steps (for the team to decide; no configuration was changed by this experiment):
-- Run TC-02-6 on these answers (Domain Expert, 15 answers) and report Objective 2 with the agreement found.
+- Measure: decide between a lower threshold, shorter answer keys for the questions that cover several cases (S06, S12, S17, N17) or a rubric that accepts the case asked; a second person should mark the same 15 answers (and, if the threshold changes, a fresh sample) before Objective 2 is reported as final.
 - Prompt: the wrong rules above (red-light accident, speed tolerance, Kanun over Yönetmelik in N16, old-lira amounts) and the "Kıyı Trafik Yönetmeliği" name are candidates for a new prompt, to be tuned on the development set only.
 - Out-of-scope: K13 and K16 answered with citations; compare with the decline checks of US-06 (notebook 13).
 - D8 criterion 5 and the evaluation part of the design document (section 5, step 6 and Evaluation, Clarification; AD-11) now measure the handling of a missing condition (ask, table or assume), as the rule of step 6 does; before this card they spoke of the *ask* decision only. The labels of S11 and S21 are worth a second look.
 
-Limits: one run; 30 in-scope questions, so one answer is 3.3 points; the judge is one model with a fixed rubric; the correctness reading of the failure causes is mine and not yet checked by the Domain Expert. Total cost about $1.02, of which $0.93 is the judge.
+Limits: one run; 30 in-scope questions, so one answer is 3.3 points; the judge is one model with a fixed rubric; the correctness reading of the failure causes is mine; TC-02-6 was marked by one team member, not by an outside Domain Expert. Total cost about $1.02, of which $0.93 is the judge.
