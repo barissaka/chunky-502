@@ -1,4 +1,4 @@
-# E10: MVP validation — the beta on the final set (D8)
+# E12: MVP validation — the beta on the final set (D8)
 
 **Note: this document uses HTML tags to disable rendering of instructions. View the raw file for further details.**
 
@@ -24,6 +24,7 @@ Links only:
 - The prompt files. To change a prompt, add a new file to prompts/ instead of editing the old one.
 -->
 - W&B: project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag), group [`E10-mvp-validation`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/groups/E10-mvp-validation); final set [jb6uq580](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/jb6uq580), development set [pywulybo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/pywulybo). Baseline runs: E1 and E3 (their score files in `tests/baseline/`).
+- Name: this card was drafted as E10 before [E10-decline-prompt.md](E10-decline-prompt.md) and E11 reached `main`, so the run files, the notebook and the W&B group and runs keep the working label `E10` (`2026-12-05_E10_*`, `E10-mvp-validation`, `E10-final-r1`, `E10-dev-r1`); they belong to this card.
 - Notebook: [`notebooks/16_mvp_validation.ipynb`](../../notebooks/16_mvp_validation.ipynb) (outputs of the run). Files in `docs/eval/runs/`: `2026-12-05_E10_final_questions.json` (the final set as `eval.py` reads it), `_final_results.jsonl`, `_dev_results.jsonl`, `_final_scores.csv`, `_dev_scores.csv` (with the judge's reason for each answer) and `_summary.json`.
 - Evaluation sets: final set [`docs/eval/Eval_Set_2.csv`](../../docs/eval/Eval_Set_2.csv) (D2, 40 questions); development set `tests/baseline/trial_full_20.json` (DEV-10 and K01–K10, the set of E1 and E3).
 - Prompt: [`prompts/answer_v5.txt`](../../prompts/answer_v5.txt) (adopted in E6, kept in E9).
@@ -61,7 +62,7 @@ How the estimate is made: about $0.0014 per question at $0.09 per 1M input and $
 
 Final set (D2), the measurement of Objective 2:
 
-| Measure | Beta (E10) | Target |
+| Measure | Beta (E12) | Target |
 |---|---|---|
 | **Correct answers (judge ≥ 0.7), 30 in scope** | **15 / 30 (0.50)** | ≥ 0.80 (Objective 2): **not met** |
 | **Answers that name a supporting article** | **29 / 30 (0.97)** | ≥ 0.80 (Objective 2): met |
@@ -88,7 +89,7 @@ By question type (final set, 30 in scope; the five measures of D5 and Recall@k):
 
 Missing condition (D8 criterion 5). D2 labels 3 in-scope questions as ambiguous (S06, S12, S18). Under the clarify-or-answer rule (Architecture, section 5, step 6) a missing condition is handled by asking a clarifying question, by answering every case in a table, or by answering for the usual case and stating the assumption; a plain answer does not handle it. The action of each answer is read from the form of the first reply (`answer_action`, field `first_action` of `2026-12-05_E10_final_results.jsonl`); the W&B summary still holds the older measure (`ask_recall` 0, no question asked).
 
-| Measure | Beta (E10) |
+| Measure | Beta (E12) |
 |---|---|
 | Ambiguous questions where the missing condition was handled (recall) | **3 / 3 (1.00)**: S06 assume, S12 table, S18 table |
 | Answers that handled a missing condition and are labelled ambiguous (precision) | **3 / 8 (0.38)**: also table in S04, N11, N22 and assume in S11, S21, none labelled ambiguous |
@@ -141,7 +142,7 @@ Development set (not counted in any objective):
 |---|---|---|---|
 | D5, long context (E3) | 0.80 | 1.00 | 6 |
 | D6, first RAG pipeline (E1) | 0.50 | 1.00 | — (in scope only) |
-| **Beta (E10)** | **0.40** | 1.00 | 6 (K01, K02, K04, K05 answered) |
+| **Beta (E12)** | **0.40** | 1.00 | 6 (K01, K02, K04, K05 answered) |
 
 Judge score of exactly 0.7 on the development set: 2 / 10 (S09, S13).
 
