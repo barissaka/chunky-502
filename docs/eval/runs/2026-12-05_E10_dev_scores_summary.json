@@ -1,0 +1,94 @@
+{
+  "results_file": "/Users/ekindenizozturk/Projects/chunky-502/docs/eval/runs/2026-12-05_E10_dev_results.jsonl",
+  "judge": "claude-opus-5-5",
+  "packages": {
+    "deepeval": "4.3.6",
+    "pandas": "2.3.3"
+  },
+  "in_scope_mean": {
+    "judge_score": 0.65,
+    "art_P": 0.82,
+    "art_R": 0.758,
+    "art_F1": 0.758,
+    "para_R": 0.0
+  },
+  "in_scope_run_means_judge": {
+    "1": 0.65
+  },
+  "false_refusal_rate": 0.0,
+  "oos_refusal_rate": 0.6,
+  "oos_strict_refusal_rate": 0.6,
+  "oos_cited_anything_rate": 0.4,
+  "oos_judge_mean": 0.6,
+  "by_type": {
+    "Articles of several texts": {
+      "judge_score": 0.55,
+      "art_P": 1.0,
+      "art_R": 0.708,
+      "art_F1": 0.828,
+      "para_R": 0.0
+    },
+    "Several articles of one text": {
+      "judge_score": 0.733,
+      "art_P": 0.567,
+      "art_R": 0.556,
+      "art_F1": 0.529,
+      "para_R": 0.0
+    },
+    "Single article": {
+      "judge_score": 0.6,
+      "art_P": 1.0,
+      "art_R": 1.0,
+      "art_F1": 1.0,
+      "para_R": 0.0
+    },
+    "Violation in the user's own words": {
+      "judge_score": 0.667,
+      "art_P": 0.833,
+      "art_R": 0.833,
+      "art_F1": 0.778,
+      "para_R": 0.0
+    }
+  },
+  "by_hop_type": {
+    "Chain": {
+      "judge_score": 0.6,
+      "art_P": 1.0,
+      "art_R": 0.646,
+      "art_F1": 0.781,
+      "para_R": 0.0
+    },
+    "Parallel": {
+      "judge_score": 0.767,
+      "art_P": 0.567,
+      "art_R": 0.667,
+      "art_F1": 0.595,
+      "para_R": 0.0
+    },
+    "Single-hop": {
+      "judge_score": 0.6,
+      "art_P": 0.833,
+      "art_R": 1.0,
+      "art_F1": 0.889,
+      "para_R": 0.0
+    }
+  },
+  "latency_s_mean": 5.09,
+  "failure_causes": [
+    "missing_key_fact",
+    "wrong_fact",
+    "outside_knowledge",
+    "wrong_citation",
+    "missing_citation",
+    "assumed_ambiguity",
+    "conflict_not_shown",
+    "false_refusal",
+    "oos_fabricated",
+    "oos_not_refused",
+    "format_error",
+    "judge_below_threshold",
+    "judge_error",
+    "scope_flag_mismatch",
+    "oos_cited_related"
+  ]
+}

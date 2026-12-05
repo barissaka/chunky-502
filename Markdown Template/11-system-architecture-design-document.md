@@ -190,7 +190,7 @@ Every user turn passes through the following steps. A step that ends the turn sa
    3. *assume* if one value of the missing condition is the usual case and the others are rare (for example a private car when no vehicle type is named): the answer is given for that value and the assumption is stated;
    4. *ask* in every other case: more than three relevant values with no usual case, more than one missing condition that changes the answer, or a fact only the user knows (for example whether their licence is still in its probation period).
 
-   The rule is checked against the ambiguity labels of D2 (section 5, Evaluation, Clarification).
+   The rule is checked against the ambiguity labels of D2 (section 5, Evaluation, Clarification): a question labelled ambiguous is handled correctly by *ask*, *table* or *assume*, as the rule chooses, and incorrectly by a plain *answer*.
 
    If the articles do not cover the question, the call returns the refusal sentence instead (scope check in the system prompt, AD-10). If the LLM cannot be reached, the turn ends with the connection-error message (Answer format). At most one clarifying question is asked per user question. After the user's reply the system answers and states the condition it assumed; it does not ask again (Major Activities row 29).
 7. **Citation check and answer assembly.** Cited article IDs that were not among the articles given to the model are removed. If no valid citation remains, the system returns the refusal sentence instead of an uncited answer. The quoted provision and version date are attached from the vector store.
@@ -225,7 +225,7 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 | Groundedness | Faithfulness of the answer to the articles given to the model (DeepEval) | Diagnostic |
 | Out-of-scope refusal | Rule-based: the 10 out-of-scope questions are answered with the refusal sentence; in-scope questions that receive it are counted as false refusals | Objective 4 (10 of 10); D11 |
 | Retrieval | Recall@k (at least one supporting article of the answer key among the retrieved articles), plus article recall@k (share of the supporting articles retrieved), Precision@k and MRR; with and without the reranker | D6, D8 |
-| Clarification | Precision and recall of the *ask* decision on the D2 ambiguity labels; answer correctness after the scripted reply | Major Activities row 13; R-15 |
+| Clarification | Precision and recall of the decision to handle a missing condition (*ask*, *table* or *assume*, instead of a plain *answer*) on the D2 ambiguity labels; the action chosen for each ambiguous question; answer correctness of those answers, after the scripted reply when the assistant asks | Major Activities row 13; R-15 |
 | Follow-up questions | Correct answers on the follow-up questions of D2, run as sessions with their earlier turns | R-14 |
 | Query guard | Precision and recall on the advice and injection examples, and false rejections of in-scope questions | AD-10 |
 | Cost per question | Input and output tokens recorded by the gateway × the provider's list price, in USD | D5, D6, D8 |
@@ -542,7 +542,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 
 **Why:** Keeps one LLM call per question (two only when a clarifying question is asked), and is the simplest method that gives retrieval the topic of a follow-up.
 
-**Consequences:** Session history is masked and held only in the browser session. The follow-up questions of D2 show whether joining is enough (R-14). The ask decision is evaluated as precision and recall on the D2 ambiguity labels.
+**Consequences:** Session history is masked and held only in the browser session. The follow-up questions of D2 show whether joining is enough (R-14). The decision to handle a missing condition (*ask*, *table* or *assume*) is evaluated as precision and recall on the D2 ambiguity labels; which of the three actions is right follows the rule of section 5, step 6.
 
 **Evidence:** Follow-up and clarification results on D2, Sprints 2–3.
 
