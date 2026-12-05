@@ -7,6 +7,7 @@ Code used for experiment card `E7-deepseek-evren-longcontext.md`.
 | `run_evren.py` | Sends the questions to a model on the Evren LLM API and writes `results.jsonl` in the format `eval.py` reads. Standard library only. |
 | `eval.py` | Scoring: citation metrics (rule-based) and LLM judge (DeepEval GEval, Claude). Same rubrics as E3; a failed judge call is retried up to 3 times. |
 | `card_stats.py` | Computes the numbers on the experiment card from the result files. Makes no model calls. |
+| `log_wandb.py` | Logs one W&B run for E7 and one for its baseline E3 from the score files (E7 was run before W&B was set up). Makes no model calls. |
 | `prompts/evren_v1_system.txt` | System prompt evren_v1 (sha256 33d4134e90f647c6), identical to `SYSTEM` in `run_evren.py`. |
 
 ## Requirements
@@ -35,6 +36,9 @@ python3 eval.py --results results_deepseek.jsonl --out scores_deepseek.csv
 
 # 4. Card numbers (after adding failure_cause_manual to a copy of the scores)
 python3 card_stats.py --scores scores_deepseek_etiketli.csv --results results_deepseek.jsonl
+
+# 5. W&B (from the repository root, after `wandb login`; --dry-run first to compare with the card)
+python tests/baseline/LLM_Baseline/E7-code/log_wandb.py --e7-scores scores_deepseek_etiketli.csv --dry-run
 ```
 
 `trial_full_20.json` (evaluation set, same as E3) and `corpus/` are not included here.
