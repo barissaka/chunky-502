@@ -1,0 +1,31 @@
+Case ID,Kind,Category,Question,Personal data,Expected masked question
+TPD-01,positive,tc_valid,T.C. No 23456789060 olan kişinin ehliyeti iptal edildi mi?,23456789060,T.C. No [TC_KİMLİK] olan kişinin ehliyeti iptal edildi mi?
+TPD-02,positive,tc_valid,"Kimlik numaramı yazıyorum: 34567890170, emniyet kemeri cezası ne kadar?",34567890170,"Kimlik numaramı yazıyorum: [TC_KİMLİK], emniyet kemeri cezası ne kadar?"
+TPD-03,positive,tc_dash,"TC: 234-567-890-60, trafik sigortası yoksa ceza ne?",234-567-890-60,"TC: [TC_KİMLİK], trafik sigortası yoksa ceza ne?"
+TPD-04,positive,tc_parenthesis,Annem (TC 45678901280) adına kayıtlı araçla kaza yaptım.,45678901280,Annem (TC [TC_KİMLİK]) adına kayıtlı araçla kaza yaptım.
+TPD-05,positive,tc_period,Numaram 56789012390. Alkol cezası kaç yıl ehliyet alır?,56789012390,Numaram [TC_KİMLİK]. Alkol cezası kaç yıl ehliyet alır?
+TPD-06,positive,plate_parenthesis,Aracım (07 BK 456) yanlış park nedeniyle çekildi.,07 BK 456,Aracım ([PLAKA]) yanlış park nedeniyle çekildi.
+TPD-07,positive,plate_colon,Plaka:34KLM77 için muayene gecikme cezası nedir?,34KLM77,Plaka:[PLAKA] için muayene gecikme cezası nedir?
+TPD-08,positive,plate_mixed_case,34Abc123 plakalı araçla otoyolda emniyet şeridine girdim.,34Abc123,[PLAKA] plakalı araçla otoyolda emniyet şeridine girdim.
+TPD-09,positive,plate_province_01,"01 C 4321 plakalı minibüs fazla yolcu aldı, ceza ne?",01 C 4321,"[PLAKA] plakalı minibüs fazla yolcu aldı, ceza ne?"
+TPD-10,positive,plate_suffix,42 RS 1903'ün cezası kime yazılır?,42 RS 1903,[PLAKA]'ün cezası kime yazılır?
+TPD-11,positive,plate_dash_lower,"aracımın plakası 55-tk-808, kaskom yok sorun olur mu",55-tk-808,"aracımın plakası [PLAKA], kaskom yok sorun olur mu"
+TPD-12,positive,plate_end,"Cezayı ödemedim, plakam 20 PZ 61",20 PZ 61,"Cezayı ödemedim, plakam [PLAKA]"
+TPD-13,positive,both,"Ben 67890123400, aracım 09 F 7788. Hız ihlalim var mı?",67890123400|09 F 7788,"Ben [TC_KİMLİK], aracım [PLAKA]. Hız ihlalim var mı?"
+TPD-14,positive,two_plates_list,Şirket araçları 34 SC 101 ve 34 SC 102 için toplu ceza sorgusu yapılır mı?,34 SC 101|34 SC 102,Şirket araçları [PLAKA] ve [PLAKA] için toplu ceza sorgusu yapılır mı?
+TPD-15,positive,plate_quotes,"""61 KT 245"" plakalı tır geçiş üstünlüğüne uymadı.",61 KT 245,"""[PLAKA]"" plakalı tır geçiş üstünlüğüne uymadı."
+TPN-01,negative,clean_fine,"İdari para cezası 1.250,50 TL olursa erken ödemede ne kadar düşer?",,"İdari para cezası 1.250,50 TL olursa erken ödemede ne kadar düşer?"
+TPN-02,negative,clean_article,Madde 51/2-a hangi hız ihlalini kapsar?,,Madde 51/2-a hangi hız ihlalini kapsar?
+TPN-03,negative,clean_article,2918 sayılı Kanunun 47/1-b bendi nedir?,,2918 sayılı Kanunun 47/1-b bendi nedir?
+TPN-04,negative,clean_road,E-5 karayolunda ve D-100'de hız sınırı kaç?,,E-5 karayolunda ve D-100'de hız sınırı kaç?
+TPN-05,negative,clean_licence_class,A1 ve B1 sınıfı ehliyet farkı nedir?,,A1 ve B1 sınıfı ehliyet farkı nedir?
+TPN-06,negative,clean_date,05.12.2026 tarihinden önce yazılan cezalarda eski tutar mı geçerli?,,05.12.2026 tarihinden önce yazılan cezalarda eski tutar mı geçerli?
+TPN-07,negative,clean_percent,Cezayı 15 gün içinde ödersem %25 indirim var mı?,,Cezayı 15 gün içinde ödersem %25 indirim var mı?
+TPN-08,negative,hard_ile,Şehir içinde 50 ile 70 arası hız yaparsam ceza ne olur?,,Şehir içinde 50 ile 70 arası hız yaparsam ceza ne olur?
+TPN-09,negative,hard_ile,Otoyolda 75 ile 120 arasında hız sınırı mı var?,,Otoyolda 75 ile 120 arasında hız sınırı mı var?
+TPN-10,negative,hard_bin,"Cezam 20 bin 500 lira, taksitle ödeyebilir miyim?",,"Cezam 20 bin 500 lira, taksitle ödeyebilir miyim?"
+TPN-11,negative,hard_weight,18 ton 500 kg yük taşıyan kamyonun dingil ağırlığı sınırı nedir?,,18 ton 500 kg yük taşıyan kamyonun dingil ağırlığı sınırı nedir?
+TPN-12,negative,hard_long_number,Dekont numarası 987654321098 olan ödemem görünmüyor.,,Dekont numarası 987654321098 olan ödemem görünmüyor.
+TPN-13,negative,hard_engine,Euro 6 motorlu araçlar muayenede egzoz ölçümünden muaf mı?,,Euro 6 motorlu araçlar muayenede egzoz ölçümünden muaf mı?
+TPN-14,negative,hard_count,Son 5 yılda 3 kez alkollü yakalanan sürücüye ne olur?,,Son 5 yılda 3 kez alkollü yakalanan sürücüye ne olur?
+TPN-15,negative,hard_time,Okul önünde saat 08.30 ile 09.00 arası park yasak mı?,,Okul önünde saat 08.30 ile 09.00 arası park yasak mı?

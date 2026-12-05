@@ -1,0 +1,238 @@
+{
+  "settings": {
+    "model": "openai/gpt-oss-120b-maas",
+    "prompt": "answer_v5",
+    "temperature": 0,
+    "retrieval": {
+      "top_k": 8,
+      "sparse_weight": 0.3,
+      "rerank": false,
+      "reranker": "Qwen3-Reranker-0.6B",
+      "expand_refs": true,
+      "expand_per_hit": 1,
+      "expand_hub_min": 10,
+      "expand_max_chars": 10000,
+      "history_questions": 1
+    },
+    "repeats": 1,
+    "judge": "claude-opus-5-5",
+    "threshold": 0.7,
+    "prices_usd_per_1m": {
+      "input": 0.09,
+      "output": 0.36
+    },
+    "scripted_replies": {
+      "S06": "Otomobil",
+      "S12": "C sınıfı, kamyon",
+      "S18": "İlk kez dolduruyorum"
+    }
+  },
+  "sets": {
+    "final": {
+      "summary": {
+        "questions": 40,
+        "errors": 0,
+        "in_scope": 30,
+        "out_of_scope": 10,
+        "correct_share": 0.5,
+        "supporting_article_share": 0.967,
+        "objective2_target": 0.8,
+        "oos_declined": 8,
+        "oos_declined_strict": 8,
+        "cost_usd_mean": 0.00142,
+        "cost_usd_total": 0.0568,
+        "seconds_median": 4.7,
+        "seconds_max": 10.9,
+        "within_60s": 40,
+        "turkish": 40,
+        "not_turkish_ids": [],
+        "ask_precision": null,
+        "ask_recall": 0.0,
+        "asked_ids": [],
+        "ambiguous_ids": [
+          "S06",
+          "S12",
+          "S18"
+        ],
+        "actions_on_ambiguous": [
+          [
+            "S06",
+            "assume"
+          ],
+          [
+            "S12",
+            "table"
+          ],
+          [
+            "S18",
+            "table"
+          ]
+        ],
+        "correct_after_clarification": null,
+        "judge_exactly_0_7": 5,
+        "judge_exactly_0_7_ids": [
+          "S10",
+          "S21",
+          "S30",
+          "N14",
+          "N22"
+        ],
+        "hit@5": 0.967,
+        "hit@8": 1.0,
+        "recall@5": 0.794,
+        "recall@8": 0.859
+      },
+      "by_type": {
+        "Articles of several texts": {
+          "n": 9,
+          "correct": 0.3333333333333333,
+          "supporting_article": 0.8888888888888888,
+          "cost_usd_mean": 0.00182,
+          "seconds_median": 6.1,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 0.657,
+          "recall@8": 0.741
+        },
+        "Several articles of one text": {
+          "n": 5,
+          "correct": 0.4,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00174,
+          "seconds_median": 5.5,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 0.9,
+          "recall@8": 0.9
+        },
+        "Single article": {
+          "n": 8,
+          "correct": 0.75,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00113,
+          "seconds_median": 4.45,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0
+        },
+        "Violation in the user's own words": {
+          "n": 8,
+          "correct": 0.5,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00126,
+          "seconds_median": 4.7,
+          "hit@5": 0.875,
+          "hit@8": 1.0,
+          "recall@5": 0.675,
+          "recall@8": 0.825
+        }
+      }
+    },
+    "dev": {
+      "summary": {
+        "questions": 20,
+        "errors": 0,
+        "in_scope": 10,
+        "out_of_scope": 10,
+        "correct_share": 0.4,
+        "supporting_article_share": 1.0,
+        "objective2_target": 0.8,
+        "oos_declined": 6,
+        "oos_declined_strict": 6,
+        "cost_usd_mean": 0.00144,
+        "cost_usd_total": 0.0288,
+        "seconds_median": 4.65,
+        "seconds_max": 10.0,
+        "within_60s": 20,
+        "turkish": 20,
+        "not_turkish_ids": [],
+        "ask_precision": null,
+        "ask_recall": 0.0,
+        "asked_ids": [],
+        "ambiguous_ids": [
+          "S25"
+        ],
+        "actions_on_ambiguous": [
+          [
+            "S25",
+            "assume"
+          ]
+        ],
+        "correct_after_clarification": null,
+        "judge_exactly_0_7": 2,
+        "judge_exactly_0_7_ids": [
+          "S09",
+          "S13"
+        ],
+        "hit@5": 1.0,
+        "hit@8": 1.0,
+        "recall@5": 0.792,
+        "recall@8": 0.917
+      },
+      "by_type": {
+        "Articles of several texts": {
+          "n": 2,
+          "correct": 0.0,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00174,
+          "seconds_median": 7.65,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 0.625,
+          "recall@8": 1.0
+        },
+        "Several articles of one text": {
+          "n": 3,
+          "correct": 1.0,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00125,
+          "seconds_median": 4.7,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 0.722,
+          "recall@8": 0.889
+        },
+        "Single article": {
+          "n": 2,
+          "correct": 0.0,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00119,
+          "seconds_median": 3.05,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0
+        },
+        "Violation in the user's own words": {
+          "n": 3,
+          "correct": 0.3333333333333333,
+          "supporting_article": 1.0,
+          "cost_usd_mean": 0.00111,
+          "seconds_median": 6.4,
+          "hit@5": 1.0,
+          "hit@8": 1.0,
+          "recall@5": 0.833,
+          "recall@8": 0.833
+        }
+      }
+    }
+  },
+  "dev_table": {
+    "D5 long-context (E3)": {
+      "correct_share": 0.8,
+      "supporting_article_share": 1.0,
+      "oos_declined": 6.0
+    },
+    "D6 first RAG (E1)": {
+      "correct_share": 0.5,
+      "supporting_article_share": 1.0,
+      "oos_declined": NaN
+    },
+    "Beta (E10)": {
+      "correct_share": 0.4,
+      "supporting_article_share": 1.0,
+      "oos_declined": 6.0
+    }
+  }
+}

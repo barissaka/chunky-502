@@ -2,7 +2,7 @@
 
 **DI 502 Data Informatics Project · METU Informatics Institute · Fall 2026 · Team Chunky**
 
-Chunky answers single-turn questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running entirely on a team laptop with open-weight models served by Ollama. When the answer is not in the texts, it says so instead of guessing.
+Chunky answers single-turn questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running on a team laptop. The Sprint 2 baseline embeds the texts locally with bge-m3 and generates answers with an open-weight model (gpt-oss-120b) served by Google Cloud Vertex AI. When the answer is not in the texts, it says so instead of guessing.
 
 Team: see [Team Members](Markdown%20Template/02-team-members.md). Project documentation lives in this repository as Markdown and is mirrored to Confluence on every push to `main`.
 
@@ -15,14 +15,14 @@ Team: see [Team Members](Markdown%20Template/02-team-members.md). Project docume
 | Sprint 3 | 18 Nov – 9 Dec | full pipeline, beats the baseline |
 | Sprint 4 | 9 – 30 Dec | final product and demo |
 
-The code arrives in Sprint 2. Until then this repository holds the documentation and the configuration skeleton.
+Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Running the baseline](#running-the-baseline-sprint-2)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).
 
 ## Repository layout
 
 ```
 Markdown Template/          project documentation (synced to Confluence)
   03-project-canvas/        charter: summary, milestones, risks, release plan
-  04-sprint-1/ 05-sprint-2/ sprint README, retrospective, review pages
+  04-sprint-1/ 05-sprint-2/ 07-sprint-3/  sprint README, technical summary, retrospective, review pages
   06-user-stories/          user story maps and epic requirements
   10-software-bill-of-materials.md
   11-datasheets/            third-party dataset register, dataset and Q&A reports
@@ -30,7 +30,7 @@ Markdown Template/          project documentation (synced to Confluence)
   12-experiment-cards/      one card per experiment; README is the index
 config/rag.yaml             product configuration: chunking, models, top-k, prompt variant
 prompts/                    prompt files, one version per file (never edited in place)
-data/                       local corpus and evaluation set (not committed; see datasheets)
+data/                       source texts (Word), clean texts and article chunks (see datasheets)
 src/                        application code (indexer, retriever, query guard, UI)
 tests/                      pytest tests
 docs/
@@ -40,34 +40,102 @@ docs/
 requirements.txt            Python dependencies (pinned from Sprint 2)
 ```
 
-## Running the system
+## Running the assistant (full pipeline)
 
-*To be completed in Sprint 2 with the baseline. The instructions below are the target shape.*
+All components run as one pipeline on one laptop; only the answer model is hosted (Google Cloud Vertex AI). Set up the [RAG development environment](#rag-development-environment-windows) first, then:
 
-Requirements: Python 3.11, [Ollama](https://ollama.com) installed on the host laptop (Windows), 16 GB RAM; no GPU needed.
-
-```bash
-# 1. Environment
-python -m venv .venv
-.venv\Scripts\activate            # Windows
+```powershell
+# 1. Dependencies (pinned) and the project package
 pip install -r requirements.txt
+pip install -e . --no-deps
 
-# 2. Models (served locally by Ollama)
-ollama pull qwen3-embedding:0.6b
-ollama pull qwen3:4b
+# 2. Google Cloud login, once per laptop (no API key is stored)
+gcloud auth application-default login
+gcloud auth application-default set-quota-project di502-rag-chatbot
 
-# 3. Build the index from the legal texts in data/
-python -m src.index
+# 3. Build the index once (about 6 minutes on CPU; the first run downloads bge-m3)
+python -m chunky.index
 
-# 4. Start the assistant
-python -m src.app
-
-# 5. Evaluation and tests
-python -m src.evaluate            # writes results to docs/eval/
-pytest
+# 4. Start the chat interface; it opens at http://localhost:8501
+cd src\ui
+pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-No API keys are required: every model runs on the laptop. Random seeds and LLM settings (temperature, thinking mode) are set in `config/rag.yaml` so that runs are reproducible.
+Each question goes through the same steps in the interface and in the evaluation notebooks (`answer()` in `src/chunky/answer.py`):
+
+1. **Retrieval:** bge-m3 hybrid search (dense + 0.3 × sparse) returns the top 8 articles.
+2. **Reference expansion:** the articles that the retrieved ones refer to by number are added after them (AD-15).
+3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06). When a missing detail (for example the vehicle or road type) changes the answer, it asks one clarifying question with its options instead; the user's reply is searched together with the question and answered without a second question (US-12, prompt `answer_v5`).
+4. **Citation check:** cited articles that were not given to the model are reported as unknown citations.
+
+All settings are in `config/rag.yaml`; there are no settings in the interface.
+
+![Chat page, Sprint 3: a speeding question without the road type gets one clarifying question with its options](docs/images/ui-answer-sprint3_1.png)
+
+![Chat page, Sprint 3: the answer to the user's reply, with the fine, the licence suspension and the cited articles](docs/images/ui-answer-sprint3_2.png)
+
+Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5), `12_clarifying_question_experiment.ipynb` and `13_decline_regression_v5.ipynb` (E6); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
+
+## Running the baseline (Sprint 2)
+
+Requirements: the [RAG development environment](#rag-development-environment-windows) below (Windows, Python 3.12, `.venv`), the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), access to the team's Google Cloud project `di502-rag-chatbot`, and about 5 GB of free disk space for the embedding model. No GPU is needed.
+
+```powershell
+# 1. Dependencies (pinned) and the project package
+pip install -r requirements.txt
+pip install -e . --no-deps
+
+# 2. Google Cloud login, once per laptop (no API key is stored)
+gcloud auth application-default login
+gcloud auth application-default set-quota-project di502-rag-chatbot
+
+# 3. Build the index from data/chunks/chunks.jsonl into index/bge-m3/ (not committed)
+#    The first run downloads bge-m3 into the Hugging Face cache; indexing takes about 6 minutes on CPU.
+python -m chunky.index
+```
+
+4. Run `notebooks/04_index_check.ipynb` (index and retrieval checks) and `notebooks/05_answer_check.ipynb` (answers the 10 trial questions and writes the results to `docs/eval/runs/`, also in the format of the team's `eval.py`).
+
+Parameters (embedding model and revision, `top_k`, sparse weight, LLM, temperature, prompt version) are in `config/rag.yaml`; prompts are in `prompts/`. The baseline and its results are described in [E1](Markdown%20Template/12-experiment-cards/E1-baseline.md).
+
+Notes:
+- On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
+- If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
+
+## Running the web interface
+
+The chat interface (Streamlit) calls the same pipeline as `notebooks/05_answer_check.ipynb`: retrieval on this laptop, answer from the model in `config/rag.yaml`. Complete [Running the baseline](#running-the-baseline-sprint-2) first (index built, Google Cloud login done).
+
+```powershell
+cd src\ui
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The page opens at http://localhost:8501. The first question takes about a minute longer because the embedding model is loaded into memory. Run the command from `src\ui` so the theme in `src/ui/.streamlit/config.toml` is applied. Stop the interface with `Ctrl+C` in the terminal.
+
+Settings (model, prompt, `top_k`) are read from `config/rag.yaml`; the interface has no separate settings. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
+
+## Running the tests
+
+The automated tests are in `tests/` and run with pytest (installed by `pip install -r requirements.txt`). They call no model and need no index or Google Cloud login.
+
+```powershell
+python -m pytest tests
+```
+
+`tests/test_guard.py` checks the decline path (US-06): the code that recognises the fixed out-of-scope reply and the no-advice notice, and that the prompt set in `config/rag.yaml` contains both sentences. Whether the model declines the right questions is measured in `notebooks/06_decline_check.ipynb`.
+
+## Tracking experiments (W&B)
+
+Experiment runs are tracked in Weights & Biases: team `chunky-502`, project `chunky-rag` (https://forge.coreweave.com/wandb/chunky-502/chunky-rag). Each member logs in once per laptop with their own API key, created at https://forge.coreweave.com/wandb/authorize:
+
+```powershell
+wandb login
+```
+
+The key is stored in your user folder (`_netrc`), never in the repository. `wandb` keeps local copies of the runs in `wandb/`, which is not committed.
 
 ## Where to look
 
@@ -75,7 +143,7 @@ No API keys are required: every model runs on the laptop. Random seeds and LLM s
 - **How it is built:** [System Architecture Design Document](Markdown%20Template/11-system-architecture-design-document.md)
 - **What has been tried:** [Experiment Cards](Markdown%20Template/12-experiment-cards/README.md)
 - **Where the data comes from:** [Datasheets](Markdown%20Template/11-datasheets/README.md)
-- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md)
+- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md), Sprint 3 ([technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md))
 - **Confluence:** https://chunky-502.atlassian.net
 - **Jira backlog (project key CHUNKY):** https://chunky-502.atlassian.net/jira/software/projects/CHUNKY/boards/1/backlog
 - **Course repository and templates:** https://github.com/volgasezen/di502
@@ -85,3 +153,22 @@ No API keys are required: every model runs on the laptop. Random seeds and LLM s
 - Documentation is Markdown in this repository; Confluence is a mirror, edited only here.
 - One branch per feature, named after the Jira issue (e.g. `CHUNKY-12-query-guard`); commit messages start with the issue key; merged into `main` with `--no-ff`.
 - Parameters live in `config/rag.yaml`; experiment parameter spaces live in the experiment cards and W&B.
+
+## RAG development environment (Windows)
+
+Requirements: Git, Python 3.12, and VS Code with the Python and Jupyter extensions.
+
+```powershell
+git clone https://github.com/barissaka/chunky-502.git
+cd chunky-502
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e .
+```
+
+If `Activate.ps1` fails with "running scripts is disabled on this system", run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
+
+In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.

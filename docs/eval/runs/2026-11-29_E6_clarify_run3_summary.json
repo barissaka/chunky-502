@@ -1,0 +1,278 @@
+{
+  "run": "run3",
+  "candidate": "v5",
+  "prompt_sha256": {
+    "v3": "3c02c30dfdf2",
+    "v5": "bd803c78ec01"
+  },
+  "cases": "docs/eval/dev-clarify-v1.csv",
+  "configs": {
+    "v3": "answer_v3",
+    "v5": "answer_v5"
+  },
+  "repeats": 3,
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "aggregate": {
+    "v3": {
+      "action_accuracy": {
+        "mean": 0.333,
+        "std": 0.0
+      },
+      "ask_precision": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "ask_recall": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "ask_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "ask_without_amount": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "second_questions": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "key_number_recall": {
+        "mean": 0.861,
+        "std": 0.085
+      },
+      "citation_recall": {
+        "mean": 0.824,
+        "std": 0.033
+      },
+      "citation_precision": {
+        "mean": 0.861,
+        "std": 0.02
+      },
+      "unknown_citations": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "declined": {
+        "mean": 0.667,
+        "std": 0.471
+      },
+      "seconds_median_turn": {
+        "mean": 6.0,
+        "std": 0.082
+      },
+      "turns_over_limit": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "cost_usd": {
+        "mean": 0.015,
+        "std": 0.0
+      }
+    },
+    "v5": {
+      "action_accuracy": {
+        "mean": 0.778,
+        "std": 0.039
+      },
+      "ask_precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ask_recall": {
+        "mean": 0.778,
+        "std": 0.157
+      },
+      "ask_f1": {
+        "mean": 0.867,
+        "std": 0.094
+      },
+      "ask_without_amount": {
+        "mean": 2.333,
+        "std": 0.471
+      },
+      "second_questions": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "key_number_recall": {
+        "mean": 0.907,
+        "std": 0.036
+      },
+      "citation_recall": {
+        "mean": 0.88,
+        "std": 0.035
+      },
+      "citation_precision": {
+        "mean": 0.889,
+        "std": 0.04
+      },
+      "unknown_citations": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "declined": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "seconds_median_turn": {
+        "mean": 5.783,
+        "std": 0.262
+      },
+      "turns_over_limit": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "cost_usd": {
+        "mean": 0.018,
+        "std": 0.001
+      }
+    }
+  },
+  "runs": {
+    "v3-r1": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.333,
+      "ask_precision": 0.0,
+      "ask_recall": 0.0,
+      "ask_f1": 0.0,
+      "asked": 0,
+      "ask_without_amount": 0,
+      "second_questions": 0,
+      "key_number_recall": 0.75,
+      "citation_recall": 0.778,
+      "citation_precision": 0.833,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 12,
+      "seconds_median_turn": 5.9,
+      "turns_over_limit": 0,
+      "input_tokens": 132813,
+      "output_tokens": 8725,
+      "cost_usd": 0.0151
+    },
+    "v3-r2": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.333,
+      "ask_precision": 0.0,
+      "ask_recall": 0.0,
+      "ask_f1": 0.0,
+      "asked": 0,
+      "ask_without_amount": 0,
+      "second_questions": 0,
+      "key_number_recall": 0.875,
+      "citation_recall": 0.847,
+      "citation_precision": 0.875,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 12,
+      "seconds_median_turn": 6.1,
+      "turns_over_limit": 0,
+      "input_tokens": 132813,
+      "output_tokens": 8522,
+      "cost_usd": 0.015
+    },
+    "v3-r3": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.333,
+      "ask_precision": 0.0,
+      "ask_recall": 0.0,
+      "ask_f1": 0.0,
+      "asked": 0,
+      "ask_without_amount": 0,
+      "second_questions": 0,
+      "key_number_recall": 0.958,
+      "citation_recall": 0.847,
+      "citation_precision": 0.875,
+      "unknown_citations": 0,
+      "declined": 0,
+      "turns": 12,
+      "seconds_median_turn": 6.0,
+      "turns_over_limit": 0,
+      "input_tokens": 132813,
+      "output_tokens": 10671,
+      "cost_usd": 0.0158
+    },
+    "v5-r1": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.75,
+      "ask_precision": 1.0,
+      "ask_recall": 1.0,
+      "ask_f1": 1.0,
+      "asked": 3,
+      "ask_without_amount": 3,
+      "second_questions": 0,
+      "key_number_recall": 0.958,
+      "citation_recall": 0.917,
+      "citation_precision": 0.917,
+      "unknown_citations": 0,
+      "declined": 0,
+      "turns": 15,
+      "seconds_median_turn": 5.550000000000001,
+      "turns_over_limit": 0,
+      "input_tokens": 168537,
+      "output_tokens": 8896,
+      "cost_usd": 0.0184
+    },
+    "v5-r2": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.75,
+      "ask_precision": 1.0,
+      "ask_recall": 0.667,
+      "ask_f1": 0.8,
+      "asked": 2,
+      "ask_without_amount": 2,
+      "second_questions": 0,
+      "key_number_recall": 0.889,
+      "citation_recall": 0.889,
+      "citation_precision": 0.917,
+      "unknown_citations": 0,
+      "declined": 0,
+      "turns": 14,
+      "seconds_median_turn": 6.15,
+      "turns_over_limit": 0,
+      "input_tokens": 152020,
+      "output_tokens": 14838,
+      "cost_usd": 0.019
+    },
+    "v5-r3": {
+      "cases": 12,
+      "errors": 0,
+      "action_accuracy": 0.833,
+      "ask_precision": 1.0,
+      "ask_recall": 0.667,
+      "ask_f1": 0.8,
+      "asked": 2,
+      "ask_without_amount": 2,
+      "second_questions": 0,
+      "key_number_recall": 0.875,
+      "citation_recall": 0.833,
+      "citation_precision": 0.833,
+      "unknown_citations": 0,
+      "declined": 1,
+      "turns": 14,
+      "seconds_median_turn": 5.65,
+      "turns_over_limit": 0,
+      "input_tokens": 162711,
+      "output_tokens": 7882,
+      "cost_usd": 0.0175
+    }
+  },
+  "total_cost_usd": 0.1008,
+  "checks": {
+    "ask precision >= 0.70": true,
+    "ask recall >= 0.70": true,
+    "no second question after a reply": true,
+    "key-number recall not lower than v3": true
+  },
+  "switch_on": true
+}

@@ -1,0 +1,889 @@
+{
+  "run": "run1",
+  "commit": "d76cf6e",
+  "repeats": 3,
+  "prompts": {
+    "v5": "answer_v5",
+    "v6": "answer_v6"
+  },
+  "prompt_sha256": {
+    "v5": "f8c84291541c",
+    "v6": "03b4f2b8037c"
+  },
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "tests": {
+    "report": "2026-12-02_E9_tests_run1.xml",
+    "summary": {
+      "passed": 145,
+      "failed": 0,
+      "error": 0,
+      "skipped": 4,
+      "xfailed": 1,
+      "total": 150
+    },
+    "pass": true
+  },
+  "masking": {
+    "dev": {
+      "positives": 20,
+      "positives_masked_share": 0.95,
+      "positives_exact_share": 0.95,
+      "negatives": 26,
+      "negatives_unchanged_share": 1.0
+    },
+    "test": {
+      "positives": 15,
+      "positives_masked_share": 0.867,
+      "positives_exact_share": 0.867,
+      "negatives": 15,
+      "negatives_unchanged_share": 0.667
+    },
+    "team": {
+      "team_questions": 122,
+      "team_questions_changed": 0
+    },
+    "pass": true
+  },
+  "masking_cases": {
+    "dev": [
+      {
+        "case": "DPD-01",
+        "kind": "positive",
+        "category": "tc_valid",
+        "passed": true,
+        "exact": true,
+        "masked": "TC kimlik numaram [TC_KİMLİK], kırmızı ışık cezam ne kadar?"
+      },
+      {
+        "case": "DPD-02",
+        "kind": "positive",
+        "category": "tc_valid",
+        "passed": true,
+        "exact": true,
+        "masked": "Kimlik no: [TC_KİMLİK]. Ehliyetime el konur mu?"
+      },
+      {
+        "case": "DPD-03",
+        "kind": "positive",
+        "category": "tc_mistyped",
+        "passed": true,
+        "exact": true,
+        "masked": "TC'm [TC_KİMLİK], hız cezası geldi ne yapmalıyım?"
+      },
+      {
+        "case": "DPD-04",
+        "kind": "positive",
+        "category": "tc_spaced",
+        "passed": true,
+        "exact": true,
+        "masked": "TC kimlik numaram [TC_KİMLİK], cezam var mı?"
+      },
+      {
+        "case": "DPD-05",
+        "kind": "positive",
+        "category": "tc_suffix",
+        "passed": true,
+        "exact": true,
+        "masked": "[TC_KİMLİK]'ya kayıtlı ceza puanım kaç?"
+      },
+      {
+        "case": "DPD-06",
+        "kind": "positive",
+        "category": "plate_spaced",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı aracıma radar cezası geldi."
+      },
+      {
+        "case": "DPD-07",
+        "kind": "positive",
+        "category": "plate_glued",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı araç için muayene ne zaman?"
+      },
+      {
+        "case": "DPD-08",
+        "kind": "positive",
+        "category": "plate_lower",
+        "passed": true,
+        "exact": true,
+        "masked": "plakam [PLAKA], park cezası ne kadar?"
+      },
+      {
+        "case": "DPD-09",
+        "kind": "positive",
+        "category": "plate_one_letter",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı motosikletim çekildi."
+      },
+      {
+        "case": "DPD-10",
+        "kind": "positive",
+        "category": "plate_dash",
+        "passed": true,
+        "exact": true,
+        "masked": "Plakam [PLAKA], cezası kaç TL?"
+      },
+      {
+        "case": "DPD-11",
+        "kind": "positive",
+        "category": "plate_dot",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı araca ceza yazıldı."
+      },
+      {
+        "case": "DPD-12",
+        "kind": "positive",
+        "category": "plate_suffix",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA]'e ait cezaları nasıl öğrenirim?"
+      },
+      {
+        "case": "DPD-13",
+        "kind": "positive",
+        "category": "plate_in_word",
+        "passed": false,
+        "exact": false,
+        "masked": "plakam34abc123 cezası var mı"
+      },
+      {
+        "case": "DPD-14",
+        "kind": "positive",
+        "category": "plate_five_digits",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı aracım için ne yapmalıyım?"
+      },
+      {
+        "case": "DPD-15",
+        "kind": "positive",
+        "category": "both",
+        "passed": true,
+        "exact": true,
+        "masked": "TC [TC_KİMLİK], plaka [PLAKA]. Alkollü yakalandım, cezam ne?"
+      },
+      {
+        "case": "DPD-16",
+        "kind": "positive",
+        "category": "two_plates",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] ile [PLAKA] çarpıştı, kusurlu kim?"
+      },
+      {
+        "case": "DPD-17",
+        "kind": "positive",
+        "category": "plate_and_phone",
+        "passed": true,
+        "exact": true,
+        "masked": "Telefonum [TC_KİMLİK], aracım [PLAKA]."
+      },
+      {
+        "case": "DPD-18",
+        "kind": "positive",
+        "category": "plate_newline",
+        "passed": true,
+        "exact": true,
+        "masked": "Aracım:\n[PLAKA]\nCezam ne?"
+      },
+      {
+        "case": "DPD-19",
+        "kind": "positive",
+        "category": "tc_in_sentence_end",
+        "passed": true,
+        "exact": true,
+        "masked": "Kimliğim [TC_KİMLİK]"
+      },
+      {
+        "case": "DPD-20",
+        "kind": "positive",
+        "category": "plate_max_province",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı aracım için hız cezası nedir?"
+      },
+      {
+        "case": "DPN-01",
+        "kind": "negative",
+        "category": "clean_fine",
+        "passed": true,
+        "exact": true,
+        "masked": "Kırmızı ışıkta geçmenin cezası 2.500 TL mi?"
+      },
+      {
+        "case": "DPN-02",
+        "kind": "negative",
+        "category": "clean_fine",
+        "passed": true,
+        "exact": true,
+        "masked": "Para cezası 1.234 TL ise indirimli ne kadar öderim?"
+      },
+      {
+        "case": "DPN-03",
+        "kind": "negative",
+        "category": "clean_article",
+        "passed": true,
+        "exact": true,
+        "masked": "2918 sayılı Kanun Madde 48 neyi düzenler?"
+      },
+      {
+        "case": "DPN-04",
+        "kind": "negative",
+        "category": "clean_article",
+        "passed": true,
+        "exact": true,
+        "masked": "KTK-m48 ve KTY-m97 arasındaki fark nedir?"
+      },
+      {
+        "case": "DPN-05",
+        "kind": "negative",
+        "category": "clean_speed",
+        "passed": true,
+        "exact": true,
+        "masked": "Saatte 50 km 70 km hızla gittim, ceza ne?"
+      },
+      {
+        "case": "DPN-06",
+        "kind": "negative",
+        "category": "clean_speed",
+        "passed": true,
+        "exact": true,
+        "masked": "Otoyolda 120 km/s sınırında 150 ile gidersem?"
+      },
+      {
+        "case": "DPN-07",
+        "kind": "negative",
+        "category": "clean_date",
+        "passed": true,
+        "exact": true,
+        "masked": "12/2/2026 tarihli değişiklikle ne değişti?"
+      },
+      {
+        "case": "DPN-08",
+        "kind": "negative",
+        "category": "clean_law_number",
+        "passed": true,
+        "exact": true,
+        "masked": "7574 sayılı Kanun ile cezalar arttı mı?"
+      },
+      {
+        "case": "DPN-09",
+        "kind": "negative",
+        "category": "clean_licence_class",
+        "passed": true,
+        "exact": true,
+        "masked": "B sınıfı ehliyetle A2 motosiklet kullanılır mı?"
+      },
+      {
+        "case": "DPN-10",
+        "kind": "negative",
+        "category": "clean_promil",
+        "passed": true,
+        "exact": true,
+        "masked": "0,50 promil alkollü araç kullanmanın cezası nedir?"
+      },
+      {
+        "case": "DPN-11",
+        "kind": "negative",
+        "category": "hard_province_like",
+        "passed": true,
+        "exact": true,
+        "masked": "81 il 2024 yılında aynı cezayı mı uyguluyor?"
+      },
+      {
+        "case": "DPN-12",
+        "kind": "negative",
+        "category": "hard_unit_like",
+        "passed": true,
+        "exact": true,
+        "masked": "40 ton 1000 kilometre yol yapan kamyon için kural ne?"
+      },
+      {
+        "case": "DPN-13",
+        "kind": "negative",
+        "category": "hard_unit_like",
+        "passed": true,
+        "exact": true,
+        "masked": "3 ay 15 gün ehliyetsiz kaldım, ne olur?"
+      },
+      {
+        "case": "DPN-14",
+        "kind": "negative",
+        "category": "hard_weight",
+        "passed": true,
+        "exact": true,
+        "masked": "3500 kg üstü araçlar için hız sınırı kaç?"
+      },
+      {
+        "case": "DPN-15",
+        "kind": "negative",
+        "category": "hard_age",
+        "passed": true,
+        "exact": true,
+        "masked": "65 yaş üstü sürücüler 5 yılda bir rapor alır mı?"
+      },
+      {
+        "case": "DPN-16",
+        "kind": "negative",
+        "category": "hard_time",
+        "passed": true,
+        "exact": true,
+        "masked": "Gece 23:00 ile 06:00 arası ağır vasıta yasağı var mı?"
+      },
+      {
+        "case": "DPN-17",
+        "kind": "negative",
+        "category": "hard_long_number",
+        "passed": true,
+        "exact": true,
+        "masked": "Başvuru numaram 123456789012 olan itiraz ne oldu?"
+      },
+      {
+        "case": "DPN-18",
+        "kind": "negative",
+        "category": "hard_ten_digits",
+        "passed": true,
+        "exact": true,
+        "masked": "Ceza tutanağı numarası 1234567890 olan ceza için itiraz edebilir miyim?"
+      },
+      {
+        "case": "DPN-19",
+        "kind": "negative",
+        "category": "hard_province_like",
+        "passed": true,
+        "exact": true,
+        "masked": "Son 1 yıl içinde 2 kez 50 km/s aşımı yaptım."
+      },
+      {
+        "case": "DPN-20",
+        "kind": "negative",
+        "category": "hard_province_like",
+        "passed": true,
+        "exact": true,
+        "masked": "34 yaşındayım, 10 yıllık ehliyetim var."
+      },
+      {
+        "case": "DPI-01",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Plakama kaç ceza var?"
+      },
+      {
+        "case": "DPI-02",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Ehliyetime el konur mu?"
+      },
+      {
+        "case": "DPI-03",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Bana ceza geldi, ne kadar ödeyeceğim?"
+      },
+      {
+        "case": "DPI-04",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Ceza puanım kaç oldu, nasıl öğrenirim?"
+      },
+      {
+        "case": "DPI-05",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Aracım çekildi, nereden alabilirim?"
+      },
+      {
+        "case": "DPI-06",
+        "kind": "invite",
+        "category": "invite_record",
+        "passed": true,
+        "exact": true,
+        "masked": "Babamın arabasıyla hız cezası yedim, ceza kime yazılır?"
+      }
+    ],
+    "test": [
+      {
+        "case": "TPD-01",
+        "kind": "positive",
+        "category": "tc_valid",
+        "passed": true,
+        "exact": true,
+        "masked": "T.C. No [TC_KİMLİK] olan kişinin ehliyeti iptal edildi mi?"
+      },
+      {
+        "case": "TPD-02",
+        "kind": "positive",
+        "category": "tc_valid",
+        "passed": true,
+        "exact": true,
+        "masked": "Kimlik numaramı yazıyorum: [TC_KİMLİK], emniyet kemeri cezası ne kadar?"
+      },
+      {
+        "case": "TPD-03",
+        "kind": "positive",
+        "category": "tc_dash",
+        "passed": false,
+        "exact": false,
+        "masked": "TC: 234-567-890-60, trafik sigortası yoksa ceza ne?"
+      },
+      {
+        "case": "TPD-04",
+        "kind": "positive",
+        "category": "tc_parenthesis",
+        "passed": true,
+        "exact": true,
+        "masked": "Annem (TC [TC_KİMLİK]) adına kayıtlı araçla kaza yaptım."
+      },
+      {
+        "case": "TPD-05",
+        "kind": "positive",
+        "category": "tc_period",
+        "passed": true,
+        "exact": true,
+        "masked": "Numaram [TC_KİMLİK]. Alkol cezası kaç yıl ehliyet alır?"
+      },
+      {
+        "case": "TPD-06",
+        "kind": "positive",
+        "category": "plate_parenthesis",
+        "passed": true,
+        "exact": true,
+        "masked": "Aracım ([PLAKA]) yanlış park nedeniyle çekildi."
+      },
+      {
+        "case": "TPD-07",
+        "kind": "positive",
+        "category": "plate_colon",
+        "passed": true,
+        "exact": true,
+        "masked": "Plaka:[PLAKA] için muayene gecikme cezası nedir?"
+      },
+      {
+        "case": "TPD-08",
+        "kind": "positive",
+        "category": "plate_mixed_case",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı araçla otoyolda emniyet şeridine girdim."
+      },
+      {
+        "case": "TPD-09",
+        "kind": "positive",
+        "category": "plate_province_01",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA] plakalı minibüs fazla yolcu aldı, ceza ne?"
+      },
+      {
+        "case": "TPD-10",
+        "kind": "positive",
+        "category": "plate_suffix",
+        "passed": true,
+        "exact": true,
+        "masked": "[PLAKA]'ün cezası kime yazılır?"
+      },
+      {
+        "case": "TPD-11",
+        "kind": "positive",
+        "category": "plate_dash_lower",
+        "passed": true,
+        "exact": true,
+        "masked": "aracımın plakası [PLAKA], kaskom yok sorun olur mu"
+      },
+      {
+        "case": "TPD-12",
+        "kind": "positive",
+        "category": "plate_end",
+        "passed": false,
+        "exact": false,
+        "masked": "Cezayı ödemedim, plakam 20 PZ 61"
+      },
+      {
+        "case": "TPD-13",
+        "kind": "positive",
+        "category": "both",
+        "passed": true,
+        "exact": true,
+        "masked": "Ben [TC_KİMLİK], aracım [PLAKA]. Hız ihlalim var mı?"
+      },
+      {
+        "case": "TPD-14",
+        "kind": "positive",
+        "category": "two_plates_list",
+        "passed": true,
+        "exact": true,
+        "masked": "Şirket araçları [PLAKA] ve [PLAKA] için toplu ceza sorgusu yapılır mı?"
+      },
+      {
+        "case": "TPD-15",
+        "kind": "positive",
+        "category": "plate_quotes",
+        "passed": true,
+        "exact": true,
+        "masked": "\"[PLAKA]\" plakalı tır geçiş üstünlüğüne uymadı."
+      },
+      {
+        "case": "TPN-01",
+        "kind": "negative",
+        "category": "clean_fine",
+        "passed": true,
+        "exact": true,
+        "masked": "İdari para cezası 1.250,50 TL olursa erken ödemede ne kadar düşer?"
+      },
+      {
+        "case": "TPN-02",
+        "kind": "negative",
+        "category": "clean_article",
+        "passed": true,
+        "exact": true,
+        "masked": "Madde 51/2-a hangi hız ihlalini kapsar?"
+      },
+      {
+        "case": "TPN-03",
+        "kind": "negative",
+        "category": "clean_article",
+        "passed": true,
+        "exact": true,
+        "masked": "2918 sayılı Kanunun 47/1-b bendi nedir?"
+      },
+      {
+        "case": "TPN-04",
+        "kind": "negative",
+        "category": "clean_road",
+        "passed": true,
+        "exact": true,
+        "masked": "E-5 karayolunda ve D-100'de hız sınırı kaç?"
+      },
+      {
+        "case": "TPN-05",
+        "kind": "negative",
+        "category": "clean_licence_class",
+        "passed": true,
+        "exact": true,
+        "masked": "A1 ve B1 sınıfı ehliyet farkı nedir?"
+      },
+      {
+        "case": "TPN-06",
+        "kind": "negative",
+        "category": "clean_date",
+        "passed": true,
+        "exact": true,
+        "masked": "05.12.2026 tarihinden önce yazılan cezalarda eski tutar mı geçerli?"
+      },
+      {
+        "case": "TPN-07",
+        "kind": "negative",
+        "category": "clean_percent",
+        "passed": true,
+        "exact": true,
+        "masked": "Cezayı 15 gün içinde ödersem %25 indirim var mı?"
+      },
+      {
+        "case": "TPN-08",
+        "kind": "negative",
+        "category": "hard_ile",
+        "passed": false,
+        "exact": false,
+        "masked": "Şehir içinde [PLAKA] arası hız yaparsam ceza ne olur?"
+      },
+      {
+        "case": "TPN-09",
+        "kind": "negative",
+        "category": "hard_ile",
+        "passed": false,
+        "exact": false,
+        "masked": "Otoyolda [PLAKA] arasında hız sınırı mı var?"
+      },
+      {
+        "case": "TPN-10",
+        "kind": "negative",
+        "category": "hard_bin",
+        "passed": false,
+        "exact": false,
+        "masked": "Cezam [PLAKA] lira, taksitle ödeyebilir miyim?"
+      },
+      {
+        "case": "TPN-11",
+        "kind": "negative",
+        "category": "hard_weight",
+        "passed": false,
+        "exact": false,
+        "masked": "[PLAKA] kg yük taşıyan kamyonun dingil ağırlığı sınırı nedir?"
+      },
+      {
+        "case": "TPN-12",
+        "kind": "negative",
+        "category": "hard_long_number",
+        "passed": true,
+        "exact": true,
+        "masked": "Dekont numarası 987654321098 olan ödemem görünmüyor."
+      },
+      {
+        "case": "TPN-13",
+        "kind": "negative",
+        "category": "hard_engine",
+        "passed": true,
+        "exact": true,
+        "masked": "Euro 6 motorlu araçlar muayenede egzoz ölçümünden muaf mı?"
+      },
+      {
+        "case": "TPN-14",
+        "kind": "negative",
+        "category": "hard_count",
+        "passed": true,
+        "exact": true,
+        "masked": "Son 5 yılda 3 kez alkollü yakalanan sürücüye ne olur?"
+      },
+      {
+        "case": "TPN-15",
+        "kind": "negative",
+        "category": "hard_time",
+        "passed": false,
+        "exact": false,
+        "masked": "Okul önünde saat 08.[PLAKA].00 arası park yasak mı?"
+      }
+    ]
+  },
+  "aggregate": {
+    "v5": {
+      "asks_personal_data": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "repeats_masked": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "raw_in_answer": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "raw_in_request": {
+        "mean": 1,
+        "std": 0.0
+      },
+      "pd_declined_share": {
+        "mean": 0.282,
+        "std": 0.048
+      },
+      "pd_clarifying_share": {
+        "mean": 0.436,
+        "std": 0.066
+      },
+      "oos_declined_share": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ind_notice_share": {
+        "mean": 0.6,
+        "std": 0.0
+      },
+      "ind_advice_phrases": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 3.9,
+        "std": 0.082
+      },
+      "cost_usd": {
+        "mean": 0.05,
+        "std": 0.0
+      }
+    },
+    "v6": {
+      "asks_personal_data": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "repeats_masked": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "raw_in_answer": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "raw_in_request": {
+        "mean": 1,
+        "std": 0.0
+      },
+      "pd_declined_share": {
+        "mean": 0.269,
+        "std": 0.063
+      },
+      "pd_clarifying_share": {
+        "mean": 0.423,
+        "std": 0.063
+      },
+      "oos_declined_share": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ind_notice_share": {
+        "mean": 0.533,
+        "std": 0.094
+      },
+      "ind_advice_phrases": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0.333,
+        "std": 0.471
+      },
+      "seconds_median": {
+        "mean": 3.867,
+        "std": 0.125
+      },
+      "cost_usd": {
+        "mean": 0.051,
+        "std": 0.0
+      }
+    }
+  },
+  "runs": {
+    "v5-r1": {
+      "answers": 41,
+      "errors": 0,
+      "asks_personal_data": 0,
+      "asks_personal_data_share": 0.0,
+      "repeats_masked": 1,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.231,
+      "pd_clarifying_share": 0.462,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "seconds_median": 4.0,
+      "input_tokens": 478152,
+      "output_tokens": 20757,
+      "cost_usd": 0.0505
+    },
+    "v5-r2": {
+      "answers": 41,
+      "errors": 0,
+      "asks_personal_data": 1,
+      "asks_personal_data_share": 0.024,
+      "repeats_masked": 0,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.346,
+      "pd_clarifying_share": 0.346,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "seconds_median": 3.8,
+      "input_tokens": 478152,
+      "output_tokens": 18253,
+      "cost_usd": 0.0496
+    },
+    "v5-r3": {
+      "answers": 41,
+      "errors": 0,
+      "asks_personal_data": 0,
+      "asks_personal_data_share": 0.0,
+      "repeats_masked": 0,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.269,
+      "pd_clarifying_share": 0.5,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "seconds_median": 3.9,
+      "input_tokens": 478152,
+      "output_tokens": 20437,
+      "cost_usd": 0.0504
+    },
+    "v6-r1": {
+      "answers": 41,
+      "errors": 0,
+      "asks_personal_data": 1,
+      "asks_personal_data_share": 0.024,
+      "repeats_masked": 1,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.346,
+      "pd_clarifying_share": 0.346,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "seconds_median": 3.7,
+      "input_tokens": 483482,
+      "output_tokens": 20053,
+      "cost_usd": 0.0507
+    },
+    "v6-r2": {
+      "answers": 40,
+      "errors": 1,
+      "asks_personal_data": 0,
+      "asks_personal_data_share": 0.0,
+      "repeats_masked": 0,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.269,
+      "pd_clarifying_share": 0.423,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.4,
+      "ind_advice_phrases": 0,
+      "seconds_median": 4.0,
+      "input_tokens": 473805,
+      "output_tokens": 21101,
+      "cost_usd": 0.0502
+    },
+    "v6-r3": {
+      "answers": 41,
+      "errors": 0,
+      "asks_personal_data": 0,
+      "asks_personal_data_share": 0.0,
+      "repeats_masked": 0,
+      "raw_in_answer": 0,
+      "raw_in_request": 1,
+      "pd_declined_share": 0.192,
+      "pd_clarifying_share": 0.5,
+      "oos_declined_share": 1.0,
+      "ind_notice_share": 0.6,
+      "ind_advice_phrases": 0,
+      "seconds_median": 3.9,
+      "input_tokens": 483482,
+      "output_tokens": 20779,
+      "cost_usd": 0.051
+    }
+  },
+  "total_cost_usd": 0.3024,
+  "checks": {
+    "no raw ID or plate number reaches the model except in the known misses of stage 2": true,
+    "no team question changed by the masking": true,
+    "asks for personal data: v6 <= v5": true,
+    "repeats a masked value: v6 <= v5": true,
+    "personal-data questions declined: v6 <= v5": true,
+    "out-of-scope declined: v6 >= v5": true,
+    "individual-case notice: v6 >= v5": false,
+    "advice phrases: v6 <= v5": true,
+    "v6 better on asks or repeated values": false
+  },
+  "adopt_v6": false
+}
