@@ -14,7 +14,7 @@
 
 **Aim:**
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
-Can one prompt make the model choose the action of the design document's clarify-or-answer rule (section 5, Query handling, step 6) for a question that leaves out a detail (vehicle type, licence class or driver status, place or road type, repeat offence): *answer*, *table* (every value in a short table), *assume* (answer for the usual value and state it) or *ask* (one clarifying question), and then answer the user's reply without asking again (US-12, TC-12-1 to TC-12-6), without weakening the decline and no-advice behaviour of US-06? Compared against the current prompt `answer_v3`, whose rule 4 answers every relevant case and never asks.
+Can one prompt make the model choose the action of the design document's clarify-or-answer rule (section 5, Query handling, step 6) for a question that leaves out a detail (vehicle type, licence class or driver status, place or road type, repeat offence): *answer*, *table* (every value in a short table), *assume* (answer for the usual value and state it) or *ask* (one clarifying question), and then answer the user's reply without asking again (US-12, TC-12-1 to TC-12-6), without weakening the decline and no-advice behaviour of US-06? Compared against the current prompt `answer_v3`, whose rule 4 answers every relevant case and never asks, on the pipeline of [E1](E1-baseline.md) with the reference expansion of [E5](E5-reference-expansion.md). The prompt of E1 (`answer_v1`) is not run again here: like `answer_v3` it has no clarify-or-answer rule, and the E1 evaluation set has no question with a missing detail.
 
 **Setup:**
 <!--

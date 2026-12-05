@@ -119,18 +119,35 @@ def test_question_gets_answer_with_its_source(page):
     ask(page, "Kemer takmamanın cezası nedir?")
     assert messages(page)[0] == ("user", "Kemer takmamanın cezası nedir?")
     assert messages(page)[1][0] == "assistant" and "[KTK-m78]" in messages(page)[1][1]
-    exp = next(e for e in page.expander if e.label.startswith("Kullanılan parçalar"))
-    src = " ".join(md.value for md in exp.markdown)
-    assert "Madde 78" in src and "sürüm 2026-07-31" in src
+    # changed: CHUNKY-179. was: the source lines inside one "Kullanılan parçalar" expander
+    assert any(c.value.startswith("Kaynaklar") for c in page.caption)
+    exp = next(e for e in page.expander if "Madde 78" in e.label)
+    assert "sürüm 2026-07-31" in exp.label
     assert not page.error
 
 
-@pytest.mark.xfail(reason="CHUNKY-179: the quoted provision is shown only with 'Parça metinlerini göster' on",
-                   strict=False)
+# changed: CHUNKY-179 (US-02 AC4). was: xfail, the provision was shown only with "Parça metinlerini göster" on
 def test_quoted_provision_is_shown_without_the_switch(page):
+    """Each source has its own section with the quoted provision; the sidebar switch is not needed."""
     ask(page, "Kemer takmamanın cezası nedir?")
-    exp = next(e for e in page.expander if e.label.startswith("Kullanılan parçalar"))
+    exp = next(e for e in page.expander if "Madde 78" in e.label)
     assert any("emniyet kemeri takılması zorunludur" in t.value for t in exp.text)
+
+
+def test_example_placeholder_only_while_the_chat_is_empty(page):
+    """CHUNKY-179: the example question in the box goes after the first question and comes back with "Yeni Sohbet"."""
+    ask(page, "Kemer takmamanın cezası nedir?")
+    assert page.chat_input[0].placeholder == ""
+    button(page, T["new_chat"]).click().run()
+    assert page.chat_input[0].placeholder == T["input_placeholder"]
+
+
+def test_answer_details_show_no_model_prompt_or_settings(page):
+    """CHUNKY-179: model, prompt, settings, token counts and the request id are not shown under the answer."""
+    ask(page, "Kemer takmamanın cezası nedir?")
+    text = page_text(page)
+    for hidden in ("openai/gpt-oss", "answer_v1", "Token:", "istek req-1", "reranker"):
+        assert hidden not in text, hidden
 
 
 def test_blank_message_is_not_sent(page):
