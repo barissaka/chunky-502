@@ -30,6 +30,6 @@ Notes on the passing cases: in TC-01-1 the first reply is a clarifying question,
 
 | Test case | Jira item | Status |
 |---|---|---|
-| TC-01-2 | US-01 TC-01-2: "kırmızı ışıkta geçtim" is declined as out of scope — linked to US-01 ([CHUNKY-124](https://chunky-502.atlassian.net/browse/CHUNKY-124)) | to be opened (key to be added here) |
+| TC-01-2 | [CHUNKY-234](https://chunky-502.atlassian.net/browse/CHUNKY-234) US-01 TC-01-2: "kırmızı ışıkta geçtim" is declined as out of scope — linked to US-01 ([CHUNKY-124](https://chunky-502.atlassian.net/browse/CHUNKY-124)) and EN-38 (CHUNKY-231) | opened 05/12/2026 |
 
 Text of the item: In the beta (`main` at `4a433fa`), the everyday-words question "kırmızı ışıkta geçtim" gets the fixed out-of-scope reply instead of the sanctions for running a red light (KTK Art. 47: 5,000 TL fine; 60-day licence withdrawal if it causes an accident), in 2 of 2 tries (request `local-20261205-174633`, 05/12/2026; screenshot `docs/testing/screenshots/EN-38/TC-01-2.png`). The formal question "Kırmızı ışıkta geçmenin cezası ne kadar?" is answered correctly. Fails US-01 AC2. Acceptance: the question returns the KTK Art. 47 sanctions in 3 of 3 tries, and the US-06 decline checks still pass.
