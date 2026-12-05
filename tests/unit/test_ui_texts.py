@@ -79,3 +79,9 @@ def test_retry_and_delay_texts_exist():
     """US-07 AC2: the delay notice and the retry button have Turkish texts."""
     assert "gecik" in T["delay_notice"].lower() and T["retry"] == "Tekrar dene"
     assert T["empty_question"].strip()
+
+def test_mistakes_and_revaluation_notice_is_on_every_page():
+    """TC-09-3 (Major Activities rows 31-32): the notice is drawn with CSS, so AppTest cannot see it."""
+    notice = T["ai_notice"]
+    assert "hata yapabilir" in notice and "yeniden değerleme" in notice
+    assert "T['ai_notice']" in H.APP.read_text(encoding="utf-8")
