@@ -81,6 +81,6 @@ The fixed decline sentence raised the declined out-of-scope test questions from 
 TC-06-1 asks for 10 of 10 and is **not met: 7 of 10**. The three remaining questions were not forced with the prompt, because tuning the prompt on test questions would spoil the measurement; their cause is in retrieval.
 
 Open points:
-- **K01, K02, K05:** ask the owner of the question set whether K01 and K02 are really out of scope; measure again after any retrieval change.
+- **K01, K02, K05:** ask the owner of the question set whether K01 and K02 are really out of scope; measure again after any retrieval change. Checked again on 5 Dec 2026 on the product configuration (`answer_v5`, reference expansion; `docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`): still 7 of 10, the same three answered.
 - **The model is not stable at temperature 0:** the same question is sometimes declined and sometimes answered (S25), and the notice is sometimes missing or added where it is not needed (DIC-05, S23). E6 found the same for `answer_v5`.
 - **Limits:** one run per prompt on the test sets; small sets (10 + 5 test questions; the development sets were written by the person who wrote the prompts); K01–K10 were first run with `answer_v1` and `answer_v2` before `answer_v3` was written, although `answer_v3` changed only the individual-case rule; "no advice" was judged by one person; `answer_v1` declines are counted by "cites no article", the later prompts by the fixed sentence.

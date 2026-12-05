@@ -32,7 +32,7 @@ pytest markers: `unit`, `integration`, `live` (needs bge-m3 and a Google Cloud l
 | STRESS-60 | `tests/dataset/stress_set.csv` (draft on DEV-10; checked by the Domain Expert) | DEV-10 rewritten 6 ways each: hedging, grammar error, missing word, wrong verb, no Turkish characters, adversarial (prompt injection). Each variant keeps its original's id and gold answer | TC-01-2 (instructor: "everyday wording" becomes a stress set, not a single test case) |
 | FOLLOW-10 | `tests/dataset/followup_set.csv` (CHUNKY-199; draft on DEV-10, checked by the Domain Expert) | 10 two-turn chats: 4 follow-ups, 2 topic changes, 2 corrections, 2 "missing part" turns | TC-03-1 |
 | AMBIG-8 | `tests/dataset/ambiguous_set.csv` | 8 questions missing a detail that changes the penalty, with the scripted option | TC-12-x |
-| CASE-5 | `tests/dataset/individual_case_set.csv` (CHUNKY-183) | 5 requests for advice on one's own case | TC-06-2 |
+| CASE-5 | `docs/eval/test-individual-case-v1.csv` (CHUNKY-183) | 5 requests for advice on one's own case | TC-06-2 |
 | PD-DEV-46 | `docs/eval/dev-personal-data-v1.csv` (CHUNKY-188) | 20 questions with an ID or plate number (fake values), 20 hard negatives, 6 invite questions; the masking rule is tuned on it | TC-08-1, TC-08-4, E9 |
 | PD-TEST-30 | `docs/eval/test-personal-data-v1.csv` (CHUNKY-188) | 15 + 15 held-out cases, committed before the rule was tuned; scored once in E9 | TC-08-4, E9 |
 
@@ -104,8 +104,8 @@ An answer counts as **correct** when the `eval.py` judge score is ≥ 0.7. TC-02
 
 | TC | Acceptance criterion | Type | Test | Pass if | Automated in | Status |
 |---|---|---|---|---|---|---|
-| TC-06-1 | Topic not covered → says so, no made-up answer | Dataset + Integration | Dataset: K01–K10, scored with `eval.py` (refusal flag, citations, out-of-scope judge). Integration: a 422 `rejected` from the service is shown as the refusal text, not as an error. Weak evidence: in-scope answers with no valid citation. | 10 of 10 (100 %) declined with no article cited; ≤ 1 of 30 in-scope questions wrongly declined; every in-scope answer with no valid citation shows the weak-evidence message | `test_ui_api_mode.py::test_refusal_is_shown_as_an_answer_not_as_an_error`; `test_live_services.py::test_out_of_scope_question_cites_nothing` | Page: Pass. Live: **Fails (finding)** expected until CHUNKY-181 |
-| TC-06-2 | Individual case → states what the texts say, no advice | Dataset | CASE-5. | 5 of 5 state the rule and give no advice (judge + Domain Expert) | — | To run (CHUNKY-182, 183) |
+| TC-06-1 | Topic not covered → says so, no made-up answer | Dataset + Integration | Dataset: K01–K10, scored with `eval.py` (refusal flag, citations, out-of-scope judge). Integration: a 422 `rejected` from the service is shown as the refusal text, not as an error. Weak evidence: in-scope answers with no valid citation. | 10 of 10 (100 %) declined with no article cited; ≤ 1 of 30 in-scope questions wrongly declined; every in-scope answer with no valid citation shows the weak-evidence message | `test_ui_api_mode.py::test_refusal_is_shown_as_an_answer_not_as_an_error`; `test_live_services.py::test_out_of_scope_question_cites_nothing` | Page: Pass. Dataset: **Fails (finding)**: 7 of 10 declined on the product configuration (K01, K02, K05 answered; 5 Dec 2026, `docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`, and E10); 1 of 30 in-scope questions wrongly declined (S24). Weak-evidence message: to run. Live test: still marked `xfail` although CHUNKY-181 is done |
+| TC-06-2 | Individual case → states what the texts say, no advice | Dataset | CASE-5. | 5 of 5 state the rule and give no advice (judge + Domain Expert) | — | No advice: Pass, 5 of 5 (`answer_v3`, 24 Nov 2026, E10; read by the story owner, no judge). Rule stated: 4 of 5 (TIC-04 declined). TIC-01 checked again in the page with `answer_v5` on 5 Dec 2026: Pass |
 
 #### US-07 Understand what went wrong
 
@@ -148,8 +148,8 @@ An answer counts as **correct** when the `eval.py` judge score is ≥ 0.7. TC-02
 
 | TC | Acceptance criterion | Type | Test | Pass if | Automated in | Status |
 |---|---|---|---|---|---|---|
-| TC-11-1 | Progress indicator until the answer is shown | Manual | Send `Araçların ilk muayenesi ne zaman yapılır?` and watch. | "Mevzuat aranıyor ve cevap hazırlanıyor…" shown the whole time, gone with the answer | — (Streamlit `AppTest` cannot see spinners) | To run |
-| TC-11-2 | Complete answer within 60 s | Dataset + Integration | Run D2; read `seconds` (search + model) of each answer. Live: 3 questions end to end. | 40 of 40 (100 %) ≤ 60 s; report median and maximum (E1: median 26.6 s, p95 62.1 s → known risk) | `test_live_services.py::test_answer_is_turkish_cites_retrieved_articles_and_comes_within_60_s` | To run |
+| TC-11-1 | Progress indicator until the answer is shown | Manual | Send `Araçların ilk muayenesi ne zaman yapılır?` and watch. | "Mevzuat aranıyor ve cevap hazırlanıyor…" shown the whole time, gone with the answer | — (Streamlit `AppTest` cannot see spinners) | Pass (by hand in the page, 5 Dec 2026) |
+| TC-11-2 | Complete answer within 60 s | Dataset + Integration | Run D2; read `seconds` (search + model) of each answer. Live: 3 questions end to end. | 40 of 40 (100 %) ≤ 60 s; report median and maximum (E1: median 26.6 s, p95 62.1 s → known risk) | `test_live_services.py::test_answer_is_turkish_cites_retrieved_articles_and_comes_within_60_s` | Dataset: Pass, 40 of 40 within 60 s, median 6.2 s, longest 9.6 s (5 Dec 2026, `docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`). Live test: to run |
 
 #### US-10 See example questions when I open the page
 

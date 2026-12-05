@@ -67,5 +67,5 @@ The two slow answers of the first run were stalled model calls: an ordinary call
 The pipeline answers in about 7 s; the risk for the one-minute target is the occasional stalled call at the provider, not the pipeline. With 25 s × 2 all 40 answers came within 60 s, but **no call stalled in that run, so the retry was never triggered**: the run shows that the shorter limit does no harm, not that the retry works. For that reason the product setting was put back to 180 s × 1 on 29 Nov (CHUNKY-191) and the decision was left open; [E8](E8-error-handling.md) then measured the limit with repeats, and `config/rag.yaml` now has `timeout_s: 60`.
 
 Open points:
-- **TC-11-2 on the current pipeline:** the 40 questions have not been timed since reference expansion (E5), prompt `answer_v5` (E6) and the 60 s limit (E8) were adopted.
+- **TC-11-2 on the current pipeline:** timed on 5 Dec 2026 with reference expansion (E5), prompt `answer_v5` (E6) and the 60 s limit (E8): 40 of 40 within 60 s, median 6.2 s, longest 9.6 s (`docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`). This is a test of the product, not a new setting, so it is reported in the technical summary and not logged as an experiment run.
 - **Limits:** one run per setting, no repeats; times depend on the provider's load at the time of the run.
