@@ -1,0 +1,120 @@
+{
+  "run": "run2",
+  "commit": "b670310",
+  "cases": "docs/eval/Eval_Set_2.csv",
+  "repeats": 3,
+  "time_limit_s": 60,
+  "configs": {
+    "t60-a1": {
+      "timeout_s": 60,
+      "attempts": 1
+    }
+  },
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  },
+  "tests": {
+    "report": "2026-12-05_E8_tests_run2.xml",
+    "summary": {
+      "passed": 126,
+      "failed": 0,
+      "error": 0,
+      "skipped": 4,
+      "xfailed": 1,
+      "total": 131,
+      "pass_rate": 1.0
+    },
+    "pass": true
+  },
+  "aggregate": {
+    "t60-a1": {
+      "within_60s": {
+        "mean": 0.983,
+        "std": 0.024
+      },
+      "delay_notice": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 0.017,
+        "std": 0.024
+      },
+      "retried": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "answered_over_60s": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "seconds_median": {
+        "mean": 6.933,
+        "std": 0.189
+      },
+      "seconds_p95": {
+        "mean": 9.733,
+        "std": 0.624
+      },
+      "seconds_max": {
+        "mean": 11.233,
+        "std": 1.078
+      },
+      "cost_usd": {
+        "mean": 0.055,
+        "std": 0.001
+      }
+    }
+  },
+  "runs": {
+    "t60-a1-r1": {
+      "turns": 40,
+      "within_60s": 0.95,
+      "delay_notice": 0.0,
+      "errors": 0.05,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 7.2,
+      "seconds_p95": 10.4,
+      "seconds_max": 11.5,
+      "input_tokens": 501052,
+      "output_tokens": 23869,
+      "cost_usd": 0.0537
+    },
+    "t60-a1-r2": {
+      "turns": 40,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.8,
+      "seconds_p95": 9.9,
+      "seconds_max": 12.4,
+      "input_tokens": 523704,
+      "output_tokens": 25781,
+      "cost_usd": 0.0564
+    },
+    "t60-a1-r3": {
+      "turns": 40,
+      "within_60s": 1.0,
+      "delay_notice": 0.0,
+      "errors": 0.0,
+      "retried": 0.0,
+      "answered_over_60s": 0,
+      "seconds_median": 6.8,
+      "seconds_p95": 8.9,
+      "seconds_max": 9.8,
+      "input_tokens": 523704,
+      "output_tokens": 24691,
+      "cost_usd": 0.056
+    }
+  },
+  "total_cost_usd": 0.1661,
+  "feasible": [
+    "t60-a1"
+  ],
+  "chosen": "t60-a1",
+  "verification_only": true
+}
