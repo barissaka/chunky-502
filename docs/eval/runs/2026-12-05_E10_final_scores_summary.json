@@ -1,0 +1,101 @@
+{
+  "results_file": "/Users/ekindenizozturk/Projects/chunky-502/docs/eval/runs/2026-12-05_E10_final_results.jsonl",
+  "judge": "claude-opus-5-5",
+  "packages": {
+    "deepeval": "4.3.6",
+    "pandas": "2.3.3"
+  },
+  "in_scope_mean": {
+    "judge_score": 0.6,
+    "art_P": 0.856,
+    "art_R": 0.807,
+    "art_F1": 0.804,
+    "para_R": 0.0
+  },
+  "in_scope_run_means_judge": {
+    "1": 0.6
+  },
+  "false_refusal_rate": 0.033,
+  "oos_refusal_rate": 0.8,
+  "oos_strict_refusal_rate": 0.8,
+  "oos_cited_anything_rate": 0.2,
+  "oos_judge_mean": 0.78,
+  "by_type": {
+    "Articles of several texts": {
+      "judge_score": 0.522,
+      "art_P": 0.796,
+      "art_R": 0.611,
+      "art_F1": 0.676,
+      "para_R": 0.0
+    },
+    "Several articles of one text": {
+      "judge_score": 0.52,
+      "art_P": 0.9,
+      "art_R": 0.9,
+      "art_F1": 0.9,
+      "para_R": 0.0
+    },
+    "Single article": {
+      "judge_score": 0.8,
+      "art_P": 0.875,
+      "art_R": 1.0,
+      "art_F1": 0.917,
+      "para_R": 0.0
+    },
+    "Violation in the user's own words": {
+      "judge_score": 0.538,
+      "art_P": 0.875,
+      "art_R": 0.775,
+      "art_F1": 0.775,
+      "para_R": 0.0
+    }
+  },
+  "by_hop_type": {
+    "Chain": {
+      "judge_score": 0.425,
+      "art_P": 1.0,
+      "art_R": 0.634,
+      "art_F1": 0.733,
+      "para_R": 0.0
+    },
+    "Comparison": {
+      "judge_score": 0.65,
+      "art_P": 1.0,
+      "art_R": 1.0,
+      "art_F1": 1.0,
+      "para_R": 0.0
+    },
+    "Parallel": {
+      "judge_score": 0.515,
+      "art_P": 0.782,
+      "art_R": 0.667,
+      "art_F1": 0.707,
+      "para_R": 0.0
+    },
+    "Single-hop": {
+      "judge_score": 0.755,
+      "art_P": 0.864,
+      "art_R": 1.0,
+      "art_F1": 0.909,
+      "para_R": 0.0
+    }
+  },
+  "latency_s_mean": 4.96,
+  "failure_causes": [
+    "missing_key_fact",
+    "wrong_fact",
+    "outside_knowledge",
+    "wrong_citation",
+    "missing_citation",
+    "assumed_ambiguity",
+    "conflict_not_shown",
+    "false_refusal",
+    "oos_fabricated",
+    "oos_not_refused",
+    "format_error",
+    "judge_below_threshold",
+    "judge_error",
+    "scope_flag_mismatch",
+    "oos_cited_related"
+  ]
+}

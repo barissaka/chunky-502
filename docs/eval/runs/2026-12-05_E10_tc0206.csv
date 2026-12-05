@@ -1,0 +1,16 @@
+blind_id,id,judge_score,judge_correct_0.7,human_verdict,agree_0.7,human_note
+B01,S08,0.8,correct,correct,yes,
+B02,S26,0.9,correct,correct,yes,
+B03,N22,0.7,correct,correct,yes,
+B04,N09,0.1,incorrect,incorrect,yes,Geneli doğru ama %10 aşımı atlamış asistan
+B05,S17,0.6,incorrect,correct,no,
+B06,S30,0.7,correct,correct,yes,
+B07,S16,0.8,correct,correct,yes,
+B08,S24,0.1,incorrect,incorrect,yes,
+B09,S12,0.5,incorrect,correct,no,
+B10,S22,0.5,incorrect,incorrect,yes,
+B11,N17,0.6,incorrect,correct,no,
+B12,N12,0.2,incorrect,incorrect,yes,
+B13,S04,1.0,correct,correct,yes,
+B14,S06,0.3,incorrect,correct,no,Assume da bir davranışı asistanın ondan doğru
+B15,S10,0.7,correct,correct,yes,
