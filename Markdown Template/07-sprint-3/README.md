@@ -16,7 +16,7 @@ Deliverables of Sprint 3
 - [ ] **Last sprint's review page** (sprint folder): our answer to every item of the Sprint 2 review and, for every accepted item, a link to its fix (CHUNKY-229).
 - [X] **Technical summary** ([`01-review-committee-technical-summary.md`](01-review-committee-technical-summary.md)), and one experiment card for each experiment run this sprint (E4–E12), in [`12-experiment-cards/`](../12-experiment-cards/README.md), with their W&B runs.
 - [X] **Design document** ([`11-system-architecture-design-document.md`](../11-system-architecture-design-document.md), v1.6): a record for every decision taken this sprint (AD-05, AD-10, AD-11, AD-13, AD-15, the new AD-16), and the diagram and RAG parameters as the system is now.
-- [ ] **SBOM** ([`10-software-bill-of-materials.md`](../10-software-bill-of-materials.md)): every model tried this sprint, including DeepSeek V4.1 Flash on Evren (E7).
+- [X] **SBOM** ([`10-software-bill-of-materials.md`](../10-software-bill-of-materials.md)): every model tried this sprint, including DeepSeek V4.1 Flash on Evren (E7).
 - [ ] **Jira backlog export** (`docs/backlog/`).
 - [X] **Formal run (D8)** of the beta on the 40 test questions of D2, in [E12](../12-experiment-cards/E12-mvp-validation.md).
 - [X] **User story test results** for the stories of this sprint, in section 4 of the technical summary and in [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md).
@@ -36,7 +36,7 @@ Deliverables of Sprint 3
   - Prompts: `answer_v5` (E6) for the clarify-or-answer rule (ask precision 0.92, recall 1.00 on 12 development cases); decline prompt (E10): 7 of 10 out-of-scope development questions declined (4 before); `answer_v6` for personal data (E9) not adopted, because `answer_v5` never asked for personal data.
   - Reliability and privacy: 60 s × 1 time limit (E8); masking rule measured on a held-out set (E9).
   - Long-context baseline with a second model, DeepSeek V4.1 Flash on Evren (E7): 6 of 10 correct, against 8 of 10 for Claude Sonnet 5.5 (E3).
-- **Formal run D8** ([E12](../12-experiment-cards/E12-mvp-validation.md)) on the 40 test questions of D2 (`docs/eval/Eval_Set_2.csv`, none used for tuning):
+- **Formal run D8** ([E12](../12-experiment-cards/E12-mvp-validation.md)) on the 40 test questions of D2 (`docs/eval/eval-set-v2.csv`, none used for tuning):
   - Objective 2 is **not met**: 15 of 30 in-scope answers correct at the judge threshold of 0.7 (target 24); 29 of 30 name a supporting article (target 24, met).
   - 8 of 10 out-of-scope questions declined; 40 of 40 answers in Turkish and within 60 s (median 4.7 s); 5 of 7 fine amounts as written in the Law.
   - Retrieval is not the bottleneck (a supporting article in the top 8 for every question). The losses are wrong rules or amounts and long answer keys covered in part, and a person agrees with the judge on 11 of 15 answers, so the measure is checked again in Sprint 4.

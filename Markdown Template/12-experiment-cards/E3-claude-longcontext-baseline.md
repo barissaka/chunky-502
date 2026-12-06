@@ -23,7 +23,7 @@ Links only:
 - The evaluation set version.
 - The prompt files. To change a prompt, add a new file to prompts/ instead of editing the old one.
 -->
-- W&B: not used; run metadata and scores are kept as files (`run1/`)
+- W&B: not used when the run was made; run metadata and scores are kept as files (`run1/`). Logged afterwards from these score files, with no new model calls, as the baseline run of E7: [0o2c261r](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/0o2c261r) (group `E3-claude-longcontext-baseline`, project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag))
 - Evaluation set: Traffic-Law RAG Q&A Gold Set v1.4, Baseline v1 subset (datasheet D26) — `trial_full_20.json`. v1.5 later rewrote the expected behaviour of K01 and K09 (D33); the scores here already follow it
 - Prompt: `prompts/baseline_v1_system.txt`
 - Judge scores: `run1/scores.csv` (all 20 records with the judge's score and reason; summary in `run1/scores_summary.json`). Built from `run1/scores_judge.csv` (in-scope rows) and `run1/scores_judge_oos.csv` (K01–K10, corrected rubric, D31); the out-of-scope rows of `scores_judge.csv` come from the first, incorrect rubric and are not used
