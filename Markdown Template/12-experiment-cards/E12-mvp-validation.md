@@ -23,9 +23,9 @@ Links only:
 - The evaluation set version.
 - The prompt files. To change a prompt, add a new file to prompts/ instead of editing the old one.
 -->
-- W&B: project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag), group [`E10-mvp-validation`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/groups/E10-mvp-validation); final set [jb6uq580](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/jb6uq580), development set [pywulybo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/pywulybo). Baseline runs: E1 and E3 (their score files in `tests/baseline/`).
-- Name: this card was drafted as E10 before [E10-decline-prompt.md](E10-decline-prompt.md) and E11 reached `main`, so the run files, the notebook and the W&B group and runs keep the working label `E10` (`2026-12-05_E10_*`, `E10-mvp-validation`, `E10-final-r1`, `E10-dev-r1`); they belong to this card.
-- Notebook: [`notebooks/17_mvp_validation.ipynb`](../../notebooks/17_mvp_validation.ipynb) (outputs of the run). Files in `docs/eval/runs/`: `2026-12-05_E10_final_questions.json` (the final set as `eval.py` reads it), `_final_results.jsonl`, `_dev_results.jsonl`, `_final_scores.csv`, `_dev_scores.csv` (with the judge's reason for each answer) and `_summary.json`.
+- W&B: project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag), group [`E12-mvp-validation`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/groups/E12-mvp-validation); final set [jb6uq580](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/jb6uq580), development set [pywulybo](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/pywulybo). Baseline runs: E1 and E3 (their score files in `tests/baseline/`).
+- Name: the card was drafted as E10, before [E10-decline-prompt.md](E10-decline-prompt.md) and E11 reached `main`. On 6 Dec 2026 its run files were renamed from `2026-12-05_E10_*` to `2026-12-05_E12_*`, the notebook paths changed with them, and the two W&B runs were moved to the group `E12-mvp-validation` and renamed `E12-final-r1` and `E12-dev-r1` (run IDs unchanged). The numbers are those of the run of 5 Dec.
+- Notebook: [`notebooks/17_mvp_validation.ipynb`](../../notebooks/17_mvp_validation.ipynb) (outputs of the run). Files in `docs/eval/runs/`: `2026-12-05_E12_final_questions.json` (the final set as `eval.py` reads it), `_final_results.jsonl`, `_dev_results.jsonl`, `_final_scores.csv`, `_dev_scores.csv` (with the judge's reason for each answer) and `_summary.json`.
 - Evaluation sets: final set [`docs/eval/eval-set-v2.csv`](../../docs/eval/eval-set-v2.csv) (D2, 40 questions); development set `tests/baseline/trial_full_20.json` (DEV-10 and K01–K10, the set of E1 and E3).
 - Prompt: [`prompts/answer_v5.txt`](../../prompts/answer_v5.txt) (adopted in E6, kept in E9).
 - Pipeline: [`config/rag.yaml`](../../config/rag.yaml) at commit `4a433fa` (`main` after PR #49).
@@ -87,7 +87,7 @@ By question type (final set, 30 in scope; the five measures of D5 and Recall@k):
 | Violation in the user's own words | 8 | 0.50 | 1.00 | $0.0013 | 4.7 s | 0.88 | 1.00 | 0.68 | 0.83 |
 | Out of scope (declined, of 10) | 10 | 8 / 10 | — | $0.0010 | 3.0 s | — | — | — | — |
 
-Missing condition (D8 criterion 5). D2 labels 3 in-scope questions as ambiguous (S06, S12, S18). Under the clarify-or-answer rule (Architecture, section 5, step 6) a missing condition is handled by asking a clarifying question, by answering every case in a table, or by answering for the usual case and stating the assumption; a plain answer does not handle it. The action of each answer is read from the form of the first reply (`answer_action`, field `first_action` of `2026-12-05_E10_final_results.jsonl`); the W&B summary still holds the older measure (`ask_recall` 0, no question asked).
+Missing condition (D8 criterion 5). D2 labels 3 in-scope questions as ambiguous (S06, S12, S18). Under the clarify-or-answer rule (Architecture, section 5, step 6) a missing condition is handled by asking a clarifying question, by answering every case in a table, or by answering for the usual case and stating the assumption; a plain answer does not handle it. The action of each answer is read from the form of the first reply (`answer_action`, field `first_action` of `2026-12-05_E12_final_results.jsonl`); the W&B summary still holds the older measure (`ask_recall` 0, no question asked).
 
 | Measure | Beta (E12) |
 |---|---|
@@ -137,7 +137,7 @@ Incorrect in-scope answers by cause (from the judge's reasons, read one by one; 
 
 Other observations: the model twice expands KTY as "Kıyı Trafik Yönetmeliği" (S07, S08); out-of-scope K13 (taxi plate price) and K16 (how to get a lower alcohol reading) were answered with citations instead of declined.
 
-TC-02-6, the judge against a person (15 of the 30 answers, passes and fails mixed; marked correct or incorrect without the judge score; verdicts in [`docs/eval/runs/2026-12-05_E10_tc0206.csv`](../../docs/eval/runs/2026-12-05_E10_tc0206.csv)):
+TC-02-6, the judge against a person (15 of the 30 answers, passes and fails mixed; marked correct or incorrect without the judge score; verdicts in [`docs/eval/runs/2026-12-05_E12_tc0206.csv`](../../docs/eval/runs/2026-12-05_E12_tc0206.csv)):
 
 | Question | Judge score | Judge (≥ 0.7) | Person | Agree |
 |---|---|---|---|---|

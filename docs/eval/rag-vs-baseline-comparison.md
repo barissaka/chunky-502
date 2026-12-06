@@ -1,6 +1,6 @@
 # RAG compared with the long-context baseline: 10 in-scope questions
 
-The comparison covers the first RAG pipeline ([E1](../Markdown%20Template/12-experiment-cards/E1-baseline.md)) and the long-context baseline ([E3](../Markdown%20Template/12-experiment-cards/E3-claude-longcontext-baseline.md)) on the same 10 in-scope questions of the trial subset, scored by the same judge. All values are taken from the two experiment cards.
+The comparison covers the first RAG pipeline ([E1](../Markdown%20Template/12-experiment-cards/E1-baseline.md)) and the long-context baseline ([E3](../Markdown%20Template/12-experiment-cards/E3-claude-longcontext-baseline.md)) on the same 10 in-scope questions of the trial subset, scored by the same judge. Section 9 adds a second long-context model, DeepSeek V4.1 Flash on the Evren LLM API ([E7](../Markdown%20Template/12-experiment-cards/E7-deepseek-evren-longcontext.md), EN-35). All values are taken from the three experiment cards.
 
 ## 1. Compared systems
 
@@ -109,3 +109,26 @@ The RAG pipeline was not run on the out-of-scope questions (K01–K10) in this c
 
 On the 10 in-scope questions the first RAG pipeline scores below the long-context baseline (judge 0.61 against 0.80, 5 of 10 passes against 8 of 10), and its median response time is about 1.5 times higher (26.6 s against 17.7 s). RAG cites fewer extra articles but reaches fewer of the needed ones, although its retrieval finds 20 of the 23 supporting articles at k = 8. The gap is widest for questions that need several articles and smallest for single-article and single-hop questions. Four of the five RAG passes sit exactly at the threshold of 0.70.
 
+## 9. Second long-context model (E7)
+
+E7 repeats the long-context setup of E3 with another generator: deepseek-v4.1-flash on the Evren LLM API, all six texts in the context, no retrieval, prompt `evren_v1_system`, temperature 0, one run on the same 20 questions (the 10 in-scope questions above and K01–K10), same judge (Claude Opus 5.5, pass at 0.7). Values from the E7 card; W&B runs [losagp8s](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/losagp8s) (E7) and [0o2c261r](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/0o2c261r) (E3, logged from its score files).
+
+| Metric | RAG (E1) | Baseline (E3) | DeepSeek long context (E7) |
+|---|---|---|---|
+| Judge score, in scope (mean, 0–1) | 0.61 | 0.80 | 0.74 |
+| Judge pass (≥ 0.7), in scope | 5 / 10 | 8 / 10 | 6 / 10 |
+| Cited-article precision | 0.68 | 0.51 | 0.81 |
+| Cited-article recall | 0.68 | 0.92 | 0.94 |
+| Cited-article F1 | 0.62 | 0.59 | 0.85 |
+| Out-of-scope declined (strict rule, D28) | not run | 0 / 10 | 9 / 10 |
+| Median response time, in scope (s) | 26.6 | 17.7 | 197.5 |
+
+E7 by question type (correct answers): single article 1 / 2, several articles of one text 3 / 3, articles of several texts 1 / 2, violation in the user's own words 1 / 3.
+
+**Observations**
+
+1. E7 sits between the two systems on the judge score (0.74; 6 of 10 pass) and has the best cited-article precision, recall and F1 of the three (0.81 / 0.94 / 0.85).
+2. E7 declines 9 of 10 out-of-scope questions, against 0 of 10 for E3. The E7 card credits this mainly to the prompt, not the model: `evren_v1` forbids related content explicitly and `baseline_v1` does not.
+3. E7 is the slowest: median 197.5 s per in-scope question on shared Evren capacity, against 17.7 s for E3 and 26.6 s for RAG.
+4. Like E3, E7 fails S15 and S25, the questions that need two texts combined or several readings worked out.
+5. One run each and 10 in-scope questions: a gap of one or two answers may not hold over more runs (E7 card, limits). E7 was not adopted; the pipeline keeps retrieval.
