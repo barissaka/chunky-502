@@ -40,6 +40,7 @@ Checksums below were taken on 13 Nov 2026 with `pip download <package>==<version
 | Evren LLM API | service | Serves `deepseek-v4.1-flash` for the long-context baseline E7 (29 Nov 2026); `https://evren-llmapi.ssyz.org.tr/v1`, OpenAI-compatible; access through the Evren platform (`evren.ssyz.org.tr`, sign-in with e-Devlet) with a personal API key | Evren platform terms; model under MIT | Presidency of Defence Industries (SSB), Türkiye |
 | Git / GitHub | — | Version control; repository `barissaka/chunky-502` | GPL-2.0 (Git); GitHub terms | Git project; GitHub (Microsoft) |
 | Visual Studio Code with the Python and Jupyter extensions | — | Editor and notebook runner | MIT (extensions); Microsoft licence (VS Code) | Microsoft |
+| GitHub Actions | runner ubuntu-latest; actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4 | Runs pytest -m "not live" on every pull request and push to main (.github/workflows/tests.yml); installs torch 2.15.0 from the PyTorch CPU index | MIT (the three actions); GitHub terms | GitHub (Microsoft) |
 
 ### Packages tried and not used
 
