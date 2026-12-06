@@ -1,6 +1,6 @@
 # Chunky · Test Cases v2 — one test per acceptance criterion, plus unit and integration tests
 
-This page replaces nothing: [`test-plan.md`](test-plan.md) keeps the environment set-up and the way each failure is caused for real (its Sections 1.1–1.3). This page adds:
+This page adds:
 
 1. **one test case for every acceptance criterion** of US-01 … US-13 (47 criteria, 48 test cases — US-06 checks its first criterion with one question and with the full out-of-scope set — plus TC-02-6, which checks the judge against a person, and TC-09-3 for the mistakes and fine-revaluation notice of Major Activities rows 31–32, an additional check that is not one of the acceptance criteria). **Status as of 5 Dec 2026**: the beta on `main` at `4a433fa` (`answer_v5`), with the results of E8, E9, E10, E12, the AMBIG-8 run and the US-01 acceptance test (EN-38). Test case IDs follow the story requirement files (Jira);
 2. **unit tests** for the functions of the pipeline and **integration tests** for the internal and external services (data loading, retrieval, LLM requests, the /ask HTTP service, the web page, the evaluation loop);
