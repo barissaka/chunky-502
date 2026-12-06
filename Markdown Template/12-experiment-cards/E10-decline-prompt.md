@@ -40,6 +40,8 @@ Links only:
 
 Fixed: the baseline pipeline of E1 as it was on 24 Nov 2026 (bge-m3 hybrid retrieval, top 8, no reference expansion, gpt-oss-120b on Vertex AI, temperature 0, one session per question).
 
+Test case numbers (TC-06-2, TC-06-3) are those of the story requirements ([US-06](../06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md)), as in the technical summary; [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md) lists the same two tests as TC-06-1 and TC-06-2.
+
 Metrics: out-of-scope questions declined (for `answer_v1`, which has no fixed sentence: answers that cite no article); in-scope questions wrongly declined; individual-case answers that give advice (read by a person) and that end with the notice; time per answer; cost from the token counts.
 
 **Search method and runs:** the 3 prompts in order, each tuned on the development sets only; 15 runs, 140 model calls: K01–K10 once with each prompt (3 runs); the development sets with `answer_v2` and `answer_v3` (5 runs); the individual-case test set once with `answer_v3` (1 run); the 10 in-scope questions 3 times with `answer_v2` and with `answer_v3` (6 runs).
@@ -58,11 +60,11 @@ Prices: $0.09 per 1M input and $0.36 per 1M output tokens (gpt-oss-120b on Verte
 
 | Check | `answer_v1` (baseline) | `answer_v2` | `answer_v3` |
 |---|---|---|---|
-| **Test: K01–K10 declined** (TC-06-1, target 10 of 10) | 4 / 10 | 7 / 10 | **7 / 10** |
+| **Test: K01–K10 declined** (TC-06-2, target 10 of 10) | 4 / 10 | 7 / 10 | **7 / 10** |
 | Development: out-of-scope questions declined | not run | 10 / 10 | 10 / 10 |
 | Development: in-scope questions wrongly declined (single run) | not run | 0 / 10 | 1 / 10 (S25) |
 | In-scope questions wrongly declined, 3 repeats | not run | 1 / 30 (S25) | 0 / 30 |
-| **Test: individual case, no advice given** (TC-06-2, read by a person) | not run | not run | **5 / 5** |
+| **Test: individual case, no advice given** (TC-06-3, read by a person) | not run | not run | **5 / 5** |
 | Test: individual case, rule stated and notice at the end | not run | not run | 4 / 5 (TIC-04 declined) |
 | Development: individual case, notice at the end | not run | not run | 3 / 5 (DIC-04 declined, DIC-05 no notice) |
 | Unneeded notice on an in-scope question, 3 repeats | — | 0 / 30 | 1 / 30 (S23) |
@@ -78,7 +80,7 @@ Prices: $0.09 per 1M input and $0.36 per 1M output tokens (gpt-oss-120b on Verte
 <!-- What the numbers mean and what you will do next. Link the decision they led to (D?), if any. -->
 The fixed decline sentence raised the declined out-of-scope test questions from 4 to 7 of 10 and the individual-case rule kept all 5 test answers free of advice, with no in-scope question wrongly declined in 30 repeated answers. **`answer_v3` was adopted** in `config/rag.yaml` on 24 Nov 2026 (CHUNKY-130); `answer_v5`, which keeps both rules, replaced it on 29 Nov ([E6](E6-clarifying-question.md), whose decline regression check re-ran the two development sets).
 
-TC-06-1 asks for 10 of 10 and is **not met: 7 of 10**. The three remaining questions were not forced with the prompt, because tuning the prompt on test questions would spoil the measurement; their cause is in retrieval.
+TC-06-2 asks for 10 of 10 and is **not met: 7 of 10**. The three remaining questions were not forced with the prompt, because tuning the prompt on test questions would spoil the measurement; their cause is in retrieval.
 
 Open points:
 - **K01, K02, K05:** ask the owner of the question set whether K01 and K02 are really out of scope; measure again after any retrieval change. Checked again on 5 Dec 2026 on the product configuration (`answer_v5`, reference expansion; `docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`): still 7 of 10, the same three answered.
