@@ -17,8 +17,8 @@ The team writes no model card: no model is trained or fine-tuned. The question s
 | D5 | Long-context baseline experiment card | Solution | 13/11/2026 | M4 |
 | D6 | RAG baseline experiment card | Solution | 14/11/2026 | M5, M6 |
 | D7 | Alpha prototype | Solution | 14/11/2026 | M5, M6 |
-| D8 | MVP validation experiment card | Solution | 05/12/2026 | M7, M8 |
-| D9 | Beta release | Solution | 05/12/2026 | M7, M8 |
+| D8 | MVP validation experiment card | Solution | 06/12/2026 | M7, M8 |
+| D9 | Beta release | Solution | 06/12/2026 | M7, M8 |
 | D10 | Pilot test report | Project management | 22/12/2026 | M9 |
 | D11 | Release candidate | Solution | 27/12/2026 | M10 |
 | D12 | Final report | Project management | 27/12/2026 | M10 |
@@ -107,7 +107,7 @@ The team writes no model card: no model is trained or fine-tuned. The question s
 |---|---|
 | Description: | Results of the beta (D9) on the fixed set of 30 in-scope questions and the 10 out-of-scope questions of D2. It holds the measurement of Objective 2. Experiment card: [E12](../12-experiment-cards/E12-mvp-validation.md). |
 | Acceptance Criteria: | 1. All 40 questions are run on the build delivered as D9, and the settings are recorded. 2. Each in-scope answer is scored automatically against the D2 answer key by the judge model of D5 and D6 (Claude Opus 5.5 through the Anthropic API, Architecture AD-13); the scoring configuration and threshold are recorded. 3. The card states the share of correct answers and the share of answers that name a supporting article, each next to its Objective 2 target. 4. The card reports the five measures of D5 and Recall@k by question type for the beta; the beta is also run on the 20 questions of the development set, and those values stand in a separate table next to the D5 and D6 values, marked as not counted in any objective. 5. The card reports how the assistant handles the questions of D2 labelled ambiguous: the precision and recall of the decision to handle the missing condition (ask a clarifying question, answer every case in a table, or answer for the usual case and state the assumption; Architecture, section 5, step 6) instead of giving a plain answer, against the ambiguity labels of D2, and the share of those answers that are correct (after the scripted reply when the assistant asks). 6. The card reports how many of the 30 in-scope answers have a judge score of exactly 0.7, the pass threshold (Risk R-17). 7. D2 holds no follow-up questions: follow-up questions are in the FOLLOW-10 set and are measured in Sprint 4 with US-03 (TC-03-1); the card states this, and the two Objective 2 shares are given on all 30 in-scope questions. |
-| Due Date: | 05/12/2026 |
+| Due Date: | 06/12/2026 (moved from 05/12/2026 with the Sprint 3 upload deadline) |
 | Stakeholders: | AI customer: General Directorate of Security (EGM); Project Review Committee; Quality Team |
 | Approving Stakeholder(s): | Business Analyst |
 
@@ -115,7 +115,7 @@ The team writes no model card: no model is trained or fine-tuned. The question s
 |---|---|
 | Description: | Build of the assistant that the pilot participants use in the Sprint 4 test. It contains the four features of the Scope Definition: questions in the user's own words, article reference, sanctions for a violation and out-of-scope handling. Follow-up questions within a session are not yet supported: they are built in Sprint 4 (US-03) and delivered with D11. Its settings were chosen in the experiment cards [E4](../12-experiment-cards/E4-reranker.md) (reranker, not adopted), [E5](../12-experiment-cards/E5-reference-expansion.md) (reference expansion) and [E6](../12-experiment-cards/E6-clarifying-question.md) (clarifying question). |
 | Acceptance Criteria: | 1. On the 30 in-scope questions of D2, at least 80% of answers are correct and at least 80% of answers name an article that supports the answer (Objective 2; results in D8). 2. Every answer to an in-scope question shows the article reference, the quoted provision and the version date of the text. 3. 40 of 40 D2 questions return a response without an error. 4. Every item recorded in the go/no-go decision of M6 is closed or has a recorded reason for staying open. |
-| Due Date: | 05/12/2026 |
+| Due Date: | 06/12/2026 (moved from 05/12/2026 with the Sprint 3 upload deadline) |
 | Stakeholders: | AI customer: General Directorate of Security (EGM); AI users: pilot participants (drivers and driving-licence candidates) |
 | Approving Stakeholder(s): | Product Owner; Business Analyst |
 
