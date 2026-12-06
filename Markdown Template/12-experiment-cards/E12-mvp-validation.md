@@ -98,6 +98,21 @@ Missing condition (D8 criterion 5). D2 labels 3 in-scope questions as ambiguous 
 
 Not every one of the 5 extra cases is a mistake: S04 (the list of first-aid items) is a table for its form, not for a missing condition, while S11 (licence class) and S21 (vehicle type) rest on a condition the question does not state and could be labelled ambiguous. The 3 ambiguous questions were handled as the rule says but judged incorrect, because their answer keys cover every case and the answers cover one case (S06) or leave out details (S12, S18).
 
+Clarification on the test set AMBIG-8 (CHUNKY-227, US-12; D8 criterion 5, answer accuracy after clarification). D2 holds only three ambiguous questions and no clarifying question was asked on them, so the clarifying questions were measured separately, on the same build (`answer_v5`), in [`notebooks/16_ambig8_clarifying_test.ipynb`](../../notebooks/16_ambig8_clarifying_test.ipynb): 8 cases with a scripted reply to each clarifying question, 3 repeats (W&B group `D8-clarify-ambig8`, runs [d87c4dx1](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/d87c4dx1), [64izj052](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/64izj052), [njszjq7e](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/njszjq7e)). The pass rule was written in the notebook before the run. After the run one label was corrected (AMBIG-8 v1.1: ACL-01 *ask* → *assume*, for consistency with ACL-08), and a *table* or *assume* case was counted as correct when the answer gives every key number of the case, with or without a Markdown table; the model was not run again, and both results are kept in the notebook.
+
+| Measure | AMBIG-8 v1, action label | AMBIG-8 v1.1, content rule | Target |
+|---|---|---|---|
+| Ask recall (TC-12-1) | 0.22 ± 0.16 | 0.33 ± 0.24 | ≥ 0.70 (R-15) |
+| Ask precision | 0.33 ± 0.24 | 0.33 ± 0.24 | ≥ 0.70 (R-15) |
+| **Share of correct clarifying questions** (CHUNKY-227) | 0.22 (1, 1, 0 of 3) | **0.33** (1, 1, 0 of 2) | — |
+| No amount in a clarifying question (TC-12-2) | Pass | Pass | every clarifying question |
+| *Table* cases (TC-12-3) | Fail | Fail (ACL-06 gives one of three values in 2 of 3 repeats) | every case in most repeats |
+| *Assume* cases (TC-12-4) | Fail | Fail (ACL-08 asks in 2 of 3 repeats) | every case in most repeats |
+| Second clarifying question after the reply (TC-12-5) | 0 | 0 | 0 |
+| Answer correct after the scripted reply | 0 / 2 | 0 / 2 (ACL-03) | — |
+
+US-12 is not met on the test cases. Causes, from reading the answers: the articles of ACL-02 were not retrieved, so the reply was the decline sentence in every repeat; the model asked where the case has a usual value (ACL-08); a table left out values (ACL-06); after the reply on ACL-03 the paragraphs of KTK Art. 31 were counted wrongly (75,000 TL without the 30-day licence withdrawal, then 1,000 TL); the action changed between repeats at temperature 0; one call hit the 60 s limit. On the development set of [E6](E6-clarifying-question.md) the same prompt reached ask recall 1.00 and precision 0.92, so the development result does not carry over to new cases. The prompt is not changed on these test cases.
+
 Incorrect in-scope answers by cause (from the judge's reasons, read one by one; the person's verdicts of TC-02-6 below agree on S24, S22, N09 and N12 and not on S06, S12, S17 and N17):
 
 | Cause | Questions | Example |
