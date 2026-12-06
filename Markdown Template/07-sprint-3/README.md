@@ -13,7 +13,7 @@ Deliverables of Sprint 3
 - [X] **Welcome page** (`README.md` in the sprint folder): the sprint goal, what we achieved, links to the other deliverables, and the Git commit we submit.
 - [X] **Burndown chart** for the whole sprint, from Jira  [`04-burndown-chart.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/04-burndown-chart.md)
 - [X] **Retrospective** (sprint folder): every "what went bad" row has an action and an owner. [Retrospective](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/07-sprint-3/02-sprint-3-retrospective.md)
-- [X] **Last sprint's review page** (sprint folder): our answer to every item of the Sprint 2 review and, for every accepted item, a link to its fix (CHUNKY-229).
+- [X] **Last sprint's review page** (sprint folder): our answer to every item of the [Sprint 2 review](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/05-sprint-2/04-sprint-2-review-page.md) and, for every accepted item, a link to its fix (CHUNKY-229).
 - [X] **Technical summary** ([`01-review-committee-technical-summary.md`](01-review-committee-technical-summary.md)), and one experiment card for each experiment run this sprint (E4–E12), in [`12-experiment-cards/`](../12-experiment-cards/README.md), with their W&B runs.
 - [X] **Design document** ([`11-system-architecture-design-document.md`](../11-system-architecture-design-document.md), v1.6): a record for every decision taken this sprint (AD-05, AD-10, AD-11, AD-13, AD-15, the new AD-16), and the diagram and RAG parameters as the system is now.
 - [X] **SBOM** ([`10-software-bill-of-materials.md`](../10-software-bill-of-materials.md)): every model tried this sprint, including DeepSeek V4.1 Flash on Evren (E7).
