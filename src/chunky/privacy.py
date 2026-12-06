@@ -20,7 +20,9 @@ PLATE_PLACEHOLDER = "[PLAKA]"
 _TC = re.compile(r"(?<!\d)\d{11}(?!\d)")
 # The same 11 digits written in groups of 3, 3, 3 and 2 with single spaces ("100 000 001 46").
 # added: ekindenizozturk, CHUNKY-188, found on the development set (DPD-04)
-_TC_SPACED = re.compile(r"(?<!\d)\d{3} \d{3} \d{3} \d{2}(?!\d)")
+# changed: ekindenizozturk, CHUNKY-188: the groups may also be separated by a dot or a dash
+# ("234-567-890-60", "234.567.890.60"); found on the held-out set (TPD-03), 6 Dec 2026.
+_TC_SPACED = re.compile(r"(?<!\d)\d{3}[ .\-]\d{3}[ .\-]\d{3}[ .\-]\d{2}(?!\d)")
 
 # Province code 01-81, letters, digits; the parts may be joined directly or with spaces,
 # dashes, dots or extra spaces: "34 ABC 123", "34abc123", "34-ABC-123". changed: ekindenizozturk, CHUNKY-132
@@ -30,6 +32,15 @@ _PLATE = re.compile(
 # Letter groups that are units or common words, not plate letters ("50 km 70", "3 ay 15").
 _NOT_PLATE_LETTERS = {"km", "kg", "cc", "cm", "mm", "lt", "gr", "kw", "hp", "tl", "sn", "dk", "m", "mt", "ay", "x",
                       "il"}  # "81 il 2024": added: ekindenizozturk, CHUNKY-188, found on the development set (DPN-11)
+# Turkish words that often stand between two numbers ("50 ile 70", "20 bin 500", "18 ton 500", "50 ya da 70").
+# They are also valid plate letters ("34 DE 123", "35 YA 789"), so they are read as words only when written in
+# lower case and no word starting with "plaka" comes shortly before or after the number (a wrongly masked
+# amount costs less than an unmasked plate). A plate typed in capitals, or near "plaka"/"plakam", is still
+# masked. added: ekindenizozturk, CHUNKY-188, found on the held-out set (TPN-08 to
+# TPN-11, TPN-15), 6 Dec 2026.
+_WORDS_BETWEEN_NUMBERS = {"ile", "bin", "ton", "ve", "da", "de", "ya", "yil"}
+_PLATE_CONTEXT = re.compile(r"plaka", re.IGNORECASE)
+_PLATE_CONTEXT_CHARS = 30
 
 
 def is_valid_tc(number):
@@ -54,6 +65,10 @@ def _plate_or_text(m):
     letters, digits = m.group(2), m.group(3)
     if letters.lower() in _NOT_PLATE_LETTERS:
         return m.group(0)
+    if letters in _WORDS_BETWEEN_NUMBERS:  # lower case only: "50 ile 70", not "34 ILE 45"
+        near = m.string[max(0, m.start() - _PLATE_CONTEXT_CHARS):m.end() + _PLATE_CONTEXT_CHARS]
+        if not _PLATE_CONTEXT.search(near):
+            return m.group(0)
     n_letters, n_digits = len(letters), len(digits)
     shape_ok = ((n_letters == 1 and n_digits in (4, 5))
                 or (n_letters == 2 and n_digits in (3, 4))

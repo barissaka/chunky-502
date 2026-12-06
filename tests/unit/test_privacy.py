@@ -70,6 +70,38 @@ def test_ordinary_questions_are_unchanged(text):
     assert mask_personal_data(text) == text
 
 
+# --- added: ekindenizozturk, CHUNKY-188, 6 Dec 2026: ID groups split by dots or dashes; words between numbers ---
+# Sentences written for these tests, not taken from the held-out set.
+@pytest.mark.parametrize("tc", ["100-000-001-46", "100.000.001.46", "100 000 001 46"])
+def test_id_in_groups_with_dots_or_dashes_is_masked(tc):
+    out = mask_personal_data(f"Kimlik numaram {tc}, cezam var mı?")
+    assert tc not in out
+    assert TC_PLACEHOLDER in out
+
+
+@pytest.mark.parametrize("text", [
+    "Aracım 34 DE 123, cezam var mı?",       # capitals: a plate even with no "plaka" near
+    "06 VE 4521 için ceza geldi.",
+    "Aracım 35 TON 12, muayenesi geçti mi?",
+    "plakam 35 ya 789, cezam var mı?",      # lower case, but "plakam" comes before
+    "34 de 123 plakalı araca ceza yazıldı.",  # lower case, "plakalı" comes after
+])
+def test_plates_whose_letters_are_also_words_are_masked(text):
+    out = mask_personal_data(text)
+    assert PLATE_PLACEHOLDER in out
+
+
+@pytest.mark.parametrize("text", [
+    "Otoyolda 90 ile 130 arasında gidersem ceza var mı?",
+    "Cezam 12 bin 750 lira oldu, indirim var mı?",
+    "Kamyon 26 ton 400 kg yükle tartıya girdi.",
+    "Hızım 60 ya da 80 olabilir, fark eder mi?",
+    "Sabah 07.45 ile 08.15 arası okul önünde park yasak mı?",
+])
+def test_words_between_numbers_are_not_plates(text):
+    assert mask_personal_data(text) == text
+
+
 # added: ekindenizozturk, CHUNKY-132. mask_pii is the name in TC-08-4; scope: ID and plate numbers only.
 def test_mask_pii_is_the_same_masking():
     text = f"TC {VALID_TC}, plaka 34 ABC 123, adım Ahmet Yılmaz."
