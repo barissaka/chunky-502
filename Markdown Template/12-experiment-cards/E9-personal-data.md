@@ -103,6 +103,16 @@ Reading the flagged answers: both flags were clarifying questions about **which 
 
 Decision of the rule: `answer_v6` is not worse on asks, repeated values, declined personal-data questions, out-of-scope declines or advice phrases, but its notice share is lower (DIC-02 became a clarifying question in repeat 2) and it is not better on asks or repeated values. **`answer_v5` stays in `config/rag.yaml`.**
 
+**Run 2 (6 Dec 2026): fixed rule on a new held-out set.**
+The two open masking points above were fixed on branch `CHUNKY-188-masking-fix`: the 3-3-3-2 groups of an ID number may be split by spaces, dots or dashes; "ile", "bin", "ton", "ya", "de", "da", "ve", "yil" between two numbers are read as words when written in lower case with no word starting with "plaka" within 30 characters, while a plate in capitals or near "plaka" stays masked. The fix was made after seeing PD-TEST-30, so that set can no longer score it (on it: 14 of 15 masked, TPD-12 being the label error; 15 of 15 unchanged). A new held-out set, PD-TEST-30 v2 (`docs/eval/test-personal-data-v2.csv`: 15 cases with personal data, 15 without), was written in a separate assistant session given only the format and the case types, without seeing the rule; it was committed (`b3a0b77`) after the rule and before scoring, and scored once with `src/score_masking_heldout.py` (W&B [0zdindu8](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/0zdindu8); `docs/eval/runs/2026-12-06_E9_masking_test-personal-data-v2.json`).
+
+| Set | Questions with personal data masked | Questions without personal data left unchanged |
+|---|---|---|
+| **PD-TEST-30 v2 (held out, scored once)** | **11 / 15 (0.73)** | **15 / 15 (1.00)** |
+| Development set PD-DEV-46 | 19 / 20 (DPD-13, known limit) | 26 / 26 |
+
+All four misses are valid plates written in lower case whose letters are one of the words above, with no "plaka" near: T2D-06 "06 de 4521", T2D-10 "07da1234", T2D-11 "55 ve 7788", T2D-15 "06-de-512". The fix traded these for the ordinary questions: no ordinary question was changed, including "120 ile 140", "2 bin 500", "50 ve 100", "10 ya da 20" and "Plakasız araç … 18 bin 500 lira". **TC-08-4 still fails on held-out data and moves to Sprint 4.** Neither the rule nor the set was changed after the score. A next rule could treat the joined form ("07da1234", never two numbers and a word) as a plate and use context words such as "aracım" after the number; it must be scored on a set not seen before.
+
 **Discussion and Conclusion:**
 <!-- What the numbers mean and what you will do next. Link the decision they led to (D?), if any. -->
 US-08 AC1 (no request for personal data) holds with the current prompt: in 246 answers, read one by one where a check flagged them, neither prompt asked for a name, ID, licence or plate number (TC-08-1 on the development and US-06 sets). Rule 8 of `answer_v6` therefore had nothing to fix, and it neither stopped the one repeated placeholder nor kept every no-advice notice, so **`answer_v5` is kept** and `answer_v6` stays in `prompts/` as a tested candidate. US-08 AC4 holds for the questions the rule masks: no raw ID or plate number reached Vertex AI except in the one known-limit case, and no question of the team's sets was changed.

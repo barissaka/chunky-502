@@ -55,10 +55,10 @@ Test values used: fake ID numbers (`10000000146`, `10000000148`) and plates (`34
 | Requests to Vertex AI | Only masked text. Unit test: `answer()` with the search and the model call replaced; no raw ID or plate number in the messages, the search query or the result. E9: every one of the 246 requests captured; a raw value reached the model only for DPD-13 ("plakam34abc123", a plate glued to a word), the known limit of the rule | `test_privacy.py::test_model_request_has_no_personal_data`; E9 stage 3, check "no raw ID or plate number reaches the model except in the known misses of stage 2": PASS |
 | Search query (retrieval) | Built from the masked question and masked history | Same unit test |
 | Experiment files and W&B | No question text; question ids, answers, metrics; personal values only fake ones from the PD sets | Fields of the E9 run file; W&B group `E9-personal-data` |
-| Vertex AI request-response logging and Data Access audit logs in `di502-rag-chatbot` | **To confirm** | Project owner: Google Cloud console → IAM & Admin → Audit Logs → Vertex AI API (Data Read and Data Write unchecked) |
+| Vertex AI request-response logging and Data Access audit logs in `di502-rag-chatbot` | **Confirmed** (6 Dec 2026) | Google Cloud console → IAM & Admin → Audit Logs → Vertex AI API: Admin read, Data read and Data write unchecked ([screenshot](screenshots/EN-32/audit-logs-vertex-ai-data-access-off.png)). Request-response logging of Vertex AI is a separate setting that is off unless turned on; the team has not turned it on (not shown on that page) |
 | `/ask` service (API mode, CHUNKY-162) | Not reviewed: not in this repository; the pilot uses the local mode | Ask the service owner what it logs before the API mode is used with participants |
 
-**No personal data found in the logs or in the requests to the model, apart from the known limit (a plate glued to a word).** One item is still to confirm (Google Cloud audit logs).
+**No personal data found in the logs or in the requests to the model, apart from the known limit (a plate glued to a word).** The Google Cloud audit-log setting was confirmed on 6 Dec 2026.
 
 ## 5. Findings and follow-ups (separate Jira items)
 
@@ -73,4 +73,4 @@ Test values used: fake ID numbers (`10000000146`, `10000000148`) and plates (`34
 
 ## 6. Result
 
-Done when of EN-32: **one-sentence notice shown — yes; no personal data found in logs — yes**, with the Google Cloud audit log setting to be confirmed by the project owner.
+Done when of EN-32: **one-sentence notice shown — yes; no personal data found in logs — yes**, and the Google Cloud audit-log setting confirmed on 6 Dec 2026.
