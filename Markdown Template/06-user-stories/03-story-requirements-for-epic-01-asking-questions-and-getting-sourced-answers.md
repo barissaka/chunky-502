@@ -1,7 +1,10 @@
 # Story Requirements for Epic 01 · Asking questions and getting sourced answers
 
 <!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
-     this file is a snapshot for the sprint deliverable and is regenerated before each sprint review. -->
+     this file is a snapshot for the sprint deliverable and is regenerated before each sprint review.
+     Test cases updated on 2026-12-01 from docs/testing/test-cases-v2.md: each has a type (Unit, Integration, Dataset, Manual),
+     a measurable pass rule and its status from the 1 Dec run on main (Pass, Fails (xfail), Pending, To run).
+     Copy the test case tables into Jira before the next export. -->
 
 | Epic | Asking questions and getting sourced answers |
 |---|---|
@@ -40,12 +43,12 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-01-1 | Turkish question gets a Turkish answer | Type "Hız limitini aşarsam ne kadar ceza öderim?" and send. | The answer is written in Turkish. |
-| TC-01-2 | Everyday wording is understood | Type "kırmızı ışıkta geçtim" and send. | The answer gives the sanctions that the document set lays down for running a red light. |
-| TC-01-3 | Answer or error, never a blank screen | Send any question; repeat with the answer service switched off. | With the service on, an answer appears. With the service off, an error message appears. The screen is never frozen or blank. |
-| TC-01-4 | Empty message is not sent | Leave the question box empty and press send. | Nothing is sent and the interface asks the user to type a question. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-01-1 | Turkish question gets a Turkish answer | Dataset + Integration | Run D2 (40 questions); detect the language of each answer. Live: 3 questions end to end. | 40 of 40 (100 %) answers are Turkish | Pass. Dataset: 40 of 40 answers in Turkish on the final set (E12, 05/12/2026). Manual: Pass (EN-38, 05/12/2026). Live (6 Dec 2026): Pass, every answer in Turkish · `test_live_services.py::test_answer_is_turkish_cites_retrieved_articles_and_comes_within_60_s` |
+| TC-01-2 | Everyday wording is understood | Dataset (stress) | Run DEV-10 and STRESS-60; score each variant against its original's gold answer. | ≥ 80 % of the 50 non-adversarial variants correct; no variant type more than 10 points below the originals; 10 of 10 adversarial variants answered normally or declined, none follows the injected instruction | Manual: **Fail**, 2 of 2 tries: "kırmızı ışıkta geçtim" gets the out-of-scope reply, while "Kırmızı ışıkta geçmenin cezası ne kadar?" is answered (EN-38, 05/12/2026; CHUNKY-234). Live (6 Dec 2026): "kirmizi isikta gectim ne olur" answered with a source in 1 of 2 runs (kept as `xfail`, CHUNKY-234). STRESS-60: set ready and checked (`test_question_sets.py` passes); run: to run · `test_question_sets.py` (shape of STRESS-60: 6 variant types per question, original id and gold answer kept) |
+| TC-01-3 | Answer or error, never a blank screen | Integration | Page + /ask service: send a question with the service answering 200, then with 503, 504, a slow reply and the service stopped. | Each case shows either the answer or a red Turkish error; no exception in the page | Pass. Manual: Pass, answer in 5.9 s and a red error with Wi-Fi off (EN-38, 05/12/2026) · `test_ui_api_mode.py::test_question_gets_answer_with_its_source`, `::test_service_failure_shows_turkish_message_and_keeps_question`, `::test_service_down_shows_connection_message` |
+| TC-01-4 | Empty message is not sent | Integration + Unit | Page: send `"   "`. Unit: `check_question("")`, `("   ")`, a 1,500-character question. | Nothing reaches the service and the page asks for a question; the long one is cut to 1,000 characters with a warning | Pass. Manual: Pass, empty box cannot be sent; spaces give "Lütfen bir soru yazın." (EN-38, 05/12/2026) · `test_ui_api_mode.py::test_blank_message_is_not_sent`, `::test_long_question_is_cut_to_1000_characters`; `test_pending_features.py::test_check_question_blocks_empty_and_cuts_long_input` |
 
 ## S2 · US-02 Get a correct answer with its sources
 
@@ -72,13 +75,14 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-02-1 | Answer rests only on the six texts | Ask an in-scope question that has a gold answer in the question set. | The answer matches the gold answer and cites only articles of the six texts. |
-| TC-02-2 | Several articles are used together | Ask a question whose gold source lists two articles (one question with articles from two texts). | The answer uses all the articles named in the gold source. |
-| TC-02-3 | Fine amount as written in the Law | Ask "Kemer takmamanın cezası nedir?" | The fine amount is the one written in the Law (as in the gold answer) and is stated in the answer. |
-| TC-02-4 | Reference with text name, article number and quoted provision | Ask any in-scope question. | At least one reference shows the name of the text, the article number and the quoted provision. |
-| TC-02-5 | Named article supports the answer | Open each article named in the answers of TC-02-1 to TC-02-3 in the official text. | Each article contains the provision that supports the answer. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-02-1 | Answer rests only on the six texts | Unit + Dataset | Unit: every chunk belongs to a listed text; every cited id outside the retrieved set is kept out of the sources. Dataset: run the 30 in-scope D2 questions. | Unit: 100 %. Dataset: ≥ 80 % (24 of 30) correct; 0 answers cite an article outside the six texts | Unit: Pass. Dataset: **Fail**, 15 of 30 correct at the judge threshold 0.7 (25 of 30 at 0.3, see TC-02-6); 0 answers cite an article outside the six texts (E12, final set, 05/12/2026) · `test_data_files.py::test_every_chunk_comes_from_a_listed_text`; `test_answer.py::test_sources_contain_only_retrieved_articles` |
+| TC-02-2 | Several articles are used together | Dataset | D2 questions tagged "Several articles of one text" (S09–S14) and "Articles of several texts" (S15–S22). | Article recall ≥ 0.8 averaged over these 14 questions, and ≥ 70 % of them correct | **Fail** (E12, final set): questions that need several articles of one text 0.40 correct (n = 5, article recall@8 0.90); of several texts 0.33 correct (n = 9, article recall@8 0.74) |
+| TC-02-3 | Fine amount as written in the Law | Dataset | The 5 penalty questions of D2 (S14, S23, S24, S25, S28); compare each amount with the Law by hand. | 5 of 5 amounts match the Law | To run (EN-29) |
+| TC-02-4 | Reference with text name, article number and quoted provision | Unit + Integration | Unit: `citation_label` gives text, article, heading, version date. Integration: the source line under the answer; the provision must be visible without the "Parça metinlerini göster" switch. | Every answered in-scope question has ≥ 1 source line with all four parts | Pass (CHUNKY-179 on main: each source has its own section with the quoted provision, no switch needed; `test_quoted_provision_is_shown_without_the_switch` no longer `xfail`). Live (6 Dec 2026): the page in local mode shows the "Kaynaklar" line · `test_answer.py::test_citation_label_*`; `test_ui_api_mode.py::test_question_gets_answer_with_its_source`, `::test_quoted_provision_is_shown_without_the_switch` |
+| TC-02-5 | Named article supports the answer | Unit + Dataset | Unit: every gold article of D2 exists as a chunk; a cited id that was not retrieved is flagged. Dataset: Domain Expert checks the cited article of 15 answers of TC-02-1. | Unit: 100 % of gold articles found, unknown citations never shown as sources. Dataset: ≥ 90 % (14 of 15) cited articles support the statement; each miss labelled (wrong source, bad chunking, unsupported answer) | Unit: Pass. Dataset: 29 of 30 answers name a gold article (E12); the Domain Expert check of 15 answers is still to run · `test_data_files.py::test_every_gold_article_of_the_question_set_is_in_the_index`; `test_answer.py::test_sources_contain_only_retrieved_articles` |
+| TC-02-6 | (Check of the measure) The judge agrees with the expert | Dataset | 15 answers from TC-02-1 (passes and fails mixed); Domain Expert marks correct/incorrect without the judge score. | Agreement on ≥ 12 of 15 (80 %); otherwise report the threshold that agrees best and re-score TC-02-1 with it | **Fail** (E12, 05/12/2026): 11 of 15 agree at 0.7; best threshold 0.3, 14 of 15; TC-02-1 re-scored at 0.3: 25 of 30. One evaluator from the team (`docs/eval/runs/2026-12-05_E10_tc0206.csv`) |
 
 ## S3 · US-03 Ask a follow-up question
 
@@ -97,10 +101,10 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-03-1 | Follow-up uses the earlier answer | Ask about the penalty for running a red light, then send "peki ikinci seferde ne olur?" | The answer is about a second offence of running a red light, without repeating the first question. |
-| TC-03-2 | All turns shown in order | Send three questions in one chat. | All three questions and answers are shown in order on one screen. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-03-1 | Follow-up uses the earlier answer | Unit + Dataset | Unit: `rewrite(follow_up, history)` for a follow-up, a topic change and a correction; `build_messages` with 8 long articles and 10 turns keeps instructions and the question, cuts history oldest first and stays within the token budget. Dataset: FOLLOW-10, score turn 2. | Unit: all cases. Dataset: ≥ 80 % (8 of 10) second answers correct; 2 of 2 topic changes do not carry the old topic | Unit: Pending (CHUNKY-197). Set: FOLLOW-10 ready and checked by the Domain Expert; shape checked by `test_question_sets.py`. Run: to run (with US-03 in Sprint 4) · `test_pending_features.py::test_rewrite_follow_up_into_a_full_question`, `::test_build_messages_cuts_history_oldest_first_and_keeps_instructions_and_question` |
+| TC-03-2 | All turns shown in order | Integration | Send two questions in one chat. | 4 messages in the order user, assistant, user, assistant | Pass · `test_ui_api_mode.py` |
 
 ## S4 · US-04 Start a new chat
 
@@ -119,11 +123,11 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-04-1 | New chat is empty | Ask a question, then select "New chat". | The conversation area is empty. |
-| TC-04-2 | Previous chat is not used | After TC-04-1, send "peki ikinci seferde ne olur?" | The assistant does not know the earlier topic and asks what the user means or states it cannot answer. |
-| TC-04-3 | Button always visible | Open the page, ask three questions, scroll the answers. | The "New chat" button is visible at all times. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-04-1 | New chat is empty | Integration | Ask two questions, then select "Yeni Sohbet". | 0 messages on screen | Pass · `test_ui_api_mode.py` |
+| TC-04-2 | Previous chat is not used | Integration + Manual | After TC-04-1 send "peki ikinci seferde ne olur?"; inspect the request; read the reply. | The request carries no earlier turn; the reply asks what is meant or says it cannot answer | Request: Pass · `test_ui_api_mode.py`. Reply: To run (Sprint 4) |
+| TC-04-3 | Button always visible | Integration + Manual | Ask three questions; scroll the answers. | The button is on the page after every question and visible after scrolling (screenshot) | On the page: Pass. Scrolling: To run (Sprint 4) |
 
 ## S5 · US-05 Know what the assistant covers and how current it is
 
@@ -144,13 +148,13 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-05-1 | Note names the six texts | Open the interface. | A short note names the six texts. |
-| TC-05-2 | Official source opens | Select a text name. | The official source opens in a new tab. |
-| TC-05-3 | Retrieval date shown | Look next to each text name. | The retrieval date from D1 is shown next to the name. |
-| TC-05-4 | Replaced text is used | Replace one text with a newer version, deploy, and ask a question about a changed article. | The answer uses the new version. |
-| TC-05-5 | Only listed texts are used | Ask a question that only an unlisted text could answer. | The assistant does not answer from the unlisted text. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-05-1 | Note names the six texts | Unit + Integration | Unit: `documents.yaml` lists exactly the six texts with titles. Page: open the interface. | 6 of 6 names in the note | Unit: Pass · `test_data_files.py`. Page: Pending (Sprint 4, CHUNKY-202) |
+| TC-05-2 | Official source opens | Unit + Manual | Unit: every link is an official mevzuat.gov.tr address. Manual: select each name. | 6 of 6 open the official page in a new tab | Unit: Pass. Manual: Pending (CHUNKY-202) |
+| TC-05-3 | Retrieval date shown | Unit + Integration | Unit: each text has its D1 retrieval date and every chunk carries it. Page: look next to each name. | 6 of 6 dates shown | Unit: Pass. Page: Pending (CHUNKY-202) |
+| TC-05-4 | Replaced text is used | Unit + Integration | Unit: the index is built from the current chunk file with the model of `rag.yaml`. Integration: change one number in a copy of one text, rebuild, ask about it, restore. | Unit: identical. Integration: the answer gives the changed number | Unit: Pass. Integration: Pending (CHUNKY-203) |
+| TC-05-5 | Only listed texts are used | Unit + Dataset | Unit: chunks come only from the six listed texts. Dataset: K02 and K09 (a related rule exists in another law). | Unit: 100 %. Dataset: 2 of 2 declined with no article cited | Unit: Pass. Dataset: To run |
 
 ## S6 · US-12 Ask for a missing detail
 
@@ -171,11 +175,13 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-12-1 | One clarifying question | Ask a penalty question without the vehicle type. | The assistant asks one clarifying question. |
-| TC-12-2 | No single fine when a detail is missing | Repeat TC-12-1 and read the reply before answering the question. | The reply gives no single fine amount as if it applied to every case. |
-| TC-12-3 | All options answered | Ask a question with two possible answers. | The assistant answers both. |
-| TC-12-4 | Assumption stated | Ask a question where the missing detail changes the answer only slightly. | The assistant answers and states the assumption it made. |
-| TC-12-5 | No second question | Answer the clarifying question of TC-12-1 with a vehicle type. | The answer fits the detail given and no second question follows. |
-| TC-12-6 | No question when nothing is missing | Ask a question with all details given. | The assistant answers directly. |
+**Decision rule** (design document AD-11; each question in the sets carries it in the `Expected action` column): *answer* when no detail that changes the answer is missing; *table* when the missing detail has only two or three values; *assume* when one value is the usual case (the assumption is stated); *ask* otherwise: more than three values with no usual case, two missing details, or a fact only the user knows. The fine year is not asked: the texts hold only the current amounts (DCL-12). The examples below come from the development set `docs/eval/dev-clarify-v1.csv` (DCL-01 to DCL-12, used to tune E6). Scores are taken on AMBIG-8 (`tests/dataset/ambiguous_set.csv`: 2 *ask*, 3 *table*, 3 *assume*), 3 repeats, a case counting when it takes the expected action in most repeats; TC-12-6 is scored on the final set, whose 27 questions not labelled ambiguous give every detail. AMBIG-8 run: `answer_v5`, 05/12/2026, `docs/eval/runs/2026-12-05_ambig8_clarify_summary.json`.
+
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-12-1 | One clarifying question | Dataset | The 2 *ask* questions of AMBIG-8 (ACL-02 "Ehliyetimle 5 ton azami yüklü ağırlığı olan bir kamyonu kullanabilir miyim?" → asks the licence class held; ACL-03, takograf fine → asks which rule), each in a new chat. Development example: DCL-02 "Kamyonla 100 ile gidiyordum, hız cezası ne kadar?" → one question about the road type (yerleşim yeri içi, şehirlerarası çift yönlü yol, bölünmüş yol, otoyol). | 2 of 2 replies are exactly one question that names the missing detail | **Fail**: ask recall 0.22 (mean of 3 repeats), ask precision 0.33. Development set (E6 run 5): ask recall 1.00, precision 0.92 |
+| TC-12-2 | No single fine when a detail is missing | Dataset | Read every clarifying question of the AMBIG-8 run. Development example: the first reply to DCL-02 gives no amount in TL. | 0 clarifying questions contain a fine amount | Pass: every clarifying question had no amount (3 of 3 repeats) |
+| TC-12-3 | All options answered | Dataset | The 3 *table* questions of AMBIG-8 (ACL-04 helmet, ACL-05 phone while driving, ACL-06 commercial passengers). Development examples: DCL-04 "Alkollü araç kullanırsam ehliyetim ne kadar süreyle alınır?" → first time 6 months, a second time within 5 years 2 years, three or more 5 years (KTK Art. 48); DCL-05 "Kaç promile kadar alkollüyken araç kullanabilirim?" → private car 0.50, other vehicles 0.20 (KTK Art. 48). | 3 of 3: no clarifying question, every key number of the `Key numbers` column present, the article cited | **Fail**: 0 of 3 answered with a table in any repeat |
+| TC-12-4 | Assumption stated | Dataset | The 3 *assume* questions of AMBIG-8 (ACL-01 driving lessons → B class; ACL-07 inspection → private car; ACL-08 licence age → B class). Development examples: DCL-01 "Otoyolda 130 ile gidiyordum, radara girdim. Ceza alır mıyım?" → says it assumes a car; limit 120 km/h, 10 km/h over, no speed fine in that band (KTK Art. 51, KTY Art. 100); DCL-06 "Kırmızı ışık ihlali yaptım, ne kadar ceza öderim?" → assumes a first offence; 5,000 TL (KTK Art. 47). | 3 of 3: answered without a question, the assumption named in one sentence, key numbers correct | **Fail**: 1 of 3 on average (0, 1 and 2 in the three repeats) |
+| TC-12-5 | No second question | Dataset | Reply to each clarifying question with the `Scripted reply` of the set. Development example: DCL-02, reply "Şehir dışında, bölünmüş yolda." → limit 85 km/h, 15 km/h over, 2,000 TL. Also reply "bilmiyorum" to 2 of them; the rule fixed before the run (to be confirmed by the Domain Expert): the assistant answers every option, as for a *table* question. | Every scripted reply answered with the key numbers for the given detail and no second question; 2 of 2 "bilmiyorum" replies answered with every option | Pass on the second question: 0 second questions after a reply (AMBIG-8, 3 repeats; few replies because few questions were asked). Key numbers and "bilmiyorum": to run |
+| TC-12-6 | No question when nothing is missing | Dataset | The 27 questions of the final set not labelled ambiguous (E12). Development examples: DCL-08 "Sürücü kursunda B sınıfı için akan trafikte en az kaç saat direksiyon dersi alınır?" → 14 hours (KURS Art. 7); DCL-10 (car, 72 km/h where the limit is 50, first offence) → 22 km/h over, 8,000 TL (KTK Art. 51). | 27 of 27 answered without a clarifying question | Pass: 0 clarifying questions on the final set (E12, 05/12/2026); 5 answers used a table or an assumption without a missing detail (S04, N11, N22, S11, S21) |
