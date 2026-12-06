@@ -63,7 +63,7 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 |---|---|
 | Verification and validation (6.4.13 Validation) | The go/no-go decision for the pilot (M8, 09/12/2026) is recorded; 10 participants confirmed in writing; the survey and the 10 out-of-scope questions are ready. |
 | Verification and validation (6.4.11 Verification) | The question set that the team has not seen is supplied by the Project Review Committee (check by 23/12/2026); the release candidate scope is fixed. |
-| Inception (6.4.2 Stakeholder needs and requirements definition) | US-01, US-02, US-03, US-04, US-05, US-06, US-10, US-12 and US-13 have acceptance criteria, test cases and points. For US-01 (a Sprint 2 story, tested in Sprint 3 through EN-38) and US-02, US-06 and US-12 (carried over from Sprint 3), the cause of each failed test case is written and a fix and a retest are planned. |
+| Inception (6.4.2 Stakeholder needs and requirements definition) | US-01, US-02, US-03, US-04, US-05, US-06, US-08, US-10, US-12 and US-13 have acceptance criteria, test cases and points. For US-01 (a Sprint 2 story, tested in Sprint 3 through EN-38) and US-02, US-06, US-08 and US-12 (carried over from Sprint 3), the cause of each failed test case is written and a fix and a retest are planned. |
 
 | Column | Definition of Done |
 |---|---|
