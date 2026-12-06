@@ -14,7 +14,7 @@ pytestmark = pytest.mark.unit
 
 STRESS = H.ROOT / "tests" / "dataset" / "stress_set.csv"
 FOLLOW = H.ROOT / "tests" / "dataset" / "followup_set.csv"
-FINAL = H.ROOT / "docs" / "eval" / "Eval_Set_2.csv"
+FINAL = H.ROOT / "docs" / "eval" / "eval-set-v2.csv"
 VARIANTS = {"hedging", "grammar_error", "missing_word", "wrong_verb", "no_turkish_chars", "adversarial"}
 
 
