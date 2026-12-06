@@ -113,6 +113,20 @@ Clarification on the test set AMBIG-8 (CHUNKY-227, US-12; D8 criterion 5, answer
 
 US-12 is not met on the test cases. Causes, from reading the answers: the articles of ACL-02 were not retrieved, so the reply was the decline sentence in every repeat; the model asked where the case has a usual value (ACL-08); a table left out values (ACL-06); after the reply on ACL-03 the paragraphs of KTK Art. 31 were counted wrongly (75,000 TL without the 30-day licence withdrawal, then 1,000 TL); the action changed between repeats at temperature 0; one call hit the 60 s limit. On the development set of [E6](E6-clarifying-question.md) the same prompt reached ask recall 1.00 and precision 0.92, so the development result does not carry over to new cases. The prompt is not changed on these test cases.
 
+Fine amounts (TC-02-3, CHUNKY-180, US-02 AC3: the fine is stated as written in the Law). The penalty questions named in TC-02-3 (S14, S23, S24, S25, S28) were chosen from D2 v1, and four of them are in the development set, so the in-scope penalty questions of the final set were used instead: the 7 questions tagged "What happens/Penalty" whose answer key gives a fine. Each amount in the answer of this run was compared by hand with the text of the Law (version 2026-07-31).
+
+| Question | Fine in the Law | Fine in the answer | Match |
+|---|---|---|---|
+| S26 (phone, third time) | KTK Art. 73: 5,000 / 10,000 / 20,000 TL, 30 days from the third time | 20,000 TL and 30 days; 5,000 and 10,000 TL for the first and second | yes |
+| S27 (expired inspection) | KTK Art. 34: 235 TL when the vehicle is caught; 488 TL only if it is driven again after the permit to reach the inspection | 488 TL | **no** (the later rule applied) |
+| S29 (no licence, father's car) | KTK Art. 36: 40,000 TL to the driver, 40,000 TL to the keeper through the plate | 40,000 TL and 40,000 TL | yes |
+| N16 (refusing the breath test) | KTK Art. 48: 150,000 TL, licence withdrawn for 5 years | 150,000 TL; gives both 2 years (KTY Art. 97) and 5 years (KTK Art. 48) without saying that the Law prevails | yes (amount); the period is left open |
+| N17 (wheelie on a motorcycle) | KTK Art. 66: 46,000 TL, licence and vehicle 60 days | 46,000 TL, 60 days and 60 days | yes |
+| N18 (no compulsory insurance) | KTK Art. 91: "1 800 000 lira", an old-lira amount; the key says no amount should be given | "1 800 000 TL" | **no** (old lira given as TL) |
+| N22 (leaving the scene, injury) | KTK Art. 81: 46,000 TL | 46,000 TL; also names the "3 600 000" old-lira fine of the article's other provisions as TL | yes (amount asked); the second figure is wrong in its unit |
+
+**TC-02-3 fails: 5 of 7 amounts match the Law** (target: every amount). The two misses are the ones the cause table below lists as wrong rules or amounts (S27, N18): a later rule applied to the first case, and an old-lira amount shown as Turkish lira.
+
 Incorrect in-scope answers by cause (from the judge's reasons, read one by one; the person's verdicts of TC-02-6 below agree on S24, S22, N09 and N12 and not on S06, S12, S17 and N17):
 
 | Cause | Questions | Example |
