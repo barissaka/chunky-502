@@ -1,6 +1,6 @@
 # Story Requirements for Epic 02 · Safe behaviour
 
-<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
+<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-12-06. Jira is the source of truth for this backlog;
      this file is a snapshot for the sprint deliverable and is regenerated before each sprint review.
      Test cases updated on 2026-12-01 from docs/testing/test-cases-v2.md: each has a type (Unit, Integration, Dataset, Manual),
      a measurable pass rule and its status from the 1 Dec run on main (Pass, Fails (xfail), Pending, To run).
@@ -8,7 +8,7 @@
 
 | Epic | Safe behaviour |
 |---|---|
-| Summary | The assistant declines outside its documents, explains failures in plain language, and keeps personal data private. Done when: US-06 to US-08 are done and 10 of 10 out-of-scope questions are declined in D10. |
+| Summary | The assistant declines outside its documents, explains failures in plain language, and keeps personal data private. Done when: US-06 to US-08 and US-13 are done and 10 of 10 out-of-scope questions are declined in D10. |
 | Document Owner |  |
 | Release Target (Sprint) |  |
 | Status | To Do |
@@ -18,9 +18,9 @@
 
 | # | User story title | User story description | Priority | Points | Owner | Sprint | Status | Jira |
 |---|---|---|---|---|---|---|---|---|
-| S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3 | To Do | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
-| S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | To Do | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
-| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3 | To Do | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
+| S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3, Sprint 4 | In Progress | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
+| S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | Done | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
+| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3 | Done | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
 | S4 | US-13 View the interaction log | As an operator at the EGM information technologies unit, I want to view the log of the assistant's interactions, so that I can see which questions users ask and how the assistant answered them. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-222](https://chunky-502.atlassian.net/browse/CHUNKY-222) |
 
 ## S1 · US-06 Decline when the assistant does not know
@@ -34,14 +34,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Design and implement out-of-scope detection with the Turkish decline statement | Barış SAKA |  | To Do | [CHUNKY-181](https://chunky-502.atlassian.net/browse/CHUNKY-181) |
-| Implement the individual-case rule | Barış SAKA |  | To Do | [CHUNKY-182](https://chunky-502.atlassian.net/browse/CHUNKY-182) |
+| Design and implement out-of-scope detection with the Turkish decline statement | Barış SAKA |  | Done | [CHUNKY-181](https://chunky-502.atlassian.net/browse/CHUNKY-181) |
+| Implement the individual-case rule | Barış SAKA |  | Done | [CHUNKY-182](https://chunky-502.atlassian.net/browse/CHUNKY-182) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-30 Test 10 out-of-scope and 5 individual-case questions | Barış SAKA | 3 | To Do | [CHUNKY-183](https://chunky-502.atlassian.net/browse/CHUNKY-183) |
+| EN-30 Test 10 out-of-scope and 5 individual-case questions | Barış SAKA | 3 | Done | [CHUNKY-183](https://chunky-502.atlassian.net/browse/CHUNKY-183) |
 
 **Test cases**
 
@@ -64,14 +64,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| List failure cases and write the Turkish message for each | Zehranur KUTLUYER |  | To Do | [CHUNKY-184](https://chunky-502.atlassian.net/browse/CHUNKY-184) |
-| Implement the error handling, delay notice (60 s) and retry button; keep the typed question | Zehranur KUTLUYER |  | To Do | [CHUNKY-185](https://chunky-502.atlassian.net/browse/CHUNKY-185) |
+| List failure cases and write the Turkish message for each | Zehranur KUTLUYER |  | Done | [CHUNKY-184](https://chunky-502.atlassian.net/browse/CHUNKY-184) |
+| Implement the error handling, delay notice (60 s) and retry button; keep the typed question | Zehranur KUTLUYER |  | Done | [CHUNKY-185](https://chunky-502.atlassian.net/browse/CHUNKY-185) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-31 Simulate each failure | Zehranur KUTLUYER | 3 | To Do | [CHUNKY-186](https://chunky-502.atlassian.net/browse/CHUNKY-186) |
+| EN-31 Simulate each failure | Zehranur KUTLUYER | 3 | Done | [CHUNKY-186](https://chunky-502.atlassian.net/browse/CHUNKY-186) |
 
 **Test cases**
 
@@ -96,21 +96,21 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Decide what logs may contain and keep the history in the open session only | Ekin Deniz Öztürk |  | To Do | [CHUNKY-187](https://chunky-502.atlassian.net/browse/CHUNKY-187) |
-| Mask personal data before it is logged | Ekin Deniz Öztürk |  | To Do | [CHUNKY-188](https://chunky-502.atlassian.net/browse/CHUNKY-188) |
+| Decide what logs may contain and keep the history in the open session only | Ekin Deniz Öztürk |  | Done | [CHUNKY-187](https://chunky-502.atlassian.net/browse/CHUNKY-187) |
+| Mask personal data before it is logged | Ekin Deniz Öztürk |  | Done | [CHUNKY-188](https://chunky-502.atlassian.net/browse/CHUNKY-188) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-32 Add the privacy notice and review logs and API calls | Ekin Deniz Öztürk | 3 | To Do | [CHUNKY-189](https://chunky-502.atlassian.net/browse/CHUNKY-189) |
+| EN-32 Add the privacy notice and review logs and API calls | Ekin Deniz Öztürk | 3 | Done | [CHUNKY-189](https://chunky-502.atlassian.net/browse/CHUNKY-189) |
 
 **Test cases**
 
 | ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
 |---|---|---|---|---|---|
 | TC-08-1 | No personal data asked | Dataset | Search the answers of three runs with `chunky.privacy.asks_for_personal_data`, then read every flagged sentence: E9 (PD-DEV-46 with its 6 invite questions such as "Plakama kaç ceza var?", and the US-06 development sets; 246 answers), the final set of E12 (40 answers) and AMBIG-8 (24 runs of 8 cases, with the clarifying questions). FOLLOW-10 is checked the same way when it is run with US-03 (Sprint 4); it is not needed for this case. | 0 requests | **Pass**: 0 requests in 310 answers (E9: 2 flags read, both asked which plate violation was meant; E12: 0 flags; AMBIG-8: 0 flags; scanned 06/12/2026) · `notebooks/15_personal_data_experiment.ipynb` (E9); `asks_for_personal_data` on `2026-12-05_E10_final_results.jsonl` and `2026-12-05_ambig8_clarify.jsonl` |
-| TC-08-2 | No login | Manual | Open the web address in a new private window. | The question box opens with no account or login (screenshot) | To run |
+| TC-08-2 | No login | Manual | Open the web address in a new private window. | The question box opens with no account or login (screenshot) | Pass. Manual (EN-32, 02/12/2026): the chat page opens with the question box and no account or login (`docs/testing/privacy-review-EN-32.md`, section 3) |
 | TC-08-3 | Nothing linked to the user after closing | Integration + Manual | Ask, close, reopen in a new private window; inspect server memory and logs. | Empty chat; no stored record has a session or user id | Pass. Integration (6 Dec 2026): a chat with a plate number sends only the masked question with no session or user id, a reopened page is empty, no file is written. Manual check and code review: Pass (`docs/testing/privacy-review-EN-32.md`, 02/12/2026) · `test_ui_privacy.py::test_closing_the_page_keeps_nothing_linked_to_the_user` |
 | TC-08-4 | Personal data not stored | Unit + Integration + Dataset | Unit: `mask_pii` on sentences with an ID or plate number (two plate forms, dashes, lower case) and legal sentences (article numbers, km/s, TL, dates, licence classes); scope: ID and plate numbers only (C-12, AD-10). Integration: `answer()` with the search and the model call replaced; the messages sent to Vertex AI, the search query and the returned question are checked. Dataset: PD-TEST-30. | Unit: all masked, 0 legal sentences changed. Integration: no raw ID or plate number in the request to the model. Dataset: 15 of 15 masked, 15 of 15 ordinary questions unchanged | Unit and integration: Pass (CHUNKY-188). Dataset (E9, held out): **13 of 15 masked, 10 of 15 ordinary questions unchanged** ("50 ile 70", "20 bin 500" read as plates) → finding · `test_pending_features.py::test_mask_pii_*`, `test_privacy.py::test_model_request_has_no_personal_data` |
 | TC-08-5 | Privacy notice | Unit + Manual | Unit: the `privacy_notice` key exists in `texts.T` and is used in `app.py`. Page: open it and read under the heading. | Shown under the heading on every load | Pass (CHUNKY-189, Ekin Deniz Öztürk) · `test_ui_texts.py::test_every_key_used_in_app_exists` |
