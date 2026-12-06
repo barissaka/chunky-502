@@ -47,7 +47,7 @@
 |---|---|---|---|---|---|
 | TC-09-1 | Question box and answer area | Integration | Open the page. | A question box with the Turkish placeholder and an empty answer area | Pass · `test_ui_api_mode.py` |
 | TC-09-2 | Everything in Turkish | Unit | Every text key the page uses exists in `texts.py`, is not empty, and buttons, placeholder and error messages are Turkish. | 100 % of keys | Pass · `test_ui_texts.py` |
-| TC-09-3 | Mistakes and fine-revaluation notice on every page (Major Activities rows 31–32; criterion to add in Jira) | Unit + Manual | Unit: `T["ai_notice"]` says the assistant can make mistakes ("hata yapabilir") and that fines are revalued every year ("yeniden değerleme"), and `app.py` draws it under the question box. Manual: open the page, ask one question, look under the question box. | Unit passes; the notice is shown before and after an answer | Unit: Pass · `test_ui_texts.py`. Manual: Pass (screenshots `docs/images/ui-answer-sprint3_1.png`, `_2.png`, 29 Nov) |
+| TC-09-3 | Mistakes and fine-revaluation notice on every page (additional check, not an acceptance criterion; Major Activities rows 31–32) | Unit + Manual | Unit: `T["ai_notice"]` says the assistant can make mistakes ("hata yapabilir") and that fines are revalued every year ("yeniden değerleme"), and `app.py` draws it under the question box. Manual: open the page, ask one question, look under the question box. | Unit passes; the notice is shown before and after an answer | Unit: Pass · `test_ui_texts.py`. Manual: Pass (screenshots `docs/images/ui-answer-sprint3_1.png`, `_2.png`, 29 Nov) |
 
 ## S2 · US-11 Read the full answer within one minute
 

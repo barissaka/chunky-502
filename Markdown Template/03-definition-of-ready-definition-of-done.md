@@ -45,7 +45,7 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 | Column | Definition of Ready |
 |---|---|
 | Design and development (6.4.6 System analysis) | The go/no-go decision for the beta (M6) is recorded; the beta scope and the list of known problems from the alpha are written. |
-| Verification and validation (6.4.11 Verification) | The question set for the formal run is frozen (40 questions, 5 penalty questions, 5 individual-case questions); the 8 ambiguous questions with their scripted replies are listed for US-12; the settings of the run are fixed; the run is planned at least 3 days before M7. |
+| Verification and validation (6.4.11 Verification) | The question set for the formal run is frozen (40 questions, 7 penalty questions, 5 individual-case questions); the 8 ambiguous questions with their scripted replies are listed for US-12; the settings of the run are fixed; the run is planned at least 3 days before M7. |
 | Deployment (6.4.12 Transition) | 	The team laptop that runs the beta (with the local embedding model) is set up and tested and reaches the hosted LLM on Google Cloud; the test sessions with the 10 pilot participants are planned; personal data masking is in place before logging (C-12). |
 | Inception (6.4.2 Stakeholder needs and requirements definition) | US-02, US-06, US-07, US-08, US-11 and US-12  have acceptance criteria, test cases and points; the dependencies between them are written. |
 
