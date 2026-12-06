@@ -54,4 +54,4 @@ Drivers and driving-licence candidates in Türkiye ask a question about traffic 
 | Decision-log entry | An entry of the team's decision log, cited in the experiment cards with numbers from D26 upward (for example D30, D35); these are not deliverables, which are numbered D1–D14 |
 | Recall@k | Share of in-scope questions for which at least one supporting article is among the k retrieved chunks |
 | Article recall@k | Share of all supporting articles of the answer key that are among the k retrieved chunks |
-| Query guard | Rule-based checks before retrieval for prompt injection and requests for advice on an individual case (C-13) |
+| Query guard | Rule-based check before retrieval for prompt injection (C-13); a request for advice on an individual case is answered with what the texts say, with no advice (C-11) |
