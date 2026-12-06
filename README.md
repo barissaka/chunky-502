@@ -12,7 +12,7 @@ Team: see [Team Members](Markdown%20Template/02-team-members.md). Project docume
 |---|---|---|
 | Sprint 1 | until 27 Oct 2026 | project canvas, user stories, system design v1 |
 | Sprint 2 | 28 Oct – 18 Nov | baseline retrieval, evaluation set, first experiment |
-| Sprint 3 | 18 Nov – 9 Dec | full pipeline, beats the baseline |
+| Sprint 3 | 18 Nov – 9 Dec | full pipeline and beta; better retrieval, citations and speed than the baseline, Objective 2 not met (E12) |
 | Sprint 4 | 9 – 30 Dec | final product and demo |
 
 Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Running the baseline](#running-the-baseline-sprint-2)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).

@@ -14,7 +14,7 @@ The project has four sprints.
 |---|---|---|---|---|---|
 | Sprint 1 · Discovery | 14/10/2026 | 28/10/2026 | 27/10/2026 | — | 28/10/2026: charter and user stories |
 | Sprint 2 · Baseline | 28/10/2026 | 18/11/2026 | 14/11/2026 | 15/11/2026 – 18/11/2026 | 18/11/2026: demo, reviews and rebuttals |
-| Sprint 3 · Pipeline | 18/11/2026 | 09/12/2026 | 05/12/2026 | 06/12/2026 – 09/12/2026 | 09/12/2026: demo, reviews and rebuttals |
+| Sprint 3 · Pipeline | 18/11/2026 | 09/12/2026 | 06/12/2026, evening (moved from 05/12/2026) | 06/12/2026 – 09/12/2026 | 09/12/2026: demo, reviews and rebuttals |
 | Sprint 4 · Product | 09/12/2026 | 30/12/2026 | 30/12/2026 | 30/12/2026 (live) | 30/12/2026: final product demo |
 
 ## Release stages

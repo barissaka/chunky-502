@@ -30,6 +30,7 @@ Deliverables of Sprint 3
 
 **What we achieved:**
 
+- **Sprint goal partly met:** the pipeline and the beta, user interface included, run end to end and every experiment is tracked in W&B; retrieval, citations and speed improve on the Sprint 2 baseline (E1), but the answers do not (development set of E12: 0.40 correct against 0.50 for E1).
 - **The beta runs end to end** on the team laptop: Streamlit chat page in Turkish, bge-m3 hybrid retrieval with one-hop reference expansion, gpt-oss-120b on Google Cloud Vertex AI with the prompt `answer_v5`, a 60 s time limit with Turkish error messages and "Tekrar dene", masking of ID and plate numbers, a fixed decline sentence for questions outside the six texts, a clarifying question with option buttons when a detail is missing, and the cited articles under each answer, each opening to its quoted provision. Settings in `config/rag.yaml`; how to run it in the [README](../../README.md).
 - **Every experiment is tracked** in the public W&B project [`chunky-502/chunky-rag`](https://forge.coreweave.com/wandb/chunky-502/chunky-rag), including the Sprint 2 baselines, logged from their result files:
   - Retrieval: a reranker ([E4](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/12-experiment-cards/E4-reranker.md)) was not adopted; reference expansion ([E5](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/12-experiment-cards/E5-reference-expansion.md)) raised citation recall from 0.70 to 0.79 on the development set and was adopted.

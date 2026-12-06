@@ -38,7 +38,7 @@ The red line shows the story points still open in Sprint 3. The grey line shows 
 - **23/11, tasks added (+9, to 82):** EN-37 (test cases and unit and integration tests), EN-38 (test US-01) and EN-39 (test US-09), 3 points each. The line peaks at 82 and falls to about 74 when the first items were closed.
 - **Total growth:** The commitment grew by 42 points, from 40 to 82. Jira shows this as "Your sprint commitment has increased by 42 story points". The guideline does not move when scope is added, so the line stays above it.
 - **Work done:** From 30/11 the line goes down in steps as items are moved to Done. 54 of the 82 points are Done (66%): US-07 and US-11, EN-10, EN-11, EN-16, and EN-29 to EN-39.
-- **Not done on 06/12/2026:** 28 points are open: US-02 (5), US-06 (5), US-08 (5) and US-12 (13). They did not pass their tests and move to Sprint 4. The work done on them in Sprint 3 stays recorded in the review page and under their sub-tasks and tasks. US-08 was reopened on 06/12 after the chart was taken
+- **Not done on 06/12/2026:** 28 points are open: US-02 (5), US-06 (5), US-08 (5) and US-12 (13). They did not pass their tests and move to Sprint 4. The work done on them in Sprint 3 stays recorded in the review page and under their sub-tasks and tasks. US-08 was reopened on 06/12 after the chart was taken.
 -  **US-01 is not on this chart:** it is a Sprint 2 story (8 points). Its test in Sprint 3 is EN-38 (3 points, Done); it failed TC-01-2 and US-01 moves to Sprint 4.
 
 

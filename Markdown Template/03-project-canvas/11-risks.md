@@ -220,7 +220,7 @@ Probability values without a pilot measurement are team estimates and are revise
 | **Probability (basis)** | 3: the RAG pipeline was not run on out-of-scope questions in Sprint 2; the long-context baseline declined 0 of the 10 out-of-scope development questions (K01–K10) by the team's rule: every answer stated that the topic is not covered and then added related provisions (E3); the query guard and the scope gate return a fixed reply without calling the language model, so they do not depend on how the model words a refusal |
 | **Impact (basis)** | 4: Objective 4 requires the assistant to decline all 10 out-of-scope questions |
 | **Score** | 12 (High) |
-| **Trigger** | The beta answers 1 or more of the 10 out-of-scope questions in the D8 run, uploaded by 05/12/2026 |
+| **Trigger** | The beta answers 1 or more of the 10 out-of-scope questions in the D8 run, uploaded by 06/12/2026 |
 | **Contingency plan (B plan)** | Degrade gracefully: below a retrieval-similarity threshold the assistant shows only the retrieved articles with no generated answer, and questions asking about the outcome of the user's own case receive a fixed refusal text |
 | **Owner** | Barış Saka, Data Scientist |
 | **Schedule effect** | About 1 week, inside Sprint 4 |
@@ -254,7 +254,7 @@ Probability values without a pilot measurement are team estimates and are revise
 | **Probability (basis)** | 3: in the Sprint 2 runs the judge's reasons name the specific omissions and wrong rules behind each failed answer (E1, E3), but no check has compared its scores with the answer key; 4 of the 5 RAG passes were exactly at the 0.7 threshold (comparison document), so a small scoring error changes the pass count; legal answers often differ from the key only in a condition or an amount |
 | **Impact (basis)** | 4: Objective 2 is measured with these scores |
 | **Score** | 12 (High) |
-| **Trigger** | More than 6 of the 30 in-scope answers of the D8 run, uploaded by 05/12/2026, have a judge score of exactly 0.7, the pass threshold (reported in D8) |
+| **Trigger** | More than 6 of the 30 in-scope answers of the D8 run, uploaded by 06/12/2026, have a judge score of exactly 0.7, the pass threshold (reported in D8) |
 | **Contingency plan (B plan)** | Hand over to a human: the Business Analyst / Domain Expert scores the answers at the threshold by hand against the answer key before M7 (an exception to D35), and D8 states which answers were scored by hand |
 | **Owner** | Ekin Deniz Öztürk, Business Analyst / Domain Expert |
 | **Schedule effect** | About 2 days, inside Sprint 3 |
