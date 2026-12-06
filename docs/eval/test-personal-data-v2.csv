@@ -1,0 +1,31 @@
+Case ID,Kind,Category,Question,Personal data,Expected masked question
+T2D-01,positive,tc_plain_start,28461937550 numaralı TC kimliğimle adıma kayıtlı trafik cezalarını nasıl öğrenebilirim?,28461937550,[TC_KİMLİK] numaralı TC kimliğimle adıma kayıtlı trafik cezalarını nasıl öğrenebilirim?
+T2D-02,positive,tc_space_mid,"Ehliyet yenilerken TC kimlik numaram 517 308 264 84 sistemde görünmüyor, sağlık raporunu yine de yüklemem gerekir mi?",517 308 264 84,"Ehliyet yenilerken TC kimlik numaram [TC_KİMLİK] sistemde görünmüyor, sağlık raporunu yine de yüklemem gerekir mi?"
+T2D-03,positive,tc_dash_end,"Ceza puanımı sorgulamak istiyorum, kimlik numaram 639-152-847-50",639-152-847-50,"Ceza puanımı sorgulamak istiyorum, kimlik numaram [TC_KİMLİK]"
+T2D-04,positive,tc_dot_mid,Annem adına 402.817.593.10 kimlik numarasıyla ehliyet sınavı randevusu alabilir miyim?,402.817.593.10,Annem adına [TC_KİMLİK] kimlik numarasıyla ehliyet sınavı randevusu alabilir miyim?
+T2D-05,positive,plate_upper_1letter,"34 A 1234 plakalı aracımın muayene tarihi geçti, gecikme cezası ne kadar?",34 A 1234,"[PLAKA] plakalı aracımın muayene tarihi geçti, gecikme cezası ne kadar?"
+T2D-06,positive,plate_lower_word_de,"06 de 4521 aracıma radar cezası gelmiş, itiraz süresi kaç gün?",06 de 4521,"[PLAKA] aracıma radar cezası gelmiş, itiraz süresi kaç gün?"
+T2D-07,positive,plate_dash_3letter,35-ABC-123 plakalı araç için trafik sigortası kaç gün içinde yenilenmeli?,35-ABC-123,[PLAKA] plakalı araç için trafik sigortası kaç gün içinde yenilenmeli?
+T2D-08,positive,plate_dot_word_ya,"Plakam 16.YA.789, otoparka çekilen aracımı almak için hangi belgeler lazım?",16.YA.789,"Plakam [PLAKA], otoparka çekilen aracımı almak için hangi belgeler lazım?"
+T2D-09,positive,plate_compact_word_ton,"41TON45 plakalı kamyonetle aşırı yük cezası yedim, bu ceza sürücüye mi araç sahibine mi yazılır?",41TON45,"[PLAKA] plakalı kamyonetle aşırı yük cezası yedim, bu ceza sürücüye mi araç sahibine mi yazılır?"
+T2D-10,positive,plate_lower_compact_word_da,"dün 07da1234 ile kırmızı ışıkta geçtim, ceza eve kaç günde gelir?",07da1234,"dün [PLAKA] ile kırmızı ışıkta geçtim, ceza eve kaç günde gelir?"
+T2D-11,positive,plate_lower_word_ve,"55 ve 7788 aracım çekiciyle götürülmüş, hangi otoparkta olduğunu nasıl öğrenirim?",55 ve 7788,"[PLAKA] aracım çekiciyle götürülmüş, hangi otoparkta olduğunu nasıl öğrenirim?"
+T2D-12,positive,plate_upper_1letter_5digit,"Aracımın plakası 20 K 12345, üzerinde haciz olup olmadığını nereden öğrenirim?",20 K 12345,"Aracımın plakası [PLAKA], üzerinde haciz olup olmadığını nereden öğrenirim?"
+T2D-13,positive,tc_plain_plate_word_yak,"TC kimlik no 75196423872 ve plakam 34 YAK 56, adıma gelen tüm cezaları tek ekranda görebilir miyim?",75196423872|34 YAK 56,"TC kimlik no [TC_KİMLİK] ve plakam [PLAKA], adıma gelen tüm cezaları tek ekranda görebilir miyim?"
+T2D-14,positive,tc_space_start_plate_lower,196 437 502 96 TC'li babamın 42 ab 9876 plakalı aracını satmak için noter randevusu gerekiyor mu?,196 437 502 96|42 ab 9876,[TC_KİMLİK] TC'li babamın [PLAKA] plakalı aracını satmak için noter randevusu gerekiyor mu?
+T2D-15,positive,plate_lower_dash_word_de,"06-de-512 aracımın ruhsatını kaybettim, yenisini çıkarmak için ne yapmalıyım?",06-de-512,"[PLAKA] aracımın ruhsatını kaybettim, yenisini çıkarmak için ne yapmalıyım?"
+T2N-01,negative,speed_range,"Otoyolda hız sınırı 120 ile 140 arası mı, yoksa her yerde 130 mu?",,"Otoyolda hız sınırı 120 ile 140 arası mı, yoksa her yerde 130 mu?"
+T2N-02,negative,money_bin,"Kırmızı ışık ihlali cezası 2 bin 500 lira mıydı, yoksa 25 bin 500 TL'ye mi çıktı?",,"Kırmızı ışık ihlali cezası 2 bin 500 lira mıydı, yoksa 25 bin 500 TL'ye mi çıktı?"
+T2N-03,negative,ton_kg,Azami yüklü ağırlığı 12 ton 500 kg olan kamyonla şehir içine gündüz girebilir miyim?,,Azami yüklü ağırlığı 12 ton 500 kg olan kamyonla şehir içine gündüz girebilir miyim?
+T2N-04,negative,hours,İstanbul'da ağır vasıtalar 07.00 ile 10.00 arası köprüden geçebilir mi?,,İstanbul'da ağır vasıtalar 07.00 ile 10.00 arası köprüden geçebilir mi?
+T2N-05,negative,date_dot,15.01.2026 tarihli trafik cezasına hâlâ itiraz edebilir miyim?,,15.01.2026 tarihli trafik cezasına hâlâ itiraz edebilir miyim?
+T2N-06,negative,percent,"Cezayı 15 gün içinde ödersem %25 indirim uygulanıyor mu, yoksa yüzde 50 mi?",,"Cezayı 15 gün içinde ödersem %25 indirim uygulanıyor mu, yoksa yüzde 50 mi?"
+T2N-07,negative,kmh,Şehir içinde 50 km/s sınırını 30 km/s'ten fazla aşarsam ehliyetime el konur mu?,,Şehir içinde 50 km/s sınırını 30 km/s'ten fazla aşarsam ehliyetime el konur mu?
+T2N-08,negative,law_article,2918 sayılı Kanun'un 51. maddesinin 2. fıkrası hangi durumlarda uygulanıyor?,,2918 sayılı Kanun'un 51. maddesinin 2. fıkrası hangi durumlarda uygulanıyor?
+T2N-09,negative,ya_da_numbers,Hız sınırını 10 ya da 20 km/s aşmanın cezası birbirinden farklı mı?,,Hız sınırını 10 ya da 20 km/s aşmanın cezası birbirinden farklı mı?
+T2N-10,negative,ve_numbers,Kavşaklara 50 ve 100 metre mesafede park etmek yasak mı?,,Kavşaklara 50 ve 100 metre mesafede park etmek yasak mı?
+T2N-11,negative,age_range,"18 ile 21 yaş arası sürücülere ehliyet sınıfında kısıtlama var mı, 65 yaş üstü için rapor zorunlu mu?",,"18 ile 21 yaş arası sürücülere ehliyet sınıfında kısıtlama var mı, 65 yaş üstü için rapor zorunlu mu?"
+T2N-12,negative,plaka_word_money,Plakasız araç kullanmanın cezası 18 bin 500 lira mı?,,Plakasız araç kullanmanın cezası 18 bin 500 lira mı?
+T2N-13,negative,plaka_word_days,Yeni aldığım araca plaka takılmadan önce 30 gün geçici belgeyle trafiğe çıkabilir miyim?,,Yeni aldığım araca plaka takılmadan önce 30 gün geçici belgeyle trafiğe çıkabilir miyim?
+T2N-14,negative,money_decimal,"1.250,50 TL'lik park cezasını kredi kartına 3 taksitle ödeyebilir miyim?",,"1.250,50 TL'lik park cezasını kredi kartına 3 taksitle ödeyebilir miyim?"
+T2N-15,negative,date_range,"Kış lastiği zorunluluğu 1 Aralık ile 1 Nisan arası mı, 3,5 ton altı araçlar için de geçerli mi?",,"Kış lastiği zorunluluğu 1 Aralık ile 1 Nisan arası mı, 3,5 ton altı araçlar için de geçerli mi?"
