@@ -26,7 +26,7 @@ Deliverables of Sprint 3
 
 **Goal:** The whole pipeline, user interface included, runs end to end and improves on the Sprint 2 baseline, with every experiment tracked.
 
-**Submitted Commit:** 93239721ef9ec84f2c460b47f7d852327a3af857
+**Submitted Commit:** 868c03635b242f643d35619dd2d2f652453de19c
 
 **What we achieved:**
 
