@@ -231,7 +231,8 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 | `ambiguous_set.csv`, AMBIG-8 v1.1 (8 cases with scripted replies) | Test, clarification (TC-12-1 to TC-12-5) | CHUNKY-227; reported in D8 ([E12](12-experiment-cards/E12-mvp-validation.md)) |
 | K01–K10 and the US-06 development sets | Development, decline | E6, E9, E10 |
 | `dev-personal-data-v1.csv` (46) and `test-personal-data-v1.csv` (30) | Development and test, masking | E9 |
-| `followup_set.csv` (FOLLOW-10) and `stress_set.csv` (STRESS-60) | Drafts for follow-up questions and robustness | Not used yet |
+| `stress_set.csv` (STRESS-60: DEV-10 rewritten 6 ways, 60 variants) | Test, robustness to wording and prompt injection (TC-01-2) | Used in TC-01-2 (notebook 18, 6 Dec 2026) |
+| `followup_set.csv` (FOLLOW-10: 10 two-turn chats on DEV-10) | Test, follow-up questions (TC-03-1) | Not used yet |
 
 | Measure | How it is computed | Charter link |
 |---|---|---|
