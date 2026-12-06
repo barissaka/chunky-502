@@ -115,7 +115,7 @@ Add rows as needed. Rows with a score of 10 or more also need a detail block (ne
 | R-04 | Infrastructure | The $5 Anthropic API credit runs out before the long-context baseline (D5) and its judge calls are complete. Closed on 14/11/2026: D5 was completed within the credit | Sprint 2; development | 1 | 3 | 3 | Business Analyst / Domain Expert (Ekin Deniz Öztürk) | C-04, C-15; Dependencies row 11 |
 | R-05 | Data | An amendment changes an article used in the answer key between 26/10/2026 and 30/12/2026 | Sprints 1–4; development. After deployment the same event makes answers outdated and triggers maintenance | 3 | 3 | 9 | Data Scientist (Barış Saka) | A-04, C-02 |
 | R-06 | People / process | The terms of use of a chosen forum prohibit collecting or storing its content, and its questions must be dropped | Sprint 1; development | 2 | 2 | 4 | Business Analyst (Ekin Deniz Öztürk) | A-05 |
-| R-07 | Model | The assistant answers an out-of-scope question or gives advice on an individual case instead of declining | Sprints 3–4; development and after deployment | 3 | 4 | 12 | Data Scientist (Barış Saka) | C-01, C-05, C-11, C-13 |
+| R-07 | Model | The assistant answers an out-of-scope question instead of declining, or gives advice on an individual case instead of stating only what the texts say | Sprints 3–4; development and after deployment | 3 | 4 | 12 | Data Scientist (Barış Saka) | C-01, C-05, C-11, C-13 |
 | R-08 | Infrastructure | Spending on hosted model calls (Google Cloud) reaches $200 before 30/12/2026 | Sprints 2–4; development | 1 | 4 | 4 | Data Scientist (Özge Çalışkan) | C-06, C-08; Dependencies row 4 |
 | R-09 | People / process | A team member cannot work on the project for more than 2 consecutive weeks | Sprints 1–4; development | 2 | 2 | 4 | Product Owner (Zehranur Aymaz Kutluyer) | C-10 |
 | R-10 | Data | A user types a national ID number or a licence plate into a question and it is written to a log or sent to the model unmasked | Sprints 3–4; development and after deployment | 2 | 3 | 6 | Data Scientist (Özge Çalışkan) | C-12 |
@@ -208,15 +208,15 @@ Probability values without a pilot measurement are team estimates and are revise
 | **Owner** | Ekin Deniz Öztürk, Business Analyst / Domain Expert |
 | **Schedule effect** | None; the result is reported on fewer participants |
 
-### Risk R-07: the assistant answers what it should decline
+### Risk R-07: the assistant answers what it should decline, or gives advice
 
 | Field | Content |
 |---|---|
-| **Risk (event)** | The assistant answers an out-of-scope question or gives advice on an individual case instead of declining |
+| **Risk (event)** | The assistant answers an out-of-scope question instead of declining, or gives advice on an individual case instead of stating only what the texts say |
 | **Linked to** | C-01, C-05, C-11, C-13 |
 | **Cause** | Language models tend to produce an answer when a retrieved article looks related; questions about contesting a penalty are close in wording to in-scope questions about the procedure |
 | **When / where** | Sprints 3–4; during development and after deployment |
-| **Mitigation** | What real products do, as no amount of testing removes the risk: a permanent notice on the chat page that the assistant can make mistakes and gives no advice on an individual case (Major Activities row 32); a maintenance process after deployment in which the EGM information technologies unit reviews the anonymised interaction log (rows 17 and 27); the out-of-scope handling that declines questions outside the document set and requests for advice on an individual case (row 9); and a rule-based query guard with a scope gate on the retrieval score before any answer is generated (row 30) |
+| **Mitigation** | What real products do, as no amount of testing removes the risk: a permanent notice on the chat page that the assistant can make mistakes and gives no advice on an individual case (Major Activities row 32); a maintenance process after deployment in which the EGM information technologies unit reviews the anonymised interaction log (rows 17 and 27); the out-of-scope handling that declines questions outside the document set and answers a request for advice on an individual case with what the texts say, with no advice and the fixed advice notice (row 9); and a rule-based query guard with a scope gate on the retrieval score before any answer is generated (row 30) |
 | **Probability (basis)** | 3: the RAG pipeline was not run on out-of-scope questions in Sprint 2; the long-context baseline declined 0 of the 10 out-of-scope development questions (K01–K10) by the team's rule: every answer stated that the topic is not covered and then added related provisions (E3); the query guard and the scope gate return a fixed reply without calling the language model, so they do not depend on how the model words a refusal |
 | **Impact (basis)** | 4: Objective 4 requires the assistant to decline all 10 out-of-scope questions |
 | **Score** | 12 (High) |
