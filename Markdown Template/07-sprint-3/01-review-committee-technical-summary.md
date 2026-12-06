@@ -116,7 +116,7 @@ On the 20 development questions, next to the baselines (not counted in any objec
 
 <!-- From Sprint 3 on. Add one row for each user story you have built. The tests themselves are in the story requirements. -->
 
-The test cases and their results are in [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md); the numbers below follow the story requirements.
+The test cases and their results are in [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md); the numbers below follow the story requirements. The unit and integration tests run with GitHub Actions on every pull request to `main` and on every push to it (`pytest -m "not live"`, `.github/workflows/tests.yml`); the tests that need bge-m3 and Vertex AI (`live`) run on a team laptop with `pytest --live`.
 
 | Story | Result | Note |
 |---|---|---|
