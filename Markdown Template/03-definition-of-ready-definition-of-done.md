@@ -52,7 +52,8 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 | Column | Definition of Done |
 |---|---|
 | Design and development (6.4.10 Integration) | The beta runs with the embedding model on a team laptop and the LLM on Google Cloud and the pilot participants can use it in the test sessions (D9); the prompt, chunking and retrieval settings are recorded.; the question endpoint returns the answer and the interface page is connected to it. |
-| Verification and validation (6.4.11 Verification) | One formal run of all questions is scored once; the card reports correct answers and supported article references on the 30 in-scope questions, the penalty questions, the refusals and the response times, next to D5 and D6 (D8); 10 of 10 out-of-scope questions are declined; every answer is returned within 60 seconds; the share of correct clarifying questions on the 8 ambiguous questions is reported |
+| Verification and validation (6.4.11 Verification) | One formal run of all questions is scored once; the card reports correct answers and supported article references on the 30 in-scope questions, the penalty questions, the refusals and the response times, next to D5 and D6 (D8); 10 of 10 out-of-scope questions are declined; every answer is returned within 60 seconds; the ask precision and the ask recall of the clarifying question are reported on the 8 ambiguous questions (target at least 0.70 each) |
+| Verification and validation (6.4.11 Verification) | Every experiment run in the sprint has an experiment card in the experiment cards folder, and the card is listed in the index page. The card records the question tested, the settings and the parameter space, the data set used (development or test), the pass rule, the measured result, the decision made and one remaining uncertainty. The runs are tracked in W&B. |
 | Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-02, US-06, US-07, US-08, US-11 and US-12 are met and their test cases passed; a second member reviewed the work; the Product Owner accepted it. |
 | Re-evaluation (6.3.8 Quality assurance) | Actual hours are logged; the technical document and the ADRs are updated; the go/no-go material for the pilot is prepared. |
 
@@ -60,14 +61,15 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 
 | Column | Definition of Ready |
 |---|---|
-| Verification and validation (6.4.13 Validation) | The go/no-go decision for the pilot (M8, 14/12/2026) is recorded; 10 participants confirmed in writing; the survey and the 10 out-of-scope questions are ready. |
+| Verification and validation (6.4.13 Validation) | The go/no-go decision for the pilot (M8, 09/12/2026) is recorded; 10 participants confirmed in writing; the survey and the 10 out-of-scope questions are ready. |
 | Verification and validation (6.4.11 Verification) | The question set that the team has not seen is supplied by the Project Review Committee (check by 23/12/2026); the release candidate scope is fixed. |
-| Inception (6.4.2 Stakeholder needs and requirements definition) | US-03, US-04, US-05, US-10 and US-13 have acceptance criteria, test cases and points. |
+| Inception (6.4.2 Stakeholder needs and requirements definition) | US-01, US-02, US-03, US-04, US-05, US-06, US-10, US-12 and US-13 have acceptance criteria, test cases and points. For US-01 (a Sprint 2 story, tested in Sprint 3 through EN-38) and US-02, US-06 and US-12 (carried over from Sprint 3), the cause of each failed test case is written and a fix and a retest are planned. |
 
 | Column | Definition of Done |
 |---|---|
 | Verification and validation (6.4.13 Validation) | The pilot is run and the results are reported against the Objective 1, 3 and 4 targets, as counts out of the participants who took part (D10). |
 | Deployment (6.4.12 Transition) | 	The release candidate is installed on the team laptop with the hosted LLM on Google Cloud reachable and the live demo script returns a response without an error for every question (D11). |
 | Verification and validation (6.4.11 Verification) | The release candidate is evaluated on the unseen question set after the last change (D11). |
-| Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-03, US-04, US-05, US-10 and US-13 are met and their test cases passed; the Product Owner accepted them. |
+| Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-01, US-02, US-03, US-04, US-05, US-06, US-10, US-12 and US-13 are met and their test cases passed; the Product Owner accepted them. |
+| Verification and validation (6.4.11 Verification) | Every experiment run in the sprint, including the retests of US-01, US-02, US-06 and US-12, has an experiment card with the question, the settings, the data set, the pass rule, the measured result, the decision and one remaining uncertainty, and is listed in the index page. |
 | Re-evaluation (6.3.8 Quality assurance) | The final report includes the limitations, such as the articles amended after retrieval (D12); the documents match the delivered system; no known critical problem is open; actual hours are logged; the retrospective is held. |
