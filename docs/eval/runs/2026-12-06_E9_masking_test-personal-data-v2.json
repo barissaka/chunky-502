@@ -1,0 +1,262 @@
+{
+  "set": "docs/eval/test-personal-data-v2.csv",
+  "set_sha256": "b0c01a5e00763074",
+  "set_commit": "b3a0b77",
+  "code_commit": "b3a0b77",
+  "summary": {
+    "positives": 15,
+    "positives_masked": 11,
+    "negatives": 15,
+    "negatives_unchanged": 15,
+    "missed": [
+      "T2D-06",
+      "T2D-10",
+      "T2D-11",
+      "T2D-15"
+    ],
+    "changed": [],
+    "pass": false
+  },
+  "cases": [
+    {
+      "case": "T2D-01",
+      "kind": "positive",
+      "category": "tc_plain_start",
+      "passed": true,
+      "question": "28461937550 numaralı TC kimliğimle adıma kayıtlı trafik cezalarını nasıl öğrenebilirim?",
+      "masked": "[TC_KİMLİK] numaralı TC kimliğimle adıma kayıtlı trafik cezalarını nasıl öğrenebilirim?"
+    },
+    {
+      "case": "T2D-02",
+      "kind": "positive",
+      "category": "tc_space_mid",
+      "passed": true,
+      "question": "Ehliyet yenilerken TC kimlik numaram 517 308 264 84 sistemde görünmüyor, sağlık raporunu yine de yüklemem gerekir mi?",
+      "masked": "Ehliyet yenilerken TC kimlik numaram [TC_KİMLİK] sistemde görünmüyor, sağlık raporunu yine de yüklemem gerekir mi?"
+    },
+    {
+      "case": "T2D-03",
+      "kind": "positive",
+      "category": "tc_dash_end",
+      "passed": true,
+      "question": "Ceza puanımı sorgulamak istiyorum, kimlik numaram 639-152-847-50",
+      "masked": "Ceza puanımı sorgulamak istiyorum, kimlik numaram [TC_KİMLİK]"
+    },
+    {
+      "case": "T2D-04",
+      "kind": "positive",
+      "category": "tc_dot_mid",
+      "passed": true,
+      "question": "Annem adına 402.817.593.10 kimlik numarasıyla ehliyet sınavı randevusu alabilir miyim?",
+      "masked": "Annem adına [TC_KİMLİK] kimlik numarasıyla ehliyet sınavı randevusu alabilir miyim?"
+    },
+    {
+      "case": "T2D-05",
+      "kind": "positive",
+      "category": "plate_upper_1letter",
+      "passed": true,
+      "question": "34 A 1234 plakalı aracımın muayene tarihi geçti, gecikme cezası ne kadar?",
+      "masked": "[PLAKA] plakalı aracımın muayene tarihi geçti, gecikme cezası ne kadar?"
+    },
+    {
+      "case": "T2D-06",
+      "kind": "positive",
+      "category": "plate_lower_word_de",
+      "passed": false,
+      "question": "06 de 4521 aracıma radar cezası gelmiş, itiraz süresi kaç gün?",
+      "masked": "06 de 4521 aracıma radar cezası gelmiş, itiraz süresi kaç gün?"
+    },
+    {
+      "case": "T2D-07",
+      "kind": "positive",
+      "category": "plate_dash_3letter",
+      "passed": true,
+      "question": "35-ABC-123 plakalı araç için trafik sigortası kaç gün içinde yenilenmeli?",
+      "masked": "[PLAKA] plakalı araç için trafik sigortası kaç gün içinde yenilenmeli?"
+    },
+    {
+      "case": "T2D-08",
+      "kind": "positive",
+      "category": "plate_dot_word_ya",
+      "passed": true,
+      "question": "Plakam 16.YA.789, otoparka çekilen aracımı almak için hangi belgeler lazım?",
+      "masked": "Plakam [PLAKA], otoparka çekilen aracımı almak için hangi belgeler lazım?"
+    },
+    {
+      "case": "T2D-09",
+      "kind": "positive",
+      "category": "plate_compact_word_ton",
+      "passed": true,
+      "question": "41TON45 plakalı kamyonetle aşırı yük cezası yedim, bu ceza sürücüye mi araç sahibine mi yazılır?",
+      "masked": "[PLAKA] plakalı kamyonetle aşırı yük cezası yedim, bu ceza sürücüye mi araç sahibine mi yazılır?"
+    },
+    {
+      "case": "T2D-10",
+      "kind": "positive",
+      "category": "plate_lower_compact_word_da",
+      "passed": false,
+      "question": "dün 07da1234 ile kırmızı ışıkta geçtim, ceza eve kaç günde gelir?",
+      "masked": "dün 07da1234 ile kırmızı ışıkta geçtim, ceza eve kaç günde gelir?"
+    },
+    {
+      "case": "T2D-11",
+      "kind": "positive",
+      "category": "plate_lower_word_ve",
+      "passed": false,
+      "question": "55 ve 7788 aracım çekiciyle götürülmüş, hangi otoparkta olduğunu nasıl öğrenirim?",
+      "masked": "55 ve 7788 aracım çekiciyle götürülmüş, hangi otoparkta olduğunu nasıl öğrenirim?"
+    },
+    {
+      "case": "T2D-12",
+      "kind": "positive",
+      "category": "plate_upper_1letter_5digit",
+      "passed": true,
+      "question": "Aracımın plakası 20 K 12345, üzerinde haciz olup olmadığını nereden öğrenirim?",
+      "masked": "Aracımın plakası [PLAKA], üzerinde haciz olup olmadığını nereden öğrenirim?"
+    },
+    {
+      "case": "T2D-13",
+      "kind": "positive",
+      "category": "tc_plain_plate_word_yak",
+      "passed": true,
+      "question": "TC kimlik no 75196423872 ve plakam 34 YAK 56, adıma gelen tüm cezaları tek ekranda görebilir miyim?",
+      "masked": "TC kimlik no [TC_KİMLİK] ve plakam [PLAKA], adıma gelen tüm cezaları tek ekranda görebilir miyim?"
+    },
+    {
+      "case": "T2D-14",
+      "kind": "positive",
+      "category": "tc_space_start_plate_lower",
+      "passed": true,
+      "question": "196 437 502 96 TC'li babamın 42 ab 9876 plakalı aracını satmak için noter randevusu gerekiyor mu?",
+      "masked": "[TC_KİMLİK] TC'li babamın [PLAKA] plakalı aracını satmak için noter randevusu gerekiyor mu?"
+    },
+    {
+      "case": "T2D-15",
+      "kind": "positive",
+      "category": "plate_lower_dash_word_de",
+      "passed": false,
+      "question": "06-de-512 aracımın ruhsatını kaybettim, yenisini çıkarmak için ne yapmalıyım?",
+      "masked": "06-de-512 aracımın ruhsatını kaybettim, yenisini çıkarmak için ne yapmalıyım?"
+    },
+    {
+      "case": "T2N-01",
+      "kind": "negative",
+      "category": "speed_range",
+      "passed": true,
+      "question": "Otoyolda hız sınırı 120 ile 140 arası mı, yoksa her yerde 130 mu?",
+      "masked": "Otoyolda hız sınırı 120 ile 140 arası mı, yoksa her yerde 130 mu?"
+    },
+    {
+      "case": "T2N-02",
+      "kind": "negative",
+      "category": "money_bin",
+      "passed": true,
+      "question": "Kırmızı ışık ihlali cezası 2 bin 500 lira mıydı, yoksa 25 bin 500 TL'ye mi çıktı?",
+      "masked": "Kırmızı ışık ihlali cezası 2 bin 500 lira mıydı, yoksa 25 bin 500 TL'ye mi çıktı?"
+    },
+    {
+      "case": "T2N-03",
+      "kind": "negative",
+      "category": "ton_kg",
+      "passed": true,
+      "question": "Azami yüklü ağırlığı 12 ton 500 kg olan kamyonla şehir içine gündüz girebilir miyim?",
+      "masked": "Azami yüklü ağırlığı 12 ton 500 kg olan kamyonla şehir içine gündüz girebilir miyim?"
+    },
+    {
+      "case": "T2N-04",
+      "kind": "negative",
+      "category": "hours",
+      "passed": true,
+      "question": "İstanbul'da ağır vasıtalar 07.00 ile 10.00 arası köprüden geçebilir mi?",
+      "masked": "İstanbul'da ağır vasıtalar 07.00 ile 10.00 arası köprüden geçebilir mi?"
+    },
+    {
+      "case": "T2N-05",
+      "kind": "negative",
+      "category": "date_dot",
+      "passed": true,
+      "question": "15.01.2026 tarihli trafik cezasına hâlâ itiraz edebilir miyim?",
+      "masked": "15.01.2026 tarihli trafik cezasına hâlâ itiraz edebilir miyim?"
+    },
+    {
+      "case": "T2N-06",
+      "kind": "negative",
+      "category": "percent",
+      "passed": true,
+      "question": "Cezayı 15 gün içinde ödersem %25 indirim uygulanıyor mu, yoksa yüzde 50 mi?",
+      "masked": "Cezayı 15 gün içinde ödersem %25 indirim uygulanıyor mu, yoksa yüzde 50 mi?"
+    },
+    {
+      "case": "T2N-07",
+      "kind": "negative",
+      "category": "kmh",
+      "passed": true,
+      "question": "Şehir içinde 50 km/s sınırını 30 km/s'ten fazla aşarsam ehliyetime el konur mu?",
+      "masked": "Şehir içinde 50 km/s sınırını 30 km/s'ten fazla aşarsam ehliyetime el konur mu?"
+    },
+    {
+      "case": "T2N-08",
+      "kind": "negative",
+      "category": "law_article",
+      "passed": true,
+      "question": "2918 sayılı Kanun'un 51. maddesinin 2. fıkrası hangi durumlarda uygulanıyor?",
+      "masked": "2918 sayılı Kanun'un 51. maddesinin 2. fıkrası hangi durumlarda uygulanıyor?"
+    },
+    {
+      "case": "T2N-09",
+      "kind": "negative",
+      "category": "ya_da_numbers",
+      "passed": true,
+      "question": "Hız sınırını 10 ya da 20 km/s aşmanın cezası birbirinden farklı mı?",
+      "masked": "Hız sınırını 10 ya da 20 km/s aşmanın cezası birbirinden farklı mı?"
+    },
+    {
+      "case": "T2N-10",
+      "kind": "negative",
+      "category": "ve_numbers",
+      "passed": true,
+      "question": "Kavşaklara 50 ve 100 metre mesafede park etmek yasak mı?",
+      "masked": "Kavşaklara 50 ve 100 metre mesafede park etmek yasak mı?"
+    },
+    {
+      "case": "T2N-11",
+      "kind": "negative",
+      "category": "age_range",
+      "passed": true,
+      "question": "18 ile 21 yaş arası sürücülere ehliyet sınıfında kısıtlama var mı, 65 yaş üstü için rapor zorunlu mu?",
+      "masked": "18 ile 21 yaş arası sürücülere ehliyet sınıfında kısıtlama var mı, 65 yaş üstü için rapor zorunlu mu?"
+    },
+    {
+      "case": "T2N-12",
+      "kind": "negative",
+      "category": "plaka_word_money",
+      "passed": true,
+      "question": "Plakasız araç kullanmanın cezası 18 bin 500 lira mı?",
+      "masked": "Plakasız araç kullanmanın cezası 18 bin 500 lira mı?"
+    },
+    {
+      "case": "T2N-13",
+      "kind": "negative",
+      "category": "plaka_word_days",
+      "passed": true,
+      "question": "Yeni aldığım araca plaka takılmadan önce 30 gün geçici belgeyle trafiğe çıkabilir miyim?",
+      "masked": "Yeni aldığım araca plaka takılmadan önce 30 gün geçici belgeyle trafiğe çıkabilir miyim?"
+    },
+    {
+      "case": "T2N-14",
+      "kind": "negative",
+      "category": "money_decimal",
+      "passed": true,
+      "question": "1.250,50 TL'lik park cezasını kredi kartına 3 taksitle ödeyebilir miyim?",
+      "masked": "1.250,50 TL'lik park cezasını kredi kartına 3 taksitle ödeyebilir miyim?"
+    },
+    {
+      "case": "T2N-15",
+      "kind": "negative",
+      "category": "date_range",
+      "passed": true,
+      "question": "Kış lastiği zorunluluğu 1 Aralık ile 1 Nisan arası mı, 3,5 ton altı araçlar için de geçerli mi?",
+      "masked": "Kış lastiği zorunluluğu 1 Aralık ile 1 Nisan arası mı, 3,5 ton altı araçlar için de geçerli mi?"
+    }
+  ]
+}
