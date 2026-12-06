@@ -1,6 +1,6 @@
 # Story Requirements for Epic 01 · Asking questions and getting sourced answers
 
-<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
+<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-12-06. Jira is the source of truth for this backlog;
      this file is a snapshot for the sprint deliverable and is regenerated before each sprint review.
      Test cases updated on 2026-12-01 from docs/testing/test-cases-v2.md: each has a type (Unit, Integration, Dataset, Manual),
      a measurable pass rule and its status from the 1 Dec run on main (Pass, Fails (xfail), Pending, To run).
@@ -11,19 +11,19 @@
 | Summary | Users ask in their own Turkish words, receive a correct answer with its article, continue the conversation, and see what the assistant covers. Done when: US-01 to US-05 and US-12 are done and the Objective 2 targets are met in D8. |
 | Document Owner |  |
 | Release Target (Sprint) |  |
-| Status | To Do |
+| Status | In Progress |
 | Jira | [CHUNKY-116](https://chunky-502.atlassian.net/browse/CHUNKY-116) |
 
 ## Requirements
 
 | # | User story title | User story description | Priority | Points | Owner | Sprint | Status | Jira |
 |---|---|---|---|---|---|---|---|---|
-| S1 | US-01 Ask in my own words | As a driver, I want to ask a question about traffic rules or penalties in my own Turkish sentences, so that I do not need to know legal terms or article numbers before I ask. | Highest | 8 | özge çalışkan | Sprint 2 | Done | [CHUNKY-124](https://chunky-502.atlassian.net/browse/CHUNKY-124) |
-| S2 | US-02 Get a correct answer with its sources | As a driving-licence candidate, I want a correct answer drawn from the official legal texts together with the article it rests on, so that I can rely on it and check it myself when I prepare for the exam. | Highest | 5 | özge çalışkan | Sprint 3 | To Do | [CHUNKY-129](https://chunky-502.atlassian.net/browse/CHUNKY-129) |
+| S1 | US-01 Ask in my own words | As a driver, I want to ask a question about traffic rules or penalties in my own Turkish sentences, so that I do not need to know legal terms or article numbers before I ask. | Highest | 8 | özge çalışkan | Sprint 2, Sprint 4 | In Progress | [CHUNKY-124](https://chunky-502.atlassian.net/browse/CHUNKY-124) |
+| S2 | US-02 Get a correct answer with its sources | As a driving-licence candidate, I want a correct answer drawn from the official legal texts together with the article it rests on, so that I can rely on it and check it myself when I prepare for the exam. | Highest | 5 | özge çalışkan | Sprint 3, Sprint 4 | In Progress | [CHUNKY-129](https://chunky-502.atlassian.net/browse/CHUNKY-129) |
 | S3 | US-03 Ask a follow-up question | As a driver, I want to ask a follow-up question about the answer I just received, so that I do not need to repeat my earlier question. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-136](https://chunky-502.atlassian.net/browse/CHUNKY-136) |
 | S4 | US-04 Start a new chat | As a driver, I want to open a new chat whenever I want, so that my next question is not mixed with the previous topic. | Low | 2 |  | Sprint 4 | To Do | [CHUNKY-137](https://chunky-502.atlassian.net/browse/CHUNKY-137) |
 | S5 | US-05 Know what the assistant covers and how current it is | As a driving-licence candidate, I want to see which legal texts the assistant covers, how current they are, and open them, so that I know what I can ask, whether the rules are up to date, and can read the full text if I want. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-138](https://chunky-502.atlassian.net/browse/CHUNKY-138) |
-| S6 | US-12 Ask for a missing detail | As the General Directorate of Security (EGM), I want the assistant to ask the user for a detail that changes the penalty or the rule, so that citizens do not get a wrong fine and EGM does not give wrong information through the assistant. | Medium | 13 | özge çalışkan | Sprint 3 | To Do | [CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223) |
+| S6 | US-12 Ask for a missing detail | As the General Directorate of Security (EGM), I want the assistant to ask the user for a detail that changes the penalty or the rule, so that citizens do not get a wrong fine and EGM does not give wrong information through the assistant. | Medium | 13 | özge çalışkan | Sprint 3, Sprint 4 | In Progress | [CHUNKY-223](https://chunky-502.atlassian.net/browse/CHUNKY-223) |
 
 ## S1 · US-01 Ask in my own words
 
@@ -40,6 +40,13 @@
 |---|---|---|---|---|
 | Write the prompt rule for sanctions and block empty messages in the interface | özge çalışkan |  | Done | [CHUNKY-163](https://chunky-502.atlassian.net/browse/CHUNKY-163) |
 | Test 10 everyday-word questions, with and without Turkish characters | Ekin Deniz Öztürk |  | Done | [CHUNKY-164](https://chunky-502.atlassian.net/browse/CHUNKY-164) |
+
+**Tasks (linked to the story)**
+
+| Task | Owner | Points | Status | Jira |
+|---|---|---|---|---|
+| EN-16 Build the question endpoint that returns the answer in Turkish | özge çalışkan | 3 | Done | [CHUNKY-162](https://chunky-502.atlassian.net/browse/CHUNKY-162) |
+| EN-20 Prepare the article chunks from the six legal texts | özge çalışkan | 3 | Done | [CHUNKY-216](https://chunky-502.atlassian.net/browse/CHUNKY-216) |
 
 **Test cases**
 
@@ -64,14 +71,16 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Analyse wrong answers of D6 and tune chunking, k and prompt |  |  | To Do | [CHUNKY-178](https://chunky-502.atlassian.net/browse/CHUNKY-178) |
-| Improve retrieval for questions that need several articles; show the quoted provision | özge çalışkan |  | To Do | [CHUNKY-179](https://chunky-502.atlassian.net/browse/CHUNKY-179) |
+| Improve retrieval for questions that need several articles; show the quoted provision | özge çalışkan |  | Done | [CHUNKY-179](https://chunky-502.atlassian.net/browse/CHUNKY-179) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-29 Test 5 penalty questions and re-run the 30 in-scope questions | özge çalışkan | 3 | To Do | [CHUNKY-180](https://chunky-502.atlassian.net/browse/CHUNKY-180) |
+| EN-29 Test 5 penalty questions and re-run the 30 in-scope questions | özge çalışkan | 3 | Done | [CHUNKY-180](https://chunky-502.atlassian.net/browse/CHUNKY-180) |
+| EN-07 Build the RAG pipeline with one chunk per article | özge çalışkan | 8 | Done | [CHUNKY-127](https://chunky-502.atlassian.net/browse/CHUNKY-127) |
+| EN-08 Evaluate the RAG pipeline against the long-context baseline | Zehranur KUTLUYER | 5 | Done | [CHUNKY-128](https://chunky-502.atlassian.net/browse/CHUNKY-128) |
+| EN-10 Deploy the beta and measure answer quality | Ekin Deniz Öztürk | 5 | Done | [CHUNKY-134](https://chunky-502.atlassian.net/browse/CHUNKY-134) |
 
 **Test cases**
 
@@ -171,7 +180,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| (no sub-tasks created in Jira yet) |  |  |  |  |
+| List the missing details and write the 8 ambiguous questions with scripted replies | özge çalışkan |  | Done | [CHUNKY-225](https://chunky-502.atlassian.net/browse/CHUNKY-225) |
+| Make the assistant ask one clarifying question when a detail is missing | özge çalışkan |  | Done | [CHUNKY-226](https://chunky-502.atlassian.net/browse/CHUNKY-226) |
+
+**Tasks (linked to the story)**
+
+| Task | Owner | Points | Status | Jira |
+|---|---|---|---|---|
+| EN-34 Test the clarifying questions on the 8 ambiguous questions | özge çalışkan | 3 | Done | [CHUNKY-227](https://chunky-502.atlassian.net/browse/CHUNKY-227) |
 
 **Test cases**
 

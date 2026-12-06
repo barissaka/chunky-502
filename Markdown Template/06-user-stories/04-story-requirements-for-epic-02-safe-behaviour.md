@@ -1,6 +1,6 @@
 # Story Requirements for Epic 02 · Safe behaviour
 
-<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
+<!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-12-06. Jira is the source of truth for this backlog;
      this file is a snapshot for the sprint deliverable and is regenerated before each sprint review.
      Test cases updated on 2026-12-01 from docs/testing/test-cases-v2.md: each has a type (Unit, Integration, Dataset, Manual),
      a measurable pass rule and its status from the 1 Dec run on main (Pass, Fails (xfail), Pending, To run).
@@ -8,19 +8,19 @@
 
 | Epic | Safe behaviour |
 |---|---|
-| Summary | The assistant declines outside its documents, explains failures in plain language, and keeps personal data private. Done when: US-06 to US-08 are done and 10 of 10 out-of-scope questions are declined in D10. |
+| Summary | The assistant declines outside its documents, explains failures in plain language, and keeps personal data private. Done when: US-06 to US-08 and US-13 are done and 10 of 10 out-of-scope questions are declined in D10. |
 | Document Owner |  |
 | Release Target (Sprint) |  |
-| Status | To Do |
+| Status | In Progress |
 | Jira | [CHUNKY-117](https://chunky-502.atlassian.net/browse/CHUNKY-117) |
 
 ## Requirements
 
 | # | User story title | User story description | Priority | Points | Owner | Sprint | Status | Jira |
 |---|---|---|---|---|---|---|---|---|
-| S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3 | To Do | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
-| S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | To Do | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
-| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3 | To Do | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
+| S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3, Sprint 4 | In Progress | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
+| S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | Done | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
+| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3 | Done | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
 | S4 | US-13 View the interaction log | As an operator at the EGM information technologies unit, I want to view the log of the assistant's interactions, so that I can see which questions users ask and how the assistant answered them. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-222](https://chunky-502.atlassian.net/browse/CHUNKY-222) |
 
 ## S1 · US-06 Decline when the assistant does not know
@@ -34,14 +34,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Design and implement out-of-scope detection with the Turkish decline statement | Barış SAKA |  | To Do | [CHUNKY-181](https://chunky-502.atlassian.net/browse/CHUNKY-181) |
-| Implement the individual-case rule | Barış SAKA |  | To Do | [CHUNKY-182](https://chunky-502.atlassian.net/browse/CHUNKY-182) |
+| Design and implement out-of-scope detection with the Turkish decline statement | Barış SAKA |  | Done | [CHUNKY-181](https://chunky-502.atlassian.net/browse/CHUNKY-181) |
+| Implement the individual-case rule | Barış SAKA |  | Done | [CHUNKY-182](https://chunky-502.atlassian.net/browse/CHUNKY-182) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-30 Test 10 out-of-scope and 5 individual-case questions | Barış SAKA | 3 | To Do | [CHUNKY-183](https://chunky-502.atlassian.net/browse/CHUNKY-183) |
+| EN-30 Test 10 out-of-scope and 5 individual-case questions | Barış SAKA | 3 | Done | [CHUNKY-183](https://chunky-502.atlassian.net/browse/CHUNKY-183) |
 
 **Test cases**
 
@@ -64,14 +64,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| List failure cases and write the Turkish message for each | Zehranur KUTLUYER |  | To Do | [CHUNKY-184](https://chunky-502.atlassian.net/browse/CHUNKY-184) |
-| Implement the error handling, delay notice (60 s) and retry button; keep the typed question | Zehranur KUTLUYER |  | To Do | [CHUNKY-185](https://chunky-502.atlassian.net/browse/CHUNKY-185) |
+| List failure cases and write the Turkish message for each | Zehranur KUTLUYER |  | Done | [CHUNKY-184](https://chunky-502.atlassian.net/browse/CHUNKY-184) |
+| Implement the error handling, delay notice (60 s) and retry button; keep the typed question | Zehranur KUTLUYER |  | Done | [CHUNKY-185](https://chunky-502.atlassian.net/browse/CHUNKY-185) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-31 Simulate each failure | Zehranur KUTLUYER | 3 | To Do | [CHUNKY-186](https://chunky-502.atlassian.net/browse/CHUNKY-186) |
+| EN-31 Simulate each failure | Zehranur KUTLUYER | 3 | Done | [CHUNKY-186](https://chunky-502.atlassian.net/browse/CHUNKY-186) |
 
 **Test cases**
 
@@ -96,14 +96,14 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Decide what logs may contain and keep the history in the open session only | Ekin Deniz Öztürk |  | To Do | [CHUNKY-187](https://chunky-502.atlassian.net/browse/CHUNKY-187) |
-| Mask personal data before it is logged | Ekin Deniz Öztürk |  | To Do | [CHUNKY-188](https://chunky-502.atlassian.net/browse/CHUNKY-188) |
+| Decide what logs may contain and keep the history in the open session only | Ekin Deniz Öztürk |  | Done | [CHUNKY-187](https://chunky-502.atlassian.net/browse/CHUNKY-187) |
+| Mask personal data before it is logged | Ekin Deniz Öztürk |  | Done | [CHUNKY-188](https://chunky-502.atlassian.net/browse/CHUNKY-188) |
 
 **Tasks (linked to the story)**
 
 | Task | Owner | Points | Status | Jira |
 |---|---|---|---|---|
-| EN-32 Add the privacy notice and review logs and API calls | Ekin Deniz Öztürk | 3 | To Do | [CHUNKY-189](https://chunky-502.atlassian.net/browse/CHUNKY-189) |
+| EN-32 Add the privacy notice and review logs and API calls | Ekin Deniz Öztürk | 3 | Done | [CHUNKY-189](https://chunky-502.atlassian.net/browse/CHUNKY-189) |
 
 **Test cases**
 

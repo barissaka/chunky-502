@@ -40,7 +40,7 @@ Links only:
 
 Fixed: the baseline pipeline of E1 as it was on 24 Nov 2026 (bge-m3 hybrid retrieval, top 8, no reference expansion, gpt-oss-120b on Vertex AI, temperature 0, one session per question).
 
-Test case numbers (TC-06-2, TC-06-3) are those of the story requirements ([US-06](../06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md)), as in the technical summary; [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md) lists the same two tests as TC-06-1 and TC-06-2.
+Test case numbers (TC-06-2, TC-06-3) are those of the story requirements ([US-06](../06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md)), as in the technical summary; [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md) lists the same numbers.
 
 Metrics: out-of-scope questions declined (for `answer_v1`, which has no fixed sentence: answers that cite no article); in-scope questions wrongly declined; individual-case answers that give advice (read by a person) and that end with the notice; time per answer; cost from the token counts.
 

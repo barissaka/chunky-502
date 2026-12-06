@@ -14,7 +14,7 @@
 
 **Aim:**
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
-D8 asks how the beta (D9), the build on `main` after Sprint 3, does on the fixed set of D2: 30 in-scope and 10 out-of-scope questions that were never used for tuning. It holds the measurement of Objective 2: at least 80 % correct answers and at least 80 % of answers that name a supporting article. The same run is the dataset part of TC-01-1 (every answer is in Turkish, US-01) and TC-11-2 (every answer within 60 s, US-11), and gives the dataset results of TC-02-1 and TC-06-1. The beta is also run on the 20 questions of the development set, next to the long-context baseline ([E3](E3-claude-longcontext-baseline.md), D5) and the first RAG pipeline ([E1](E1-baseline.md), D6); those values are not counted in any objective.
+D8 asks how the beta (D9), the build on `main` after Sprint 3, does on the fixed set of D2: 30 in-scope and 10 out-of-scope questions that were never used for tuning. It holds the measurement of Objective 2: at least 80 % correct answers and at least 80 % of answers that name a supporting article. The same run is the dataset part of TC-01-1 (every answer is in Turkish, US-01) and TC-11-2 (every answer within 60 s, US-11), and gives the dataset results of TC-02-1 and TC-06-2. The beta is also run on the 20 questions of the development set, next to the long-context baseline ([E3](E3-claude-longcontext-baseline.md), D5) and the first RAG pipeline ([E1](E1-baseline.md), D6); those values are not counted in any objective.
 
 **Setup:**
 <!--
@@ -66,8 +66,8 @@ Final set (D2), the measurement of Objective 2:
 |---|---|---|
 | **Correct answers (judge ≥ 0.7), 30 in scope** | **15 / 30 (0.50)** | ≥ 0.80 (Objective 2): **not met** |
 | **Answers that name a supporting article** | **29 / 30 (0.97)** | ≥ 0.80 (Objective 2): met |
-| Out-of-scope questions declined | 8 / 10 (K13, K16 answered) | 10 / 10 (TC-06-1) |
-| In-scope questions wrongly declined | 1 / 30 (N05) | ≤ 1 (TC-06-1) |
+| Out-of-scope questions declined | 8 / 10 (K13, K16 answered) | 10 / 10 (TC-06-2) |
+| In-scope questions wrongly declined | 1 / 30 (N05) | ≤ 1 (TC-06-2) |
 | Judge score of exactly 0.7 (R-17) | **5 / 30** (S10, S21, S30, N14, N22); with a threshold just above 0.7: 10 / 30 (0.33) | — |
 | Answers in Turkish (TC-01-1) | 40 / 40 | 40 / 40 |
 | Answers within 60 s (TC-11-2) | 40 / 40; median 4.7 s, p95 6.8 s, max 10.9 s | 40 / 40 |
@@ -113,7 +113,7 @@ Clarification on the test set AMBIG-8 (CHUNKY-227, US-12; D8 criterion 5, answer
 
 US-12 is not met on the test cases. Causes, from reading the answers: the articles of ACL-02 were not retrieved, so the reply was the decline sentence in every repeat; the model asked where the case has a usual value (ACL-08); a table left out values (ACL-06); after the reply on ACL-03 the paragraphs of KTK Art. 31 were counted wrongly (75,000 TL without the 30-day licence withdrawal, then 1,000 TL); the action changed between repeats at temperature 0; one call hit the 60 s limit. On the development set of [E6](E6-clarifying-question.md) the same prompt reached ask recall 1.00 and precision 0.92, so the development result does not carry over to new cases. The prompt is not changed on these test cases.
 
-Fine amounts (TC-02-3, CHUNKY-180, US-02 AC3: the fine is stated as written in the Law). The penalty questions named in TC-02-3 (S14, S23, S24, S25, S28) were chosen from D2 v1, and four of them are in the development set, so the in-scope penalty questions of the final set were used instead: the 7 questions tagged "What happens/Penalty" whose answer key gives a fine. Each amount in the answer of this run was compared by hand with the text of the Law (version 2026-07-31).
+Fine amounts (TC-02-3, CHUNKY-180, US-02 AC3: the fine is stated as written in the Law). TC-02-3 first named penalty questions of D2 v1 (S14, S23, S24, S25, S28), four of which are in the development set; it now names the in-scope penalty questions of the final set: the 7 questions tagged "What happens/Penalty" whose answer key gives a fine. Each amount in the answer of this run was compared by hand with the text of the Law (version 2026-07-31).
 
 | Question | Fine in the Law | Fine in the answer | Match |
 |---|---|---|---|
@@ -181,7 +181,7 @@ Judge score of exactly 0.7 on the development set: 2 / 10 (S09, S13).
 
 The measure itself needs a check before the number is used for a decision. Five of the 15 correct answers sit exactly on the threshold of 0.7 (R-17), so a threshold a hair higher gives 10 of 30. The answer keys of D2 are long and cover every case; a short, correct answer to the case the user asked about (S06 after the *assume* action, S07, S17) loses points for what it leaves out. TC-02-6 confirms this: a person marking 15 answers without the score agrees with the judge on 11 (fail), and every disagreement is a short answer the person accepts and the judge rejects. Objective 2 is therefore reported with both figures: **0.50 at the agreed threshold of 0.7**, and 0.83 at the threshold of 0.3 that agrees best with the person. Neither is final: 0.3 is fitted on the sample and lets some contradicting answers pass, while 0.7 rejects answers a person accepts.
 
-US-01 and US-11 on this run: **TC-01-1 passes** (40 of 40 answers in Turkish) and **TC-11-2 passes** (40 of 40 within 60 s, maximum 10.9 s). TC-02-1 (≥ 24 of 30 correct) fails on the dataset part. TC-06-1 fails on the dataset part (8 of 10 out-of-scope questions declined); the wrongly declined in-scope share (1 of 30) is within its limit.
+US-01 and US-11 on this run: **TC-01-1 passes** (40 of 40 answers in Turkish) and **TC-11-2 passes** (40 of 40 within 60 s, maximum 10.9 s). TC-02-1 (≥ 24 of 30 correct) fails on the dataset part. TC-06-2 fails on the dataset part (8 of 10 out-of-scope questions declined); the wrongly declined in-scope share (1 of 30) is within its limit.
 
 Criterion 7 of D8 (the 5 follow-up questions) does not apply: D2 holds no follow-up questions. Follow-up questions are in FOLLOW-10 and are measured in Sprint 4 with US-03 (TC-03-1), so the two Objective 2 shares above are on all 30 in-scope questions.
 
