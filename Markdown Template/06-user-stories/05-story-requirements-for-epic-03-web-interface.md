@@ -11,7 +11,7 @@
 | Summary | The web page through which users use the assistant: question box and answer area, Turkish interface texts, example questions, progress indicator and response time. Done when: US-09 to US-11 are done and every question of the live demo script returns a response without an error. |
 | Document Owner |  |
 | Release Target (Sprint) |  |
-| Status | To Do |
+| Status | In Progress |
 | Jira | [CHUNKY-118](https://chunky-502.atlassian.net/browse/CHUNKY-118) |
 
 ## Requirements
