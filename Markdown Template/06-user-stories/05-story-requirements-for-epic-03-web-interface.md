@@ -1,7 +1,10 @@
 # Story Requirements for Epic 03 · Web interface
 
 <!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
-     this file is a snapshot for the sprint deliverable and is regenerated before each sprint review. -->
+     this file is a snapshot for the sprint deliverable and is regenerated before each sprint review.
+     Test cases updated on 2026-12-01 from docs/testing/test-cases-v2.md: each has a type (Unit, Integration, Dataset, Manual),
+     a measurable pass rule and its status from the 1 Dec run on main (Pass, Fails (xfail), Pending, To run).
+     Copy the test case tables into Jira before the next export. -->
 
 | Epic | Web interface |
 |---|---|
@@ -34,10 +37,11 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-09-1 | Question box and answer area | Open the web address in a browser with nothing installed. | A question box and an answer area are shown. |
-| TC-09-2 | Everything in Turkish | Go through the page: buttons, placeholder, and an error message (stop the service). | All interface text is in Turkish. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-09-1 | Question box and answer area | Integration | Open the page. | A question box with the Turkish placeholder and an empty answer area | Pass · `test_ui_api_mode.py` |
+| TC-09-2 | Everything in Turkish | Unit | Every text key the page uses exists in `texts.py`, is not empty, and buttons, placeholder and error messages are Turkish. | 100 % of keys | Pass · `test_ui_texts.py` |
+| TC-09-3 | Mistakes and fine-revaluation notice on every page (Major Activities rows 31–32; criterion to add in Jira) | Unit + Manual | Unit: `T["ai_notice"]` says the assistant can make mistakes ("hata yapabilir") and that fines are revalued every year ("yeniden değerleme"), and `app.py` draws it under the question box. Manual: open the page, ask one question, look under the question box. | Unit passes; the notice is shown before and after an answer | Unit: Pass · `test_ui_texts.py`. Manual: Pass (screenshots `docs/images/ui-answer-sprint3_1.png`, `_2.png`, 29 Nov) |
 
 ## S2 · US-11 Read the full answer within one minute
 
@@ -60,10 +64,10 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-11-1 | Progress indicator | Send a question and watch the screen. | A progress indicator shows from sending until the answer appears. |
-| TC-11-2 | Complete answer within 60 seconds | Send the 40 questions of the question set and time each one. | Every complete answer appears within 60 seconds. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-11-1 | Progress indicator | Manual | Send `Araçların ilk muayenesi ne zaman yapılır?` and watch. | "Mevzuat aranıyor ve cevap hazırlanıyor…" shown the whole time, gone with the answer | Pass (by hand in the page, 5 Dec 2026) · — (Streamlit `AppTest` cannot see spinners) |
+| TC-11-2 | Complete answer within 60 seconds | Dataset + Integration | Run D2; read `seconds` (search + model) of each answer. Live: 3 questions end to end. | 40 of 40 (100 %) ≤ 60 s; report median and maximum (E1: median 26.6 s, p95 62.1 s → known risk) | Dataset: Pass, 40 of 40 within 60 s on Eval_Set_1 (median 6.2 s, longest 9.6 s; 5 Dec, `2026-12-05_response_time_answer_v5_60s.jsonl`) and on the final set (median 4.7 s, longest 10.9 s; E12). Live (6 Dec 2026): Pass, every end-to-end answer within 60 s. See the E8 finding under TC-07-2 · `test_live_services.py::test_answer_is_turkish_cites_retrieved_articles_and_comes_within_60_s` |
 
 ## S3 · US-10 See example questions when I open the page
 
@@ -82,8 +86,8 @@
 
 **Test cases**
 
-| ID | Criterion checked | Steps | Expected result |
-|---|---|---|---|
-| TC-10-1 | At least 3 examples | Open the interface with an empty chat. | At least 3 example questions are shown. |
-| TC-10-2 | Example is sent | Select an example question. | It is sent as the user's question and an answer appears. |
-| TC-10-3 | Examples hidden after first question | Send the first question. | The examples are hidden. |
+| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+|---|---|---|---|---|---|
+| TC-10-1 | At least 3 examples | Unit + Integration | Open the interface with an empty chat. | ≥ 3 example questions shown | Pass · `test_ui_texts.py`, `test_ui_api_mode.py` |
+| TC-10-2 | Example is sent | Integration | Select the first example question. | The service receives exactly that text and an answer appears | Pass · `test_ui_api_mode.py` |
+| TC-10-3 | Examples hidden after first question | Integration | Send the first question. | 0 example buttons on screen | Fails (xfail, Sprint 4, CHUNKY-205) · `test_ui_api_mode.py` |
