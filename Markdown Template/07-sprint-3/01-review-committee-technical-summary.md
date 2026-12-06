@@ -11,7 +11,7 @@
 
 | Team | Sprint | Last updated |
 |---|---|---|
-| Chunky | Sprint 3 | 2026-12-05 |
+| Chunky | Sprint 3 | 2026-12-06 |
 
 ## 1. Summary
 
