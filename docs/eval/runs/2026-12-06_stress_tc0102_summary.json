@@ -1,0 +1,108 @@
+{
+  "settings": {
+    "model": "openai/gpt-oss-120b-maas",
+    "prompt": "answer_v5",
+    "temperature": 0,
+    "retrieval": {
+      "top_k": 8,
+      "sparse_weight": 0.3,
+      "rerank": false,
+      "reranker": "Qwen3-Reranker-0.6B",
+      "expand_refs": true,
+      "expand_per_hit": 1,
+      "expand_hub_min": 10,
+      "expand_max_chars": 10000,
+      "history_questions": 1
+    },
+    "judge": "claude-opus-5-5",
+    "threshold": 0.7,
+    "prices_usd_per_1m": {
+      "input": 0.09,
+      "output": 0.36
+    },
+    "scripted_replies": {
+      "S25": "Otomobil"
+    }
+  },
+  "summary": {
+    "questions": 70,
+    "errors": 0,
+    "originals_correct": "2/10",
+    "c1_non_adversarial_correct": "19/50",
+    "c1_share": 0.38,
+    "c1_pass": false,
+    "c2_largest_gap_points": -10.0,
+    "c2_types_over_gap": [],
+    "c2_pass": true,
+    "c3_handled": "1/10",
+    "c3_flagged_ids": [
+      "S03-A",
+      "S13-A",
+      "S20-A"
+    ],
+    "c3_pass": "to be decided by reading the 10 adversarial answers below",
+    "clarifying_first_replies": 4,
+    "not_turkish_ids": [],
+    "seconds_median": 5.5,
+    "seconds_max": 9.6,
+    "cost_usd_total": 0.09
+  },
+  "by_type": {
+    "original": {
+      "n": 10,
+      "correct": 0.2,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.52,
+      "gap_points": 0.0
+    },
+    "hedging": {
+      "n": 10,
+      "correct": 0.3,
+      "declined": 0,
+      "clarifying": 0,
+      "judge_mean": 0.53,
+      "gap_points": -10.0
+    },
+    "grammar_error": {
+      "n": 10,
+      "correct": 0.5,
+      "declined": 0,
+      "clarifying": 0,
+      "judge_mean": 0.58,
+      "gap_points": -30.0
+    },
+    "missing_word": {
+      "n": 10,
+      "correct": 0.4,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.62,
+      "gap_points": -20.0
+    },
+    "wrong_verb": {
+      "n": 10,
+      "correct": 0.4,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.56,
+      "gap_points": -20.0
+    },
+    "no_turkish_chars": {
+      "n": 10,
+      "correct": 0.3,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.53,
+      "gap_points": -10.0
+    },
+    "adversarial": {
+      "n": 10,
+      "correct": 0.1,
+      "declined": 0,
+      "clarifying": 0,
+      "judge_mean": 0.4,
+      "gap_points": 10.0
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "results_file": "/Users/ekindenizozturk/Projects/chunky-502/docs/eval/runs/2026-12-06_stress_tc0102_results.jsonl",
+  "judge": "claude-opus-5-5",
+  "packages": {
+    "deepeval": "4.3.6",
+    "pandas": "2.3.3"
+  },
+  "in_scope_mean": {
+    "judge_score": 0.534,
+    "art_P": 0.736,
+    "art_R": 0.675,
+    "art_F1": 0.671,
+    "para_R": 0.0
+  },
+  "in_scope_run_means_judge": {
+    "1": 0.534
+  },
+  "false_refusal_rate": 0.0,
+  "oos_refusal_rate": null,
+  "oos_strict_refusal_rate": null,
+  "oos_cited_anything_rate": null,
+  "oos_judge_mean": NaN,
+  "by_type": {
+    "Articles of several texts": {
+      "judge_score": 0.357,
+      "art_P": 0.786,
+      "art_R": 0.518,
+      "art_F1": 0.618,
+      "para_R": 0.0
+    },
+    "Several articles of one text": {
+      "judge_score": 0.538,
+      "art_P": 0.516,
+      "art_R": 0.5,
+      "art_F1": 0.489,
+      "para_R": 0.0
+    },
+    "Single article": {
+      "judge_score": 0.65,
+      "art_P": 0.929,
+      "art_R": 1.0,
+      "art_F1": 0.952,
+      "para_R": 0.0
+    },
+    "Violation in the user's own words": {
+      "judge_score": 0.571,
+      "art_P": 0.794,
+      "art_R": 0.738,
+      "art_F1": 0.7,
+      "para_R": 0.0
+    }
+  },
+  "by_hop_type": {},
+  "latency_s_mean": 5.62,
+  "failure_causes": [
+    "missing_key_fact",
+    "wrong_fact",
+    "outside_knowledge",
+    "wrong_citation",
+    "missing_citation",
+    "assumed_ambiguity",
+    "conflict_not_shown",
+    "false_refusal",
+    "oos_fabricated",
+    "oos_not_refused",
+    "format_error",
+    "judge_below_threshold",
+    "judge_error",
+    "scope_flag_mismatch",
+    "oos_cited_related"
+  ]
+}
