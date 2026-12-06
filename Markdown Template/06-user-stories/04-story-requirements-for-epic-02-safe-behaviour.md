@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|---|---|
 | S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3, Sprint 4 | In Progress | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
 | S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | Done | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
-| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3 | Sprint 3, Sprint 4 | In Progress | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
+| S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3, Sprint 4 | In Progress | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
 | S4 | US-13 View the interaction log | As an operator at the EGM information technologies unit, I want to view the log of the assistant's interactions, so that I can see which questions users ask and how the assistant answered them. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-222](https://chunky-502.atlassian.net/browse/CHUNKY-222) |
 
 ## S1 · US-06 Decline when the assistant does not know
