@@ -1,4 +1,4 @@
-# Definiton of Ready Definiton of Done
+# Definition of Ready Definition of Done
 
 For each sprint, it is defined the full list of the definition of ready and the definition of done.
 
@@ -38,7 +38,7 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 | Design and development (6.4.4 System architecture definition) | The technical summary names the metrics, why they were chosen, the baseline score and the target from the charter; the design document describes each stage of the RAG pipeline with its parameters and the interface technology; a mockup of the user interface exists as an image. |
 | Inception (6.4.2 Stakeholder needs and requirements definition) | The charter is revised after the Sprint 1 feedback and frozen as the final charter; story map v2 is in the repository; the story requirements of every epic list each story's tasks, success criteria and test cases next to the story; the backlog is prioritised.|
 | Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-01 and US-09 are met and their test cases passed; |
-| Re-evaluation (6.3.8 Quality assurance) | Open problems have their own Jira items; actual hours are logged; the sprint review is held; the go/no-go material for the beta is prepared; every Sprint 2 deliverable is uploaded by 14/11/2026 and linked from the welcome page; the burndown chart and the Jira backlog export are in the sprint folder. |
+| Re-evaluation (6.3.8 Quality assurance) | Open problems have their own Jira items; actual hours are logged; the sprint review is held; the go/no-go material for the beta is prepared;  Sprint 2 deliverable is uploaded by 14/11/2026 and linked from the welcome page; the burndown chart and the Jira backlog export are in the sprint folder. |
 
 ## Sprint 3:
 
@@ -52,8 +52,8 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 | Column | Definition of Done |
 |---|---|
 | Design and development (6.4.10 Integration) | The beta runs with the embedding model on a team laptop and the LLM on Google Cloud and the pilot participants can use it in the test sessions (D9); the prompt, chunking and retrieval settings are recorded; the question endpoint returns the answer and the interface page is connected to it. |
-| Verification and validation (6.4.11 Verification) | One formal run of all questions is scored once; the card reports correct answers and supported article references on the 30 in-scope questions, the penalty questions, the refusals and the response times, next to D5 and D6 (D8); 10 of 10 out-of-scope questions are declined; every answer is returned within 60 seconds; the ask precision and the ask recall of the clarifying question are reported on the 8 ambiguous questions (target at least 0.70 each) |
-| Verification and validation (6.4.11 Verification) | Every experiment run in the sprint has an experiment card in the experiment cards folder, and the card is listed in the index page. The card records the question tested, the settings and the parameter space, the data set used (development or test), the pass rule, the measured result, the decision made and one remaining uncertainty. The runs are tracked in W&B. |
+| Verification and validation (6.4.11 Verification) | One formal run of all questions is scored once; the card reports correct answers and supported article references on the 30 in-scope questions, the penalty questions, the refusals and the response times, next to D5 and D6 (D8); 10 of 10 out-of-scope questions are declined;  answer is returned within 60 seconds; the ask precision and the ask recall of the clarifying question are reported on the 8 ambiguous questions (target at least 0.70 each) |
+| Verification and validation (6.4.11 Verification) |  experiment run in the sprint has an experiment card in the experiment cards folder, and the card is listed in the index page. The card records the question tested, the settings and the parameter space, the data set used (development or test), the pass rule, the measured result, the decision made and one remaining uncertainty. The runs are tracked in W&B. |
 | Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-02, US-06, US-07, US-08, US-11 and US-12 are met and their test cases passed; a second member reviewed the work; the Product Owner accepted it. |
 | Re-evaluation (6.3.8 Quality assurance) | Actual hours are logged; the technical document and the ADRs are updated; the go/no-go material for the pilot is prepared. |
 
@@ -68,7 +68,7 @@ The "Column" cell names the AI life cycle stage (ISO/IEC 5338) of the work. Acce
 | Column | Definition of Done |
 |---|---|
 | Verification and validation (6.4.13 Validation) | The pilot is run and the results are reported against the Objective 1, 3 and 4 targets, as counts out of the participants who took part (D10). |
-| Deployment (6.4.12 Transition) | 	The release candidate is installed on the team laptop with the hosted LLM on Google Cloud reachable and the live demo script returns a response without an error for every question (D11). |
+| Deployment (6.4.12 Transition) | 	The release candidate is installed on the team laptop with the hosted LLM on Google Cloud reachable and the live demo script returns a response without an error for  question (D11). |
 | Verification and validation (6.4.11 Verification) | The release candidate is evaluated on the unseen question set after the last change (D11). |
 | Verification and validation (6.4.11 Verification, 6.4.13 Validation) | The acceptance criteria of US-01, US-02, US-03, US-04, US-05, US-06, US-08 US-10, US-12 and US-13 are met and their test cases passed; the Product Owner accepted them. |
 | Verification and validation (6.4.11 Verification) | Every experiment run in the sprint, including the retests of US-01, US-02, US-06 and US-12, has an experiment card with the question, the settings, the data set, the pass rule, the measured result, the decision and one remaining uncertainty, and is listed in the index page. |
