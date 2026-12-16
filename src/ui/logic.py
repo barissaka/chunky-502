@@ -1,16 +1,24 @@
 """Chunky web interface: the logic of the page that needs no Streamlit.
 
-Jira: US-07 / CHUNKY-185 (error messages, delay notice), US-01 / CHUNKY-163 (blank and long questions).
-Tests: tests/unit/test_pending_features.py (check_question, local_error).
+Jira: US-07 / CHUNKY-185 (error messages, delay notice), US-01 / CHUNKY-163 (blank and long questions),
+US-05 / CHUNKY-138 (coverage note).
+Tests: tests/unit/test_pending_features.py (check_question, local_error, load_documents, coverage_markdown).
 
 Kept apart from app.py because app.py draws the page as soon as it is imported, so its functions
 cannot be called from a unit test. Everything here is plain Python and imports no Streamlit.
 """
 from __future__ import annotations
 
+from datetime import date
+from pathlib import Path
+
 import requests
+import yaml
 
 from texts import T
+
+# added: zehranur, CHUNKY-138 (US-05). The document set of D1; the page reads it, nothing is copied into texts.py.
+DOCS_YAML = Path(__file__).resolve().parents[2] / "data" / "legal" / "documents.yaml"
 
 MAX_QUESTION_CHARS = 1000
 
@@ -92,3 +100,50 @@ def local_error(e: Exception, project: str) -> str:
     # The texts have no {code} or {project} any more; format() keeps working if one is added back.
     code = getattr(getattr(e, "response", None), "status_code", name)
     return T[key].format(code=code, project=project)
+
+
+# --- added: zehranur, CHUNKY-138 (US-05 AC1-AC3) ---
+def load_documents(path: Path = DOCS_YAML) -> list[dict]:
+    """Read the document set (D1) for the coverage note.
+
+    Args:
+        path: the document register, ``data/legal/documents.yaml`` by default.
+
+    Returns:
+        list[dict]: one item per text, in the order of the register, with ``code`` (``doc_code``),
+        ``title`` (``doc_title``), ``url`` (``source_url``) and ``accessed`` (the retrieval date as
+        ``datetime.date``, or ``None`` when the register has none).
+    """
+    with open(path, encoding="utf-8") as f:
+        documents = yaml.safe_load(f)["documents"]
+    out = []
+    for d in documents:
+        accessed = d.get("accessed")
+        if isinstance(accessed, str):
+            accessed = date.fromisoformat(accessed)
+        out.append({"code": d["doc_code"], "title": d["doc_title"], "url": d["source_url"], "accessed": accessed})
+    return out
+
+
+def coverage_markdown(documents: list[dict]) -> str:
+    """Build the coverage note shown under the heading: the note, then one line per text.
+
+    Each line is a Markdown link to the official source (Streamlit opens it in a new tab) followed by
+    the retrieval date as DD.MM.YYYY. A text without a retrieval date gets no date (US-05 AC3: "where a
+    text has a retrieval date").
+
+    Args:
+        documents: the list returned by ``load_documents``.
+
+    Returns:
+        str: Markdown text.
+    """
+    lines = [T["coverage_note"], ""]
+    for d in documents:
+        if d["accessed"]:
+            lines.append("- " + T["coverage_item"].format(title=d["title"], url=d["url"],
+                                                          accessed=d["accessed"].strftime("%d.%m.%Y")))
+        else:
+            lines.append(f"- [{d['title']}]({d['url']})")
+    return "\n".join(lines)
+# --- end of addition: zehranur, CHUNKY-138 ---
