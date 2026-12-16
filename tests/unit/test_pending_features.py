@@ -130,3 +130,36 @@ def test_rewrite_follow_up_into_a_full_question(follow_up, must, must_not):
     rewrite = _need("chunky.followup", "rewrite")
     q = rewrite(follow_up, HISTORY).lower()
     assert all(w in q for w in must) and not any(w in q for w in must_not)
+
+
+# ----------------------------------------------------------------------------- US-05 AC1-AC3 (CHUNKY-138)
+def test_load_documents_reads_the_six_texts_of_the_register():
+    """src/ui/logic.py: load_documents() -> [{code, title, url, accessed}] from data/legal/documents.yaml."""
+    load = _need("logic", "load_documents")
+    import helpers as H
+    docs = load()
+    assert [d["code"] for d in docs] == list(H.DOC_CODES)
+    for d in docs:
+        assert d["title"] and d["url"].startswith("https://www.mevzuat.gov.tr/"), d
+        assert d["accessed"] is not None, d
+
+
+def test_coverage_note_names_six_texts_with_links_and_dates():
+    """src/ui/logic.py: coverage_markdown(docs) -> note + one '[title](url) · ... DD.MM.YYYY' line per text."""
+    load = _need("logic", "load_documents")
+    build = _need("logic", "coverage_markdown")
+    from texts import T
+    docs = load()
+    md = build(docs)
+    assert md.startswith(T["coverage_note"])
+    for d in docs:
+        assert f"[{d['title']}]({d['url']})" in md                       # AC1 name, AC2 official link
+        assert d["accessed"].strftime("%d.%m.%Y") in md                   # AC3 retrieval date next to the name
+    assert md.count("](https://www.mevzuat.gov.tr/") == 6
+    assert len([s for s in T["coverage_note"].split(". ") if s.strip()]) <= 3   # a short note
+
+
+def test_text_without_a_retrieval_date_is_listed_without_a_date():
+    build = _need("logic", "coverage_markdown")
+    md = build([{"code": "X", "title": "Deneme", "url": "https://www.mevzuat.gov.tr/x", "accessed": None}])
+    assert "- [Deneme](https://www.mevzuat.gov.tr/x)" in md and "alındığı tarih" not in md.split("\n")[-1]

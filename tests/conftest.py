@@ -41,6 +41,16 @@ def _need(path):
     return path
 
 
+@pytest.fixture(autouse=True)
+def _interaction_log_in_tmp(tmp_path, monkeypatch):
+    """Send the interaction log (US-13) of every test to a temporary file.
+
+    added: zehranur, CHUNKY-222. The chat page writes each turn to logs/interaction-log.jsonl; without this,
+    the UI tests would add their stand-in questions to the operator's real log.
+    """
+    monkeypatch.setenv("CHUNKY_LOG_PATH", str(tmp_path / "interaction-log.jsonl"))
+
+
 @pytest.fixture(scope="session")
 def cfg():
     return yaml.safe_load(H.CONFIG.read_text(encoding="utf-8"))

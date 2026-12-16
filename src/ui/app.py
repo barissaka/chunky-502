@@ -31,7 +31,9 @@ import requests
 import streamlit as st
 
 from chunky.privacy import mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
+from chunky.interaction_log import write_turn  # added: zehranur, CHUNKY-222 (US-13)
 from logic import MAX_QUESTION_CHARS, DelayError, UIError, check_question, local_error  # added: zehranur, CHUNKY-185 (US-07)
+from logic import coverage_markdown, load_documents  # added: zehranur, CHUNKY-138 (US-05)
 from texts import DOC_NAMES, T
 
 ROOT = Path(__file__).resolve().parent
@@ -420,6 +422,10 @@ with col_new:
 # --- added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice under the heading ---
 st.caption(T["privacy_notice"])
 # --- end of addition: ekindenizozturk, CHUNKY-132 ---
+# --- added: zehranur, CHUNKY-138 (US-05 AC1-AC3), the six texts with their official links and retrieval dates ---
+# Shown on the main page, not in the sidebar: the sidebar is closed when the page opens.
+st.caption(coverage_markdown(load_documents()))
+# --- end of addition: zehranur, CHUNKY-138 ---
 # --- added: CHUNKY-226 (US-12), session history for follow-ups and clarifying questions ---
 def session_history(messages: list[dict]) -> list[dict]:
     """Return the earlier messages of the chat in the form ``chunky.answer.answer`` takes.
@@ -506,9 +512,10 @@ if asked and not busy:  # step 1: take the question
     if question is None:
         st.warning(T["empty_question"])
     else:
-        # added: ekindenizozturk, CHUNKY-132 (EN-32). ID and plate numbers are masked before the question
-        # is kept in the session, shown or sent (local pipeline and /ask service alike).
-        question = mask_personal_data(question)
+        # changed: zehranur, CHUNKY-222 (US-13). The user sees the question as typed; it is masked only where
+        # it leaves the open chat: before it is sent (step 2) and before it is logged (write_turn).
+        # was (ekindenizozturk, CHUNKY-132, EN-32): question = mask_personal_data(question), so the question was
+        # also shown masked. US-08 AC4 allows personal data inside the open chat, not beyond it.
         user_message = {"role": "user", "content": question}
         if note:  # longer than MAX_QUESTION_CHARS: cut; the warning is kept with the message, so it outlives st.rerun()
             user_message["note"] = T["input_too_long"].format(n=len(asked.strip()), max=MAX_QUESTION_CHARS)
@@ -527,11 +534,14 @@ if busy:  # step 2: answer the stored question
         failure: dict = {}  # added: zehranur, CHUNKY-185 (US-07). Filled when the answer fails
         try:
             history = session_history(st.session_state.messages[:-1])  # added: CHUNKY-226 (US-12)
-            result = answer_api(question, opts) if API_MODE else answer_local(question, history)  # changed: CHUNKY-226 (US-12). was: answer_local(question)
+            # added: zehranur, CHUNKY-222 (US-13). Only the masked question is sent (EN-32: the model provider and
+            # the /ask service receive only masked text); answer.py also masks the question and the history again.
+            sent = mask_personal_data(question)
+            result = answer_api(sent, opts) if API_MODE else answer_local(sent, history)  # changed: CHUNKY-222. was: (question, ...)
             text = result["answer"]
             if result.get("refused") and result.get("refusal_reason") not in (None, "not_in_corpus"):
                 text = T["refusal"].get(result["refusal_reason"], result["answer"])
-            if result.get("question") and result["question"] != question:
+            if result.get("question") and result["question"] != sent:  # changed: CHUNKY-222. was: != question
                 st.caption(T["interpreted_as"].format(q=result["question"]))
             show_answer(box, text, result)  # changed: barissaka, CHUNKY-130 (US-06). was: box.markdown(text)
         # --- changed: zehranur, CHUNKY-185 (US-07) ---
@@ -555,6 +565,30 @@ if busy:  # step 2: answer the stored question
         # --- end of change: zehranur, CHUNKY-185 ---
         if result:
             render_sources(result)
+    # --- added: zehranur, CHUNKY-222 (US-13), interaction log ---
+    # One line per turn, written after the answer or the error is shown. write_turn masks the
+    # question and the answer again (ID and plate numbers, AD-10) and writes no session or user id.
+    # A log failure must not break the chat, so only the error class goes to the terminal.
+    try:
+        if failure:
+            outcome = "error"
+            error_type = "timeout" if failure.get("delayed") else "error"
+        else:
+            outcome = "declined" if result.get("refused") else "answered"
+            error_type = None
+        write_turn(
+            question,
+            outcome,
+            answer=None if failure else text,
+            # The article IDs named in the answer; result["sources"] holds only cited articles that were retrieved.
+            articles=[] if failure else [s["id"] for s in result.get("sources", []) if s.get("id")],
+            seconds=None if failure else (result.get("timings") or {}).get("total_s"),
+            error_type=error_type,
+            clarifying=bool(result and result.get("clarifying")),
+        )
+    except Exception as e:  # noqa: BLE001
+        print(f"[app] interaction log not written: {type(e).__name__}", flush=True)
+    # --- end of addition: zehranur, CHUNKY-222 ---
     # changed: zehranur, CHUNKY-185 (US-07). was: {"role": "assistant", "content": text, "result": result}
     # An error message keeps result = None, so session_history (US-12) still leaves it out.
     st.session_state.messages.append({"role": "assistant", "content": text, "result": result, **failure})
