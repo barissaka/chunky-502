@@ -117,6 +117,25 @@ The page opens at http://localhost:8501. The first question takes about a minute
 
 Settings (model, prompt, `top_k`) are read from `config/rag.yaml`; the interface has no separate settings. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
 
+## Replacing a text of the document set (US-05)
+
+The assistant answers only from the six texts listed in `data/legal/documents.yaml` (D1); the page shows them with their official links and retrieval dates (US-05, [CHUNKY-138](https://chunky-502.atlassian.net/browse/CHUNKY-138)). When mevzuat.gov.tr publishes a newer consolidated version of one of them:
+
+1. Download the new Word version from the `source_url` of the text and save it as `.docx` over the old file in `data/legal/word/` (same file name).
+2. In `data/legal/documents.yaml`, update `accessed` (the download date), `latest_amendment` and `version_date` of that text. Do not add a text that is not one of the six.
+3. Rebuild the clean text, the chunks and the index:
+
+   ```powershell
+   python -m chunky.extract   # data/legal/word/*.docx -> data/clean/*.txt
+   python -m chunky.chunk     # data/clean/*.txt + documents.yaml -> data/chunks/chunks.jsonl
+   python -m chunky.index     # chunks.jsonl -> index/bge-m3/ (about 6 minutes on CPU)
+   ```
+
+4. Run `python -m pytest -m "unit or integration"`: `test_data_files.py` checks that the index holds exactly the current chunk file and only the six listed texts.
+5. Restart the interface (or the `/ask` service), which is the next deployment: from then on answers use the new version and the page shows the new retrieval date.
+
+Test of this path (TC-05-4, [CHUNKY-203](https://chunky-502.atlassian.net/browse/CHUNKY-203)): change one number in `data/clean/06_elektrikli_skuter.txt`, run steps 3 (`chunk` and `index` only) and 5, ask a question about that number and check that the answer gives the changed number; then restore the file with `git checkout data/clean data/chunks` and rebuild the index.
+
 ## Running the tests
 
 The automated tests are in `tests/` and run with pytest (installed by `pip install -r requirements.txt`). They call no model and need no index or Google Cloud login.
@@ -171,4 +190,4 @@ If `Activate.ps1` fails with "running scripts is disabled on this system", run
 
 Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
 
-In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.
+In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.

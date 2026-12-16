@@ -4,7 +4,7 @@ A small real HTTP server stands in for the /ask service (contract: docs/ask-endp
 with the status codes of the contract; the page runs in Streamlit's AppTest. No Google Cloud and no bge-m3
 are needed, so these tests run on every pull request.
 
-Stories: US-01, US-02, US-04, US-06, US-07, US-09, US-10.
+Stories: US-01, US-02, US-04, US-05, US-06, US-07, US-09, US-10.
 """
 from __future__ import annotations
 
@@ -112,6 +112,23 @@ def test_page_has_question_box_answer_area_and_turkish_placeholder(page):
     assert page.chat_input[0].placeholder == T["input_placeholder"]
     assert messages(page) == []                                         # empty answer area
     assert T["ask_heading"] in page_text(page)
+
+
+# ----------------------------------------------------------------------------- US-05 (CHUNKY-138)
+def test_page_shows_the_six_texts_with_official_links_and_dates(page):
+    """TC-05-1, TC-05-3 (page part): the note is on the page when it opens, with six links and six dates."""
+    from logic import load_documents
+    text = page_text(page)
+    assert T["coverage_note"] in text
+    for d in load_documents():
+        assert f"[{d['title']}]({d['url']})" in text
+        assert d["accessed"].strftime("%d.%m.%Y") in text
+    assert text.count("](https://www.mevzuat.gov.tr/") == 6
+
+
+def test_coverage_note_stays_after_a_question(page):
+    ask(page, "Kemer takmamanın cezası nedir?")
+    assert T["coverage_note"] in page_text(page)
 
 
 # ----------------------------------------------------------------------------- US-01 / US-02
