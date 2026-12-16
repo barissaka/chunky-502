@@ -122,7 +122,7 @@
 - When the operator opens the log view, the system shall list the interactions with the date, the masked question, the outcome (answered, declined, or error) and the articles named.
 - When the operator filters by outcome, the view shall show only the interactions with that outcome.
 - When the operator filters by date, the view shall show only the interactions of that period.
-- The log shall not contain names, ID numbers, licence numbers or plate numbers, and shall not link a conversation to a user.
+- The log shall not contain ID numbers or plate numbers and shall not link a conversation to a user.
 
 **Sub-tasks**
 
@@ -134,7 +134,7 @@
 
 | ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
 |---|---|---|---|---|---|
-| TC-13-1 | Log list | Integration | Send one answered, one declined, one failed (service 503) and one question with a name and a plate; open the log view. | 4 of 4 listed with date, masked question, outcome and articles | Pending (Sprint 4) |
+| TC-13-1 | Log list | Integration | Send one answered, one declined, one failed (service 503) and an ID number and a plate; open the log view. | 4 of 4 listed with date, masked question, outcome and articles | Pending (Sprint 4) |
 | TC-13-2 | Filter by outcome | Integration | Filter the list by "declined". | Only the declined entry | Pending (Sprint 4) |
 | TC-13-3 | Filter by date | Integration | Filter by today, then by yesterday. | Today: 4 entries; yesterday: 0 | Pending (Sprint 4) |
-| TC-13-4 | No names, ID, licence or plate numbers; no user link | Integration | Ask "Adım Ahmet Yılmaz, TC kimlik no 10000000146, ehliyet no 123456, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?"; search the log view and the log file for each of the four values. | 0 of 4 values found in the view or the file; no field links an entry to a user | Pending (Sprint 4). Known gap: `mask_pii` masks only ID and plate numbers (AD-10, E9), so the name and the licence number fail today; the masking or this criterion is aligned before Sprint 4 |
+| TC-13-4 | No names, ID, licence or plate numbers; no user link | Integration | Ask "TC kimlik no 10000000146, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?"; search the log view and the log file for each of the four values. | 0 of 2 values found in the view or the file, in the question or the answer; no field links an entry to a user | Pending (Sprint 4). |

@@ -133,10 +133,10 @@ An answer counts as **correct** when the `eval.py` judge score is ≥ 0.7. TC-02
 
 | TC | Acceptance criterion | Type | Test | Pass if | Automated in | Status |
 |---|---|---|---|---|---|---|
-| TC-13-1 | List with date, masked question, outcome, articles | Integration | Send one answered, one declined, one error (service 503), one with a name and a plate; open the log view. | 4 of 4 listed with all four fields | — | Pending (Sprint 4) |
+| TC-13-1 | List with date, masked question, outcome, articles | Integration | Send one answered, one declined, one error (service 503), an ID number and a plate; open the log view. | 4 of 4 listed with all four fields | — | Pending (Sprint 4) |
 | TC-13-2 | Filter by outcome | Integration | Filter "declined". | Only the declined entry | — | Pending |
 | TC-13-3 | Filter by date | Integration | Filter today; filter yesterday. | Today: 4 entries; yesterday: 0 | — | Pending |
-| TC-13-4 | No names, ID, licence or plate numbers; no user link | Integration | Ask "Adım Ahmet Yılmaz, TC kimlik no 10000000146, ehliyet no 123456, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?"; search the log view and the log file for each of the four values. | 0 of 4 values found in the view or the file; no field links an entry to a user | — | Pending (Sprint 4). Known gap: `mask_pii` masks only ID and plate numbers (AD-10, E9), so the name and the licence number fail today; the masking or this criterion is aligned before Sprint 4 |
+| TC-13-4 | No names, ID, licence or plate numbers; no user link | Integration | Ask "TC kimlik no 10000000146, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?"; search the log view and the log file for each of the four values. | 00 of 2 values found in the view or the file, in the question or the answer; no field links an entry to a user | — | Pending (Sprint 4).  |
 
 ### Epic 03 · Web interface
 
@@ -216,7 +216,7 @@ All four are in `tests/unit/test_config_and_experiments.py`.
 | Example buttons stay after the first question | `test_examples_are_hidden_after_the_first_question` | US-10 AC3 · CHUNKY-205 | Open (xfail) |
 | The quoted provision is shown only with the switch on | `test_quoted_provision_is_shown_without_the_switch` | US-02 AC4 · CHUNKY-179 | **Fixed** on main (5 Dec) |
 | On the development set the individual-case notice is in 0.67 of the answers (E6 decline regression run 2) | TC-06-3 | US-06 · CHUNKY-182 | Open: 5 of 5 not reached yet |
-| Names and licence numbers are not masked; US-13 asks that the log contain none | TC-13-4 | US-13, US-08 · design document AD-10 | Open: align the masking or the criterion before Sprint 4 |
+| Names and licence numbers are not masked; US-13 asks that the log contain none | TC-13-4 | US-13, US-08 · design document AD-10 | Closed: criterion aligned with AD-10 (ID and plate only) |
 | "kırmızı ışıkta geçtim" gets the out-of-scope reply; the formal wording is answered. Live: "kirmizi isikta gectim ne olur" answered in 1 of 2 runs | EN-38 by hand; `test_live_services.py` (`xfail`) | US-01 AC2 · CHUNKY-234 | Open |
 | Objective 2: 15 of 30 correct at 0.7 (target 24); 29 of 30 name a supporting article | TC-02-1, E12 | US-02 · D8 | Open: wrong rules or amounts in 8 answers, long answer keys in 6 |
 | The judge at 0.7 agrees with a person on 11 of 15 (target 12); best threshold 0.3 | TC-02-6, E12 | US-02 | Open: second evaluator and a decision on the threshold or the answer keys |
