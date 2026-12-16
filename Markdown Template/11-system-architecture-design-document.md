@@ -2,7 +2,7 @@
 
 | Team | Sprint | Status | Last updated | Updated by |
 |---|---|---|---|---|
-| Chunky | Sprint 3 | draft | 2026-12-05 | Özge Çalışkan |
+| Chunky | Sprint 3 | draft | 2026-12-16 | Özge Çalışkan |
 
 ## 1. Summary
 
@@ -53,7 +53,7 @@ Each goal names the objective in the [Project Executive Summary](03-project-canv
 
 ![Chunky system architecture v1](../images/architecture-v1-local.png)
 
-Editable source: `docs/images/architecture-v1-local.svg`. The Mermaid diagram in 3.1 is the current design, for GitHub rendering and diffs; the PNG still shows v1.2 (a reranker box, the full query guard, the interaction log as built and no reference expansion). The evaluation flow in 3.2 exists only as Mermaid. Confluence does not render Mermaid; attach the PNG to the Confluence page by hand after each sync.
+Editable source: `docs/images/architecture-v1-local.svg`. The Mermaid diagram in 3.1 is the current design, for GitHub rendering and diffs; the PNG still shows v1.2 (a reranker box, the full query guard, the interaction log as built and no reference expansion). The evaluation flow in 3.2 exists only as Mermaid. Confluence does not render Mermaid, and the image above is the outdated v1.2; an image of the current design (3.1 and 3.2) is added in Sprint 4.
 
 ### 3.1 Runtime: indexing and question answering
 
@@ -103,7 +103,7 @@ flowchart LR
     style online fill:#FFFFFF,stroke:#C9D3DE
 ```
 
-Solid arrows are data flow. Dotted arrows from the indexer and the retriever show that both use the same embedding model, so chunks and questions share one vector space. The dotted arrow into the chat UI is an early exit: an empty question is not sent, and no LLM is called. The dotted arrow to the interaction log is a planned flow (the log is not built). Out-of-scope questions reach the LLM, and its reply is replaced by the fixed decline sentence (AD-10). The LLM is a hosted model on Google Cloud Vertex AI (AD-03) and the only component outside the laptop. If the embedding model or reranker chosen in AD-04 or AD-05 is a hosted service, it is called in the same way and receives only masked text. Box outline colour: green = data store, amber = model, navy = component (own code or library).
+Solid arrows are data flow. Dotted arrows from the indexer and the retriever show that both use the same embedding model, so chunks and questions share one vector space. The dotted arrow into the chat UI is an early exit: an empty question is not sent, and no LLM is called. The dotted arrow to the interaction log is a planned flow (the log is not built). Out-of-scope questions reach the LLM, and its reply is replaced by the fixed decline sentence (AD-10). The LLM is a hosted model on Google Cloud Vertex AI (AD-03) and the only component outside the laptop. The embedding model runs on the laptop (AD-04), and there is no reranker (AD-05). Box outline colour: green = data store, amber = model, navy = component (own code or library).
 
 ### 3.2 Evaluation
 
@@ -151,7 +151,7 @@ The default-state baseline (D3) is a timed test with people and no system, so it
 | Answer generator | One LLM call per turn that receives the question, the top articles and the masked last turn of the session, with the prompt `answer_v5` (AD-11). The reply is text: either one clarifying question, which starts with the fixed sentence "Netleştirmem gereken bir nokta var:" and lists its options (`src/chunky/clarify.py`), or an answer with the IDs of the articles it rests on. A reply in which the model says the texts do not cover the question is replaced by the fixed decline sentence (`is_decline` in `src/chunky/guard.py`). Citation check: cited IDs that were not among the articles given to the model are returned as `unknown_citations`; the page warns about them and leaves them out of the sources, but they are not removed from the answer text. If the LLM cannot be reached or does not reply within 60 s, the turn ends with an error message (section 5, Answer format). The quoted provision and version date shown to the user are taken from the vector store by article ID, not generated | Python, own code (`src/chunky/answer.py`); prompts versioned in `prompts/`; parameters in `config/rag.yaml` | — |
 | LLM gateway | Single client through which every LLM call passes (`call_llm`). Reads backend, model name, model version and generation settings from `config/rag.yaml`; records input and output tokens per call for cost reporting. The request waits at most `timeout_s` = 60 s, with `attempts` = 1 (AD-16). If the endpoint cannot be reached, returns an error or does not reply in time, the gateway raises the error, and the page shows its message; there is no fallback model (AD-03) | Baseline: `requests` 2.34.2 to the OpenAI-compatible chat completions endpoint of Vertex AI, authenticated with Google Application Default Credentials (`google-auth` 2.62.2; `gcloud auth application-default login`), so no API key is stored (AD-03) | requests 2.34.2; google-auth 2.62.2 |
 | LLM backend | Generates clarifying questions and answers | Hosted model on Google Cloud Vertex AI, paid from the course credit (AD-03): `openai/gpt-oss-120b-maas`, us-central1, temperature 0; no fallback model. The model experiment planned for Sprint 3 was not run | AI SBOM: gpt-oss-120b |
-| Interaction log | Planned: keeps masked turns, guard decisions, retrieved article IDs, answers, declines, errors and timings, so that false rejections and wrong answers can be reviewed. **Not built** (US-13, Sprint 4); what it may keep is fixed in the privacy review ([EN-32](../docs/testing/privacy-review-EN-32.md)). Today the system writes no file while it runs | Local JSON Lines file on the host laptop, in `.gitignore` | — |
+| Interaction log | Planned: keeps masked turns, guard decisions, retrieved article IDs, answers, declines, errors and timings, so that false rejections and wrong answers can be reviewed. **Not built** (US-13, Sprint 4); what it may keep is fixed in the privacy review ([EN-32](https://github.com/barissaka/chunky-502/blob/main/docs/testing/privacy-review-EN-32.md)). Today the system writes no file while it runs | Local JSON Lines file on the host laptop, in `.gitignore` | — |
 | Evaluation runner | Runs the question sets (section 5, Evaluation) through the RAG pipeline, with the same `answer()` as the chat UI, and through the long-context baselines; feeds scripted replies to clarifying questions; records answers, articles, tokens and timings in `docs/eval/runs/` | Python, own code in the notebooks (`notebooks/`) | — |
 | Long-context baseline | Answers the trial questions from the full document set with no retrieval (all six texts in context, 447,423 tokens with the system prompt) | E3: Claude Sonnet 5.5 (`claude-sonnet-5-5`, 1M-token context) through the Anthropic Messages API, `anthropic` 2.8.0 (`run.py`), with prompt caching of the corpus; prompt `prompts/baseline_v1_system.txt` ([E3](12-experiment-cards/E3-claude-longcontext-baseline.md)). E7: `deepseek-v4.1-flash` on the Evren platform, prompt `evren_v1_system` ([E7](12-experiment-cards/E7-deepseek-evren-longcontext.md)) (AD-13) | AI SBOM: Claude Sonnet 5.5; DeepSeek V4.1 Flash; anthropic 2.8.0 |
 | Scorer and judge | Computes all metrics automatically (section 5, Evaluation): rule-based checks plus reference-based metrics against the D2 answer key, with a judge model that is not the generator | `eval.py`: DeepEval 4.3.4 GEval for correctness and the out-of-scope rubric, pass threshold 0.7; judge Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API; rule-based article and paragraph citation scores (AD-12) | deepeval 4.3.4; pandas 3.1.1; anthropic 2.8.0 |
@@ -219,9 +219,9 @@ Every user turn passes through the following steps. A step that ends the turn sa
 
 ### Evaluation
 
-All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-scope questions with the answer key written from the legal texts. The current version of D2 is [`docs/eval/eval-set-v2.csv`](../docs/eval/eval-set-v2.csv) (the FINAL set); all formal runs use it. Every metric is reported by question type, and every run is logged in Weights & Biases with its configuration, prompt version, dataset version and model versions. The model versions are pinned for the runs of D5, D6 and D8, and each run is scheduled at least 3 days before its milestone (Major Activities row 13). The unseen set supplied by the Project Review Committee is run once, for D11.
+All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-scope questions with the answer key written from the legal texts. The current version of D2 is [`docs/eval/eval-set-v2.csv`](https://github.com/barissaka/chunky-502/blob/main/docs/eval/eval-set-v2.csv) (the FINAL set); all formal runs use it. Every metric is reported by question type, and every run is logged in Weights & Biases with its configuration, prompt version, dataset version and model versions. The model versions are pinned for the runs of D5, D6 and D8, and each run is scheduled at least 3 days before its milestone (Major Activities row 13). The unseen set supplied by the Project Review Committee is run once, for D11.
 
-**Development and test sets.** Ten in-scope questions were selected from the 40 questions of D2 v1 for the trial set ([`docs/eval/trial_in_scope_10.csv`](../docs/eval/trial_in_scope_10.csv)); they are the development set. The pipeline is tuned on them (E1, E2, the Sprint 3 retrieval spike and model experiment), and they are not counted in any formal test score, so that tuning does not bias the results. Ten new questions, not used for tuning, are added to D2 in their place, so the test set used for the formal runs again has 40 questions. The 10 out-of-scope questions K01–K10 were used to tune the decline prompt (E10), so `eval-set-v2` replaces them with K11–K20. Scores on the development set are reported as development scores, not as a check of the Objective 2 target.
+**Development and test sets.** Ten in-scope questions were selected from the 40 questions of D2 v1 for the trial set ([`docs/eval/trial_in_scope_10.csv`](https://github.com/barissaka/chunky-502/blob/main/docs/eval/trial_in_scope_10.csv)); they are the development set. The pipeline is tuned on them (E1, E2, E4, E5 and E6), and they are not counted in any formal test score, so that tuning does not bias the results. Ten new questions, not used for tuning, are added to D2 in their place, so the test set used for the formal runs again has 40 questions. The 10 out-of-scope questions K01–K10 were used to tune the decline prompt (E10), so `eval-set-v2` replaces them with K11–K20. Scores on the development set are reported as development scores, not as a check of the Objective 2 target.
 
 | Set | Role | Used in |
 |---|---|---|
@@ -252,9 +252,9 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 - *Default-state baseline (D3).* Participants answer comparable D2 questions with the official texts and a web search, without the assistant. The median time to a correct answer and the number of places consulted are recorded in Sprint 1. The pilot report (D10) compares the time with the assistant against this value.
 - *Long-context baseline (D5).* Claude Sonnet 5.5 (1M-token context) receives all six texts with no retrieval (447,423 tokens with the system prompt) and answers the 20 questions of the trial set (10 in scope, 10 out of scope), scored by the same `eval.py` and judge as the RAG pipeline ([E3](12-experiment-cards/E3-claude-longcontext-baseline.md)). In Sprint 2 it was run once on the full set: in-scope judge score 0.80 (8 of 10 pass), article recall 0.92, out-of-scope judge score 0.42; cost about 2.1 USD with prompt caching. In Sprint 3 the same setup was repeated with `deepseek-v4.1-flash` on the Evren platform ([E7](12-experiment-cards/E7-deepseek-evren-longcontext.md)): 6 of 10 in scope (judge score 0.74), strict decline 9 of 10, article precision 0.81, about 15 times slower than E3; the system prompt also differed, so the gap is not a model-only effect.
 
-**Formal run (D8, [E12](12-experiment-cards/E12-mvp-validation.md), 5 Dec 2026).** The beta on `eval-set-v2`, one run, judge threshold 0.7: 15 of 30 in-scope answers correct (Objective 2 target 0.80: not met), 29 of 30 name a supporting article (met), 8 of 10 out-of-scope questions declined, 1 of 30 in-scope questions wrongly declined, hit@8 1.00 and article recall@8 0.86, 40 of 40 answers within 60 s (median 4.7 s). Retrieval is not the bottleneck: the losses are wrong rules or amounts (8), long answer keys covered only in part (6) and one wrong decline. Five correct answers score exactly 0.7 (R-17), and a person marking 15 answers agrees with the judge on 11 (TC-02-6 fails); the card also reports the share at a threshold of 0.3 (0.83), which was fitted on the same answers and is not the result. The RAG pipeline is not run with the long-context generation model (team decision, 14/11/2026); the RAG–long-context comparison uses the two baselines as they are, so it does not separate the effect of retrieval from that of the generation model (AD-13).
+**Formal run (D8, [E12](12-experiment-cards/E12-mvp-validation.md), 5 Dec 2026).** The beta on `eval-set-v2`, one run, judge threshold 0.7: 15 of 30 in-scope answers correct (Objective 2 target 0.80: not met), 29 of 30 name a supporting article (met), 8 of 10 out-of-scope questions declined, 1 of 30 in-scope questions wrongly declined, hit@8 1.00 and article recall@8 0.86, 40 of 40 answers within 60 s (median 4.7 s). Retrieval is not the bottleneck for single-article questions and questions with several articles of one text (every supporting article reaches the model in 12 of these 13), but for questions that need articles of several texts article recall@8 is 0.74, and in 3 of the 6 wrong answers of this type (S18, S22, and N05, the wrong decline) supporting articles never reached the model. By what the answers do wrong, the losses are wrong rules or amounts (8), long answer keys covered only in part (6) and one wrong decline (N05, most of whose supporting articles were not retrieved). Five correct answers score exactly 0.7 (R-17), and a person marking 15 answers agrees with the judge on 11 (TC-02-6 fails); the card also reports the share at a threshold of 0.3 (0.83), which was fitted on the same answers and is not the result. The RAG pipeline is not run with the long-context generation model (team decision, 14/11/2026); the RAG–long-context comparison uses the two baselines as they are, so it does not separate the effect of retrieval from that of the generation model (AD-13).
 
-**Latency budget.** Proposed: median full-answer time of at most 30 seconds on the host laptop, so that reading time still fits within the 2-minute median of Objective 1; US-11 adds that every answer is complete within 60 seconds. First measurement ([E1](12-experiment-cards/E1-baseline.md)): median 26.6 s, p95 62.1 s. Sprint 3 pipeline (reference expansion, `answer_v5`, 60 s limit): in E8, 135 turns with p95 under 8 s and the slowest answer 46.3 s; on the 40 questions of `Eval_Set_1` on 5 Dec 2026, 40 of 40 within 60 s, median 6.2 s, longest 9.6 s ([E11](12-experiment-cards/E11-response-time.md)). The proposed budget is met. About 3 in 100 model calls stalled for 65–125 s in November (E11); the 60 s limit turns such a call into the delay notice (AD-16).
+**Latency budget.** Accepted (Sprint 3, measured): median full-answer time of at most 30 seconds on the host laptop, so that reading time still fits within the 2-minute median of Objective 1; US-11 adds that every answer is complete within 60 seconds. First measurement ([E1](12-experiment-cards/E1-baseline.md)): median 26.6 s, p95 62.1 s. Sprint 3 pipeline (reference expansion, `answer_v5`, 60 s limit): in E8, 135 turns with p95 under 8 s and the slowest answer 46.3 s; on the 40 questions of `Eval_Set_1` on 5 Dec 2026, 40 of 40 within 60 s, median 6.2 s, longest 9.6 s ([E11](12-experiment-cards/E11-response-time.md)). The budget is met. About 3 in 100 model calls stalled for 65–125 s in November (E11); the 60 s limit turns such a call into the delay notice (AD-16).
 
 ### Interfaces
 
@@ -263,7 +263,7 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 | Source texts | Text extraction & cleaning | Word file from `data/legal/word/` | local `.docx` file |
 | Text extraction & cleaning | Chunker | clean text, one file per text in `data/clean/` | UTF-8 `.txt` in the repository |
 | Chunker | Indexer | chunks with metadata, `data/chunks/chunks.jsonl` | JSON Lines in the repository |
-| Indexer | Embedding model | chunk texts | local call or HTTPS, depending on AD-04 |
+| Indexer | Embedding model | chunk texts | Python call, in process (bge-m3 on the host CPU, AD-04) |
 | Indexer | Vector store | vectors + metadata | numpy arrays and JSON Lines files written to `index/bge-m3/` (AD-06) |
 | AI user | Chat UI | question, or the selected option of a clarifying question; opening a source section | browser on the host laptop, HTTP on localhost |
 | Chat UI | PII masker | raw turn + session history | Python call |
@@ -271,10 +271,10 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 | PII masker, query guard, retriever | Interaction log | masked turns, decisions, article IDs, timings (not built; US-13, Sprint 4) | JSON Lines, local file |
 | Query guard | Chat UI | message for an empty or too long question | Python call |
 | Query guard | Retriever | validated question + the user's previous question in the session | Python call |
-| Retriever | Embedding model | retrieval query text | local call or HTTPS, depending on AD-04 |
+| Retriever | Embedding model | retrieval query text | Python call, in process (bge-m3 on the host CPU, AD-04) |
 | Retriever ⇄ Vector store | | query vector out; candidate articles with scores back | numpy arrays loaded in process; exhaustive search and filters in Python (AD-06) |
-| Retriever | Reranker | candidate articles | Python objects, in process (or HTTPS if AD-05 chooses a hosted service) |
-| Reranker | Answer generator | top-n articles with scores | Python objects, in process |
+| Retriever | Reference expansion | top 8 articles | Python objects, in process (AD-15) |
+| Reference expansion | Answer generator | the top 8 articles followed by the articles they refer to; no reranker (AD-05) | Python objects, in process |
 | Answer generator | LLM gateway | clarify-or-answer prompt with articles and masked history | Python call |
 | LLM gateway | LLM backend | chat request; full response (not streamed), at most 60 s | OpenAI-compatible chat completions API over HTTPS to Google Cloud Vertex AI |
 | Answer generator | Chat UI | clarifying question with options, or answer with cited articles, quoted provisions and version dates, or the decline sentence; on failure an exception that the page turns into an error message | Python call returning a dict (not streamed) |
@@ -289,7 +289,8 @@ All metrics are computed automatically (AD-12) on D2: 30 in-scope and 10 out-of-
 |---|---|---|
 | Development and internal testing (Sprints 1–3) | Each member's laptop, from the same repository and `config/rag.yaml`: Python 3.12 in a `.venv` virtual environment; the project is installed as the package `chunky` with `pip install -e .`; the chat page's dependencies are in `src/ui/requirements.txt`. Notebook outputs are committed, so that results are visible in the repository (`nbstripout` was removed in Sprint 3). Dependency versions are pinned in `pyproject.toml` and listed in the SBOM. Unit and integration tests in `tests/` run on every pull request (GitHub Actions, `.github/workflows/tests.yml`). The LLM on Vertex AI is reached with the member's Google credentials (Application Default Credentials); no API key is stored | Each member opens the chat page locally |
 | Alpha, D7 (Sprint 2) | Host laptop | Development team, on the host laptop |
-| Beta, D9 (Sprint 3) and pilot, D10 (Sprint 4) | Host laptop | Pilot participants use the chat page on the host laptop during their session |
+| Beta, D9 (Sprint 3) | Host laptop | Development team; the formal run D8 (E12) |
+| Pilot, D10 (Sprint 4) | Host laptop | Pilot participants use the chat page on the host laptop during their session |
 | Release candidate and live demo, D11 (30 Dec 2026) | Host laptop | Projected from the host laptop |
 
 No component is deployed to Google Cloud. The host laptop needs an internet connection for the LLM calls only, and only masked text leaves the laptop. There is no fallback model (AD-03): if Vertex AI cannot be reached, the chat page shows the connection-error message (section 5, Answer format), so the demo depends on the connection to Vertex AI. Resources (laptop, accounts, model downloads) are listed in [Facilities & Resources](03-project-canvas/09-facilities-and-resources.md).
@@ -307,7 +308,7 @@ No component is deployed to Google Cloud. The host laptop needs an internet conn
 | C-07 No connection to EGM systems or e-Devlet | No such interface exists |
 | C-08 Budget | Gateway records tokens per call; cost per question reported; long-context baseline run with prompt caching (about 2.1 USD, E3) |
 | C-11 No advice on an individual case | Individual-case rule in the prompt; fixed no-advice notice at the end of the answer (US-06) |
-| C-12 No personal data stored | PII masker before the question is shown, kept, searched or sent to the model; session history only in the browser session; no file written while the system runs ([privacy review EN-32](../docs/testing/privacy-review-EN-32.md)) |
+| C-12 No personal data stored | PII masker before the question is shown, kept, searched or sent to the model; session history only in the browser session; no file written while the system runs ([privacy review EN-32](https://github.com/barissaka/chunky-502/blob/main/docs/testing/privacy-review-EN-32.md)) |
 
 ## 6. Decisions
 
@@ -387,7 +388,7 @@ There is no fallback model. If the Vertex AI endpoint cannot be reached or retur
 
 **Status:** accepted (hosted on Google Cloud Vertex AI, gpt-oss-120b, no fallback model; the model experiment was not run in Sprint 3)
 
-### AD-04: Embedding model — bge-m3 for the baseline; final choice in the retrieval spike
+### AD-04: Embedding model — bge-m3 (comparison with Qwen3-Embedding not run)
 
 **Context:** The model must handle Turkish legal text, embed the whole document set and every question within the latency budget, and fit next to the other local components.
 
@@ -400,11 +401,11 @@ There is no fallback model. If the Vertex AI endpoint cannot be reached or retur
 | multilingual-e5-large (local) | Widely used multilingual baseline | Shorter input limit; long articles need sub-chunks |
 | Hosted embedding (EVREN if offered, Google Cloud or Azure) | Strong quality; no local memory | Index and every question depend on the network and cost credit |
 
-**Decision:** The baseline uses `BAAI/bge-m3` (revision `5617a9f61b028005a4858fdac845db406aefb181`, FP32 on the host CPU). Its reference library, FlagEmbedding, could not be loaded on the host laptop because Windows Application Control blocked a DLL of one of its dependencies (`pyarrow`); the model is therefore run directly with `transformers` and `torch`, with the dense vector taken from the first token and the sparse (lexical) weights from the model's `sparse_linear` layer. The chunk `text` is embedded as it is; a separate embedding text (heading + body without the "MADDE N –" prefix) was considered and not adopted. Retrieval scores each chunk as dense similarity + 0.3 × sparse match (hybrid) and passes the top 8 articles to the generator: [E2](12-experiment-cards/E2-retrieval-mode-and-k.md) chose hybrid over dense-only retrieval at k = 5 with a sparse weight of 0.3 (dense-only was not run at larger k), and k = 8 over 5 and 10, on the development set (values in `config/rag.yaml`). The final model is chosen in the retrieval spike at the start of Sprint 3, which compares bge-m3 with Qwen3-Embedding 0.6B on the development set by Recall@k, article recall@k and MRR, with indexing time and per-question time. The model name is read from `config/rag.yaml`, so every candidate runs with the same code.
+**Decision:** The baseline uses `BAAI/bge-m3` (revision `5617a9f61b028005a4858fdac845db406aefb181`, FP32 on the host CPU). Its reference library, FlagEmbedding, could not be loaded on the host laptop because Windows Application Control blocked a DLL of one of its dependencies (`pyarrow`); the model is therefore run directly with `transformers` and `torch`, with the dense vector taken from the first token and the sparse (lexical) weights from the model's `sparse_linear` layer. The chunk `text` is embedded as it is; a separate embedding text (heading + body without the "MADDE N –" prefix) was considered and not adopted. Retrieval scores each chunk as dense similarity + 0.3 × sparse match (hybrid) and passes the top 8 articles to the generator: [E2](12-experiment-cards/E2-retrieval-mode-and-k.md) chose hybrid over dense-only retrieval at k = 5 with a sparse weight of 0.3 (dense-only was not run at larger k), and k = 8 over 5 and 10, on the development set (values in `config/rag.yaml`). A comparison with Qwen3-Embedding 0.6B on the development set was planned for the retrieval spike at the start of Sprint 3 but was not run (see the update below), so bge-m3 is the model of the beta. The model name is read from `config/rag.yaml`, so every candidate runs with the same code.
 
 **Consequences:** Changing the model rebuilds the index. The input limit of the chosen model sets the sub-chunking threshold (AD-08): with bge-m3 (8,192 tokens) no unit needs sub-chunks; the largest unit has 6,603 tokens. Building the index takes 347 s on the host CPU.
 
-**Evidence:** [E1](12-experiment-cards/E1-baseline.md), [E2](12-experiment-cards/E2-retrieval-mode-and-k.md), `notebooks/04_index_check.ipynb`; retrieval spike, start of Sprint 3.
+**Evidence:** [E1](12-experiment-cards/E1-baseline.md), [E2](12-experiment-cards/E2-retrieval-mode-and-k.md), `notebooks/04_index_check.ipynb`.
 
 **Update (2026-12-05):** The embedding comparison of the retrieval spike was not run in Sprint 3; its reranker part was run as E4 (AD-05), and the next retrieval change was reference expansion (E5, AD-15). bge-m3 with hybrid retrieval of the top 8 articles stays.
 
@@ -412,7 +413,7 @@ There is no fallback model. If the Vertex AI endpoint cannot be reached or retur
 
 **Status:** accepted: bge-m3; the comparison with Qwen3-Embedding was not run
 
-### AD-05: Reranker — none in the baseline; chosen in the retrieval spike
+### AD-05: Reranker — none (measured in E4)
 
 **Context:** A reranker can raise precision when the embedding model is small, at a cost in latency.
 
@@ -425,7 +426,7 @@ There is no fallback model. If the Vertex AI endpoint cannot be reached or retur
 | Hosted reranking service (EVREN if offered, Google Cloud or Azure) | No local load | Network and cost per question; Turkish support to be checked |
 | No reranker | One component fewer; fastest | Precision depends entirely on the embedding model |
 
-**Decision:** No reranker (`rerank: false` in `config/rag.yaml`). The reranker can always be switched off in configuration.
+**Decision:** No reranker. The pipeline has no reranking step; `src/chunky/rerank.py` is used only by the E4 notebook.
 
 **Update (2026-11-29, E4):** bge-reranker-v2-m3 and Qwen3-Reranker-0.6B were measured on the development set against hybrid retrieval with 8 articles, with 20 or 30 candidates and 5 or 8 articles kept. bge-reranker-v2-m3 ordered the candidates better (article recall@5 0.86 against 0.79, MRR up to 0.86 against 0.76), but kept fewer supporting articles than the baseline (18 of 23 with 5 articles, 19 with 8, against 20) and took 43 to 66 seconds per question on the host CPU, which breaks the 60-second limit of US-11. Qwen3-Reranker-0.6B ranked worse and took 78 to 118 seconds. Neither is adopted. Most remaining misses are articles that retrieval does not return at all (relevant only through a cross-reference), which a reranker cannot fix; this is addressed next by adding the articles that the retrieved articles refer to (E5).
 
@@ -547,9 +548,9 @@ No encoder classifier for injection or intent and no name detection are used.
 - *Advice on an individual case* is handled by the prompt, not by a pattern rule (US-06, CHUNKY-182): the model states what the texts say, gives no advice and ends with the fixed no-advice notice. US-06 asks for exactly this behaviour, which a refusal sentence would not give. Wordings that advise are flagged by `find_advice_phrases` for a person to read; the check does not catch every form ("-malısınız").
 - *Out of scope:* the prompt asks for the fixed decline sentence, and a reply that says the texts do not cover the question is replaced by it (`is_decline`). On K01–K10, 7 of 10 are declined with `answer_v3` and with `answer_v5`; the three answered ones are answered from articles on a neighbouring topic, which is a retrieval cause ([E10](12-experiment-cards/E10-decline-prompt.md)). The prompt was not tuned further on these questions.
 - *Prompt injection:* the pattern list is not built, and `answer_v5` has no rule against it; it is planned for Sprint 4 (R-16, C-13, Major Activities row 30).
-- *Logging:* no interaction log is written; what it may keep is fixed in the privacy review ([EN-32](../docs/testing/privacy-review-EN-32.md)).
+- *Logging:* no interaction log is written; what it may keep is fixed in the privacy review ([EN-32](https://github.com/barissaka/chunky-502/blob/main/docs/testing/privacy-review-EN-32.md)).
 
-**Evidence:** Approval e-mail of the course assistant; [E9](12-experiment-cards/E9-personal-data.md); [E10](12-experiment-cards/E10-decline-prompt.md); [privacy review EN-32](../docs/testing/privacy-review-EN-32.md).
+**Evidence:** Approval e-mail of the course assistant; [E9](12-experiment-cards/E9-personal-data.md); [E10](12-experiment-cards/E10-decline-prompt.md); [privacy review EN-32](https://github.com/barissaka/chunky-502/blob/main/docs/testing/privacy-review-EN-32.md).
 
 **Owner and date:** Özge Çalışkan, 2026-10-25; updated November 2026, 2026-11-22 and 2026-12-05
 
@@ -577,7 +578,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 
 **Update (2026-11-29, E6):** The clarify-or-answer rule was built as rule 4 of the prompt `answer_v5`, chosen over `answer_v3` (answers every case, never asks) and `answer_v4` on the 12 development cases of `dev-clarify-v1` with a scripted reply to each clarifying question: ask recall 1.00 and ask precision 0.92, no second clarifying question. One previous question is joined for retrieval and the last turn is passed to the model (`history_questions: 1`). A clarifying question starts with a fixed sentence and lists its options, which the page shows as buttons (US-12). Open points: the assumption is not always stated at the start (TC-12-4), and one answer gave a wrong fine band (DCL-10).
 
-**Update (2026-12-05, CHUNKY-227):** On the test set AMBIG-8 (8 cases, 3 repeats, not used for tuning), `answer_v5` does not meet US-12. The run was made on AMBIG-8 v1; one label was corrected after the run (ACL-01, *ask* → *assume*, for consistency with ACL-08), and a *table* or *assume* case was then counted as correct when the answer gives every key number, with or without a Markdown table. With that rule: ask recall 0.33 and ask precision 0.33 (target 0.70, R-15), one *table* case (ACL-06) and one *assume* case (ACL-08) fail, no second clarifying question, and the answer after the scripted reply was correct in 0 of 2 (ACL-03: the paragraphs of KTK Art. 31 were counted wrongly). Causes: ACL-02's articles not retrieved, so the reply is the decline sentence; asking where the case has a usual value; an incomplete answer; instability at temperature 0; one call hit the 60 s limit. The development result does not carry over to new cases. On the three ambiguous questions of D2, the formal run (D8, E12) handled the missing condition in 3 of 3 (assume, table, table; precision 0.38, since five other answers also used a table or an assumption), but none of the three answers was judged correct. The prompt is not changed on the test sets; the next change needs a new development set (Sprint 4).
+**Update (2026-12-05, CHUNKY-227):** On the test set AMBIG-8 (8 cases, 3 repeats, not used for tuning), `answer_v5` does not meet US-12. The run was made on AMBIG-8 v1; one label was corrected after the run (ACL-01, *ask* → *assume*, for consistency with ACL-08), and a *table* or *assume* case was then counted as correct when the answer gives every key number, with or without a Markdown table. On v1, before these changes, ask recall is 0.22 and ask precision 0.33; with that rule (v1.1): ask recall 0.33 and ask precision 0.33 (target 0.70, R-15), one *table* case (ACL-06) and one *assume* case (ACL-08) fail, no second clarifying question, and the answer after the scripted reply was correct in 0 of 2 (ACL-03: the paragraphs of KTK Art. 31 were counted wrongly). Causes: ACL-02's articles not retrieved, so the reply is the decline sentence; asking where the case has a usual value; an incomplete answer; instability at temperature 0; one call hit the 60 s limit. The development result does not carry over to new cases. On the three ambiguous questions of D2, the formal run (D8, E12) handled the missing condition in 3 of 3 (assume, table, table; precision 0.38, since five other answers also used a table or an assumption), but none of the three answers was judged correct. The prompt is not changed on the test sets; the next change needs a new development set (Sprint 4).
 
 **Evidence:** [E6](12-experiment-cards/E6-clarifying-question.md); `notebooks/16_ambig8_clarifying_test.ipynb` and W&B group `D8-clarify-ambig8` (CHUNKY-227); follow-up results on D2 (D8).
 
@@ -600,7 +601,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 
 **Why:** Comparable numbers for every run and every configuration, at low cost.
 
-**Consequences:** The judge is a Claude model, and so is the long-context generator (different models, possible family bias). The judge's reliability is not checked against human scores, which is a risk to register.
+**Consequences:** The judge is a Claude model, and so is the long-context generator (different models, possible family bias). The judge was checked against a person once, in D8 (TC-02-6, E12): on 15 answers they agree on 11 (target 12), and every disagreement is a short answer that the person accepts and the judge rejects; a second check of the judge and the answer keys is planned for Sprint 4.
 
 **Evidence:** [E3](12-experiment-cards/E3-claude-longcontext-baseline.md); `docs/spikes/05-evaluation-library.md`.
 
@@ -643,7 +644,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 
 **Update (Sprint 3):** The page calls the pipeline directly in one process (local mode); no separate question endpoint is built (CHUNKY-162, team decision 29/11/2026). The code for a remote `/ask` service (API mode, set with `CHUNKY_API_URL`) stays but is not used. Streamlit 1.67.0 is pinned in `src/ui/requirements.txt`. The answer is shown in full when it is ready, with a progress indicator, and the question box and buttons are locked meanwhile (US-11). Errors show a Turkish message, and a delay shows "Tekrar dene" (US-07, AD-16). Under the answer, each cited article is a collapsed section that opens to its quoted provision, and the model, prompt, settings and token counts are no longer shown (CHUNKY-179). The page is tested without a browser with `AppTest` (`tests/integration/test_ui_api_mode.py`).
 
-**Evidence:** [Spike 06](../docs/spikes/06-chat-ui-framework.md) (31/10/2026); [E8](12-experiment-cards/E8-error-handling.md).
+**Evidence:** [Spike 06](https://github.com/barissaka/chunky-502/blob/main/docs/spikes/06-chat-ui-framework.md) (31/10/2026); [E8](12-experiment-cards/E8-error-handling.md).
 
 **Owner and date:** Özge Çalışkan, 2026-10-25; updated 2026-11-14 and 2026-12-05
 
@@ -709,7 +710,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 | Sub-chunking (AD-08) | Settled for bge-m3: no unit exceeds the input limit; checked again if the embedding model changes | Token counts in `04_index_check.ipynb` |
 | PII masker and query guard (AD-10) | Masker and sanity checks built; the plate rule and IDs with dashes were fixed on 6 Dec (E9 run 2), but lower-case plates whose letters are words are still missed (4 of 15 on PD-TEST-30 v2); the prompt-injection pattern list is not built (R-16) | Plate rule and prompt-injection check in Sprint 4 |
 | Follow-up handling (AD-11) | Whether joining the previous question is enough; how many earlier questions to join | Follow-up questions of D2 in D8; FOLLOW-10 |
-| Clarification (AD-11) | `answer_v5` does not meet US-12 on AMBIG-8 (ask recall and precision 0.33); retrieval misses, unneeded asks and wrong answers after the reply | New development set and prompt or rule change, Sprint 4 |
+| Clarification (AD-11) | `answer_v5` does not meet US-12 on AMBIG-8 (ask recall 0.22 on v1, 0.33 on v1.1; precision 0.33); retrieval misses, unneeded asks and wrong answers after the reply | New development set and prompt or rule change, Sprint 4 |
 | Evaluation library (AD-12) | Settled: DeepEval GEval, judge Claude Opus 5.5, threshold 0.7 | Settled (E3, 14/11/2026) |
 | Chat UI (AD-14) | Settled: Streamlit | Spike 06 (31/10/2026) |
 | Local runtime (AD-07) | Withdrawn: no local LLM (AD-03) | — |
@@ -717,7 +718,7 @@ The clarification design follows the three steps of Zhang and Choi [7]: decide w
 | Latency budget | Met by the Sprint 3 pipeline: median 6.2 s, longest 9.6 s on 40 questions (E11); the 60 s limit is not a total deadline (AD-16) | Total deadline: follow-up item (US-07, US-11) |
 | Interaction log | Not built; contents fixed in the privacy review (EN-32) | US-13, Sprint 4 |
 
-The baseline index was built on 14/11/2026. The retrieval spike for AD-04 and AD-05 moved to the start of Sprint 3 (team decision, 14/11/2026). AD-05 was settled by E4 on 29/11/2026; the embedding comparison of AD-04 was not run.
+The baseline index was built on 14/11/2026. The retrieval work planned as a spike for the start of Sprint 3 (team decision, 14/11/2026) was recorded as experiments with cards instead of a spike note: AD-05 was settled by E4 on 29/11/2026 and reference expansion was added by E5 (AD-15); the embedding comparison of AD-04 was not run.
 
 ## 8. Change log
 
@@ -730,6 +731,7 @@ The baseline index was built on 14/11/2026. The retrieval spike for AD-04 and AD
 | v1.4 | 2026-11-29 | Reranker measured and not adopted (AD-05, E4): components table, query handling step 5, diagram label in 3.1 (the PNG still shows the earlier label), open design areas | [PR] |
 | v1.5 | 2026-11-29 | One-hop reference expansion adopted (AD-15, E5): new component, query handling step 4, diagram node in 3.1 (the PNG still shows the earlier design), open design areas | [PR] |
 | v1.6 | 2026-12-05 | Sprint 3 as built: clarify-or-answer with `answer_v5`, `history_questions: 1` and option buttons (AD-11, E6), and its test on AMBIG-8 (CHUNKY-227); masking as built, sanity checks on the page, advice handled by the prompt, decline sentence and `is_decline`, injection check not built (AD-10, E9, E10); 60 s time limit and failure messages (new AD-16, E8); long-context baseline E7 on Evren (AD-13); chat page in local mode, sources as one collapsed section per cited article, technical details hidden (AD-14, CHUNKY-179); model experiment and embedding comparison not run (AD-03, AD-04); numpy index settled (AD-06); citation check partly built; interaction log not built; Answer format with the texts of the page; question sets with their roles (D2 v2 = `Eval_Set_2`); latency budget met; formal run D8 (E12) in Evaluation and AD-11; prompt-injection check planned for Sprint 4; Mermaid diagrams v1.3 | [PR] |
+| v1.7 | 2026-12-16 | Rework after the Sprint 3 review (CHUNKY-247): AD-04 and AD-05 titles and evidence without the retrieval spike, whose work was recorded as E4 and E5; AD-05 without the unused `rerank` setting; latency budget accepted; AD-12 with the judge check of D8 (TC-02-6); Interfaces with reference expansion and no reranker, embedding model in process; beta and pilot as separate deployment stages; retrieval finding of D8 limited by question type; AMBIG-8 reported on v1 first; links to repository files as absolute GitHub URLs; image of the current diagram planned for Sprint 4 | [PR] |
 
 ## Checklist before submitting
 
