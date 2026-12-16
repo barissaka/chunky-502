@@ -32,6 +32,7 @@ import streamlit as st
 
 from chunky.privacy import mask_personal_data  # added: ekindenizozturk, CHUNKY-132 (EN-32)
 from logic import MAX_QUESTION_CHARS, DelayError, UIError, check_question, local_error  # added: zehranur, CHUNKY-185 (US-07)
+from logic import coverage_markdown, load_documents  # added: zehranur, CHUNKY-138 (US-05)
 from texts import DOC_NAMES, T
 
 ROOT = Path(__file__).resolve().parent
@@ -420,6 +421,10 @@ with col_new:
 # --- added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice under the heading ---
 st.caption(T["privacy_notice"])
 # --- end of addition: ekindenizozturk, CHUNKY-132 ---
+# --- added: zehranur, CHUNKY-138 (US-05 AC1-AC3), the six texts with their official links and retrieval dates ---
+# Shown on the main page, not in the sidebar: the sidebar is closed when the page opens.
+st.caption(coverage_markdown(load_documents()))
+# --- end of addition: zehranur, CHUNKY-138 ---
 # --- added: CHUNKY-226 (US-12), session history for follow-ups and clarifying questions ---
 def session_history(messages: list[dict]) -> list[dict]:
     """Return the earlier messages of the chat in the form ``chunky.answer.answer`` takes.
