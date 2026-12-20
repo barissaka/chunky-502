@@ -16,6 +16,11 @@ T = {
     "ai_notice": "Chunky bir yapay zekâ asistanıdır ve hata yapabilir. Cevapları mevzuatın güncel metninden doğrulayın; para cezası tutarları her yıl yeniden değerleme oranında güncellenir.",
     # added: ekindenizozturk, CHUNKY-132 (EN-32), privacy notice
     "privacy_notice": "🔒 Kişisel verileriniz kaydedilmez; sayfayı kapattığınızda sohbet silinir.",
+    # added: zehranur, CHUNKY-138 (US-05 AC1-AC3), coverage note under the heading
+    "coverage_note": "📚 Asistan yalnızca aşağıdaki altı mevzuat metnine dayanarak cevap verir. "
+                     "Resmî metni yeni sekmede açmak için adına tıklayın; yanındaki tarih, metnin "
+                     "mevzuat.gov.tr'den alındığı gündür.",
+    "coverage_item": "[{title}]({url}) · alındığı tarih: {accessed}",
     "input_placeholder": "Örn. Seyir halinde cep telefonu kullanmanın cezası nedir?",
     "input_too_long": "Soru çok uzun ({n} karakter). En fazla {max} karakter yazabilirsiniz.",
 

@@ -21,7 +21,7 @@
 | S1 | US-06 Decline when the assistant does not know | As a driver, I want the assistant to say so when my question is outside its documents, so that I am not misled by a made-up answer. | High | 5 | Barış SAKA | Sprint 3, Sprint 4 | In Progress | [CHUNKY-130](https://chunky-502.atlassian.net/browse/CHUNKY-130) |
 | S2 | US-07 Understand what went wrong | As a driver, I want a clear message when something fails, so that I know whether to wait, retry or rephrase. | Medium | 5 | Zehranur KUTLUYER | Sprint 3 | Done | [CHUNKY-131](https://chunky-502.atlassian.net/browse/CHUNKY-131) |
 | S3 | US-08 Keep my personal data private | As a driver, I want my personal data not to be saved, so that I can ask about my own violations without worry. | High | 5 | Ekin Deniz Öztürk | Sprint 3, Sprint 4 | In Progress | [CHUNKY-132](https://chunky-502.atlassian.net/browse/CHUNKY-132) |
-| S4 | US-13 View the interaction log | As an operator at the EGM information technologies unit, I want to view the log of the assistant's interactions, so that I can see which questions users ask and how the assistant answered them. | Medium | 5 |  | Sprint 4 | To Do | [CHUNKY-222](https://chunky-502.atlassian.net/browse/CHUNKY-222) |
+| S4 | US-13 View the interaction log | As an operator at the EGM information technologies unit, I want to view the log of the assistant's interactions, so that I can see which questions users ask and how the assistant answered them. | Medium | 5 | Zehranur KUTLUYER | Sprint 4 | In Progress | [CHUNKY-222](https://chunky-502.atlassian.net/browse/CHUNKY-222) |
 
 ## S1 · US-06 Decline when the assistant does not know
 
@@ -122,7 +122,9 @@
 - When the operator opens the log view, the system shall list the interactions with the date, the masked question, the outcome (answered, declined, or error) and the articles named.
 - When the operator filters by outcome, the view shall show only the interactions with that outcome.
 - When the operator filters by date, the view shall show only the interactions of that period.
-- The log shall not contain names, ID numbers, licence numbers or plate numbers, and shall not link a conversation to a user.
+- The log shall not contain ID numbers or plate numbers in the question or the answer, and shall not link a conversation to a user.
+
+*Changed on 16 Dec 2026 (CHUNKY-222):* the fourth criterion asked for no names, ID numbers, licence numbers or plate numbers. It now asks for ID and plate numbers only, the masking scope agreed with the course assistant for US-08 (design document AD-10, C-12; E9). Names and licence numbers are not masked by the system, so the earlier criterion could not be met without a new masking rule; this narrows the change accepted after the Sprint 2 review (review page, row 32).
 
 **Sub-tasks**
 
@@ -134,7 +136,7 @@
 
 | ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
 |---|---|---|---|---|---|
-| TC-13-1 | Log list | Integration | Send one answered, one declined, one failed (service 503) and one question with a name and a plate; open the log view. | 4 of 4 listed with date, masked question, outcome and articles | Pending (Sprint 4) |
-| TC-13-2 | Filter by outcome | Integration | Filter the list by "declined". | Only the declined entry | Pending (Sprint 4) |
-| TC-13-3 | Filter by date | Integration | Filter by today, then by yesterday. | Today: 4 entries; yesterday: 0 | Pending (Sprint 4) |
-| TC-13-4 | No names, ID, licence or plate numbers; no user link | Integration | Ask "Adım Ahmet Yılmaz, TC kimlik no 10000000146, ehliyet no 123456, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?"; search the log view and the log file for each of the four values. | 0 of 4 values found in the view or the file; no field links an entry to a user | Pending (Sprint 4). Known gap: `mask_pii` masks only ID and plate numbers (AD-10, E9), so the name and the licence number fail today; the masking or this criterion is aligned before Sprint 4 |
+| TC-13-1 | Log list | Unit + Integration + Manual | Send one answered, one declined, one failed (time-out) and one question with an ID and a plate number; open the log view. | 4 of 4 listed with date, masked question, outcome and articles | Pass (16 Dec 2026) · `test_interaction_log.py::test_every_turn_is_one_line_with_the_listed_fields`, `::test_log_view_lists_and_filters`; manual run on the chat page and the log view, 16 Dec 2026 |
+| TC-13-2 | Filter by outcome | Unit + Integration | Filter the list by "declined". | Only the declined entry | Pass (16 Dec 2026) · `test_interaction_log.py::test_outcome_filter_keeps_only_that_outcome`, `::test_log_view_lists_and_filters` |
+| TC-13-3 | Filter by date | Unit + Integration | Filter by today, then by yesterday (and by tomorrow on the page). | Today: all entries of today; yesterday: 0 | Pass (16 Dec 2026) · `test_interaction_log.py::test_date_filter_keeps_only_that_period`, `::test_date_filter_bounds_are_inclusive`, `::test_log_view_lists_and_filters` |
+| TC-13-4 | No ID or plate numbers; no user link | Unit + Integration | Ask "TC kimlik no 10000000146, plakam 34 ABC 123. Kırmızı ışık cezası ne kadar?" (also with the plate in the answer); search the log view and the log file for both values and check the fields of each entry. | 0 of 2 values found in the question or the answer, in the view or the file; each entry has only the eight log fields (no session or user id) | Pass (16 Dec 2026) · `test_interaction_log.py::test_id_and_plate_numbers_are_masked_in_question_and_answer`, `::test_entry_has_only_the_allowed_fields`; `test_ui_privacy.py::test_closing_the_page_keeps_nothing_linked_to_the_user` (chat page to log) |

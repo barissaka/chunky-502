@@ -75,11 +75,24 @@ All settings are in `config/rag.yaml`; there are no settings in the interface.
 
 The page opens at http://localhost:8501. The first question takes about a minute longer because the embedding model is loaded into memory. Run the last command from `src\ui` so the theme in `src/ui/.streamlit/config.toml` is applied, and stop the interface with `Ctrl+C`. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
 
+Each question and answer is written, with ID and plate numbers masked, to the interaction log `logs/interaction-log.jsonl` (US-13; the folder is in `.gitignore`).
+
 ![Chat page, Sprint 3: a speeding question without the road type gets one clarifying question with its options](docs/images/ui-answer-sprint3_1.png)
 
 ![Chat page, Sprint 3: the answer to the user's reply, with the fine, the licence suspension and the cited articles](docs/images/ui-answer-sprint3_2.png)
 
 Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5), `12_clarifying_question_experiment.ipynb` and `13_decline_regression_v5.ipynb` (E6); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
+
+### Operator log view (US-13)
+
+The operator sees the interaction log in a separate page, with date and outcome filters. Start it in a second terminal, on its own port, while the chat page runs:
+
+```powershell
+cd src\ui
+python -m streamlit run log_view.py --server.port 8502
+```
+
+It opens at http://localhost:8502. If the port is taken ("Port 8502 is not available"), use another one, for example `--server.port 8503`.
 
 ### Reproducing the Sprint 2 baseline
 
@@ -88,6 +101,25 @@ After steps 1–3 above, run `notebooks/04_index_check.ipynb` (index and retriev
 Notes:
 - On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
 - If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
+
+## Replacing a text of the document set (US-05)
+
+The assistant answers only from the six texts listed in `data/legal/documents.yaml` (D1); the page shows them with their official links and retrieval dates (US-05, [CHUNKY-138](https://chunky-502.atlassian.net/browse/CHUNKY-138)). When mevzuat.gov.tr publishes a newer consolidated version of one of them:
+
+1. Download the new Word version from the `source_url` of the text and save it as `.docx` over the old file in `data/legal/word/` (same file name).
+2. In `data/legal/documents.yaml`, update `accessed` (the download date), `latest_amendment` and `version_date` of that text. Do not add a text that is not one of the six.
+3. Rebuild the clean text, the chunks and the index:
+
+   ```powershell
+   python -m chunky.extract   # data/legal/word/*.docx -> data/clean/*.txt
+   python -m chunky.chunk     # data/clean/*.txt + documents.yaml -> data/chunks/chunks.jsonl
+   python -m chunky.index     # chunks.jsonl -> index/bge-m3/ (about 6 minutes on CPU)
+   ```
+
+4. Run `python -m pytest -m "unit or integration"`: `test_data_files.py` checks that the index holds exactly the current chunk file and only the six listed texts.
+5. Restart the interface (or the `/ask` service), which is the next deployment: from then on answers use the new version and the page shows the new retrieval date.
+
+Test of this path (TC-05-4, [CHUNKY-203](https://chunky-502.atlassian.net/browse/CHUNKY-203)): change one number in `data/clean/06_elektrikli_skuter.txt`, run steps 3 (`chunk` and `index` only) and 5, ask a question about that number and check that the answer gives the changed number; then restore the file with `git checkout data/clean data/chunks` and rebuild the index.
 
 ## Running the tests
 
@@ -143,4 +175,4 @@ If `Activate.ps1` fails with "running scripts is disabled on this system", run
 
 Notebook outputs are committed, so that reviewers can see the results without running the notebooks. If you ran `nbstripout --install` in an earlier sprint, run `nbstripout --uninstall` once in your clone; otherwise your commits still remove the outputs.
 
-In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.
+In notebooks, select `.venv` as the kernel. To check the setup, run `notebooks/00_setup_check.ipynb`.
