@@ -277,6 +277,8 @@ st.markdown(
     [data-testid="stBottomBlockContainer"]::after {{ content: "{T['ai_notice']}"; display: block; text-align: center;
         font-size: 0.75rem; color: #6b7280; padding: 6px 0 2px 0; }}
     [data-testid="stBottomBlockContainer"] {{ padding-bottom: 0.6rem; }}
+    /* added: barissaka, CHUNKY-200 (US-04 AC3): "Yeni Sohbet" stays visible while the chat is scrolled */
+    div:has(> .st-key-heading_row) {{ position: sticky; top: 3.75rem; z-index: 100; background: #ffffff; }}
     </style>""",
     unsafe_allow_html=True,
 )
@@ -411,7 +413,8 @@ busy = st.session_state.pending is not None
 # --- end of addition: barissaka, CHUNKY-133 ---
 
 # Heading row: the question heading on the left, "Yeni Sohbet" on the right (US-04, visible with the sidebar closed)
-col_title, col_new = st.columns([6, 1], vertical_alignment="center")
+# changed: barissaka, CHUNKY-200 (US-04 AC3). The row is in a keyed container, so the CSS above keeps it on screen.
+col_title, col_new = st.container(key="heading_row").columns([6, 1], vertical_alignment="center")
 with col_title:
     st.markdown(f"### {T['heading_icon']} {T['ask_heading']}")
 with col_new:
@@ -442,11 +445,14 @@ def session_history(messages: list[dict]) -> list[dict]:
 # --- end of addition: CHUNKY-226 ---
 
 
-cols = st.columns(len(T["examples"]))
+# changed: barissaka, CHUNKY-205 (US-10 AC3). The example buttons are drawn only while the chat is
+# empty: they disappear after the first question and come back after "Yeni Sohbet".
 clicked = None
-for c, ex in zip(cols, T["examples"]):
-    if c.button(ex, use_container_width=True, disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
-        clicked = ex
+if not st.session_state.messages:
+    cols = st.columns(len(T["examples"]))
+    for c, ex in zip(cols, T["examples"]):
+        if c.button(ex, use_container_width=True, disabled=busy):  # changed: barissaka, CHUNKY-133 (US-11). added: disabled=busy
+            clicked = ex
 
 # --- added: zehranur, CHUNKY-185 (US-07 AC2), "Tekrar dene" ---
 def retry_question(question: str) -> None:
