@@ -132,3 +132,45 @@ E7 by question type (correct answers): single article 1 / 2, several articles of
 3. E7 is the slowest: median 197.5 s per in-scope question on shared Evren capacity, against 17.7 s for E3 and 26.6 s for RAG.
 4. Like E3, E7 fails S15 and S25, the questions that need two texts combined or several readings worked out.
 5. One run each and 10 in-scope questions: a gap of one or two answers may not hold over more runs (E7 card, limits). E7 was not adopted; the pipeline keeps retrieval.
+
+## 10. The current pipeline on the same 10 questions (23 Dec 2026)
+
+Added for EN-49 ([CHUNKY-240](https://chunky-502.atlassian.net/browse/CHUNKY-240)): the instructor asked for the baselines and the current pipeline side by side on the questions every system was measured on. The current pipeline is the beta of `config/rag.yaml` (hybrid retrieval, top 8, one-hop reference expansion, gpt-oss-120b, `answer_v5`). Its answers are the 10 originals of the STRESS-70 v2 run of 23 Dec 2026 (E15, W&B [onk9u7id](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/onk9u7id); `docs/eval/runs/2026-12-23_stress_set_v2_answer_v5_results.jsonl`); no new model call was made for this section. They are scored with both judge rubrics: v1, the rubric of E1, E3, E7 and E12, and v2, the rubric of the judge check of 23 Dec 2026. E1's answers are scored again with v2; E3 and E7 were not, for lack of judge credit.
+
+| Metric | RAG, Sprint 2 (E1) | **RAG, current (23 Dec)** | Long context, Claude (E3) | Long context, DeepSeek (E7) |
+|---|---|---|---|---|
+| Judge pass (≥ 0.7), rubric v1 | 5 / 10 | **3 / 10** | 8 / 10 | 6 / 10 |
+| Judge score (mean), rubric v1 | 0.61 | **0.62** | 0.80 | 0.74 |
+| Judge pass (≥ 0.7), rubric v2 | 5 / 10 | **6 / 10** | not scored | not scored |
+| Judge score (mean), rubric v2 | 0.55 | **0.63** | not scored | not scored |
+| Answers naming a supporting article | 10 / 10 | **9 / 10** (S09 names none) | 10 / 10 | — |
+| Cited-article precision / recall / F1 | 0.68 / 0.68 / 0.62 | **0.65 / 0.66 / 0.62** | 0.51 / 0.92 / 0.59 | 0.81 / 0.94 / 0.85 |
+| Out-of-scope K01–K10 declined (fixed reply, no citation) | not run | **7 / 10** (K01, K02, K05 answered; decline check of 23 Dec) | 0 / 10 | 9 / 10 |
+| Median response time, in scope (s) | 26.6 | **6.6** | 17.7 | 197.5 |
+
+Judge scores per question:
+
+| Question | E1, v1 | E1, v2 | Current, v1 | Current, v2 | E3, v1 |
+|---|---|---|---|---|---|
+| S01 | 0.8 | 0.8 | 0.8 | 0.9 | 0.7 |
+| S03 | 0.7 | 1.0 | 0.6 | 1.0 | 1.0 |
+| S09 | 0.6 | 0.6 | 0.6 | 0.7 | 0.9 |
+| S13 | 0.7 | 0.8 | 0.8 | 0.8 | 0.9 |
+| S14 | 0.3 | 0.0 | 0.6 | 0.4 | 0.9 |
+| S15 | 0.5 | 0.3 | 0.5 | 0.4 | 0.5 |
+| S20 | 0.6 | 0.7 | 0.6 | 0.6 | 0.8 |
+| S23 | 0.7 | 0.9 | 0.8 | 0.8 | 0.9 |
+| S25 | 0.5 | 0.1 | 0.5 | 0.7 | 0.5 |
+| S28 | 0.7 | 0.3 | 0.4 | 0.0 | 0.9 |
+
+The same pipeline (`answer_v5`) on the same 10 questions in earlier runs, rubric v1: 4 / 10 (E12 development run, 5 Dec, mean 0.65) and 2 / 10 (originals of STRESS-60, 6 Dec, mean 0.52).
+
+**Observations**
+
+1. On these 10 questions the current pipeline is not measurably better than the Sprint 2 RAG pipeline on correctness. With rubric v1 it passes 3 of 10 against 5 of 10 at the same mean score (0.62 against 0.61); with rubric v2 it passes 6 of 10 against 5 of 10 (mean 0.63 against 0.55). Three runs of the current pipeline gave 2, 3 and 4 of 10 with rubric v1, so a gap of one or two answers is within the run-to-run variation.
+2. What did change: the answer comes about four times faster (median 6.6 s against 26.6 s), seven of the ten out-of-scope questions get the fixed reply (E1 did not run them), and the answer asks or states an assumption when a detail is missing (E6).
+3. Both long-context baselines stay ahead on correctness (E3 8 of 10, E7 6 of 10 with rubric v1), at the cost of response time (E7) or out-of-scope behaviour (E3).
+4. The rubrics disagree most where an answer contradicts the answer key: v2 caps such answers at 0.5 (S28: 0.4 → 0.0 for the current answer, 0.7 → 0.3 for E1's) and gives more to a correct answer of the case asked (S03, S25).
+5. These are the development questions: settings and prompts were chosen on them (D49), so the current pipeline should, if anything, look better here than on new questions. On the 30 test questions of D2 it passes 15 of 30 with rubric v1 (E12) and 16 of 30 with rubric v2 (judge check).
+
+Files: `docs/eval/runs/2026-12-23_dev10_answer_v5_scores_v1.csv` (current, v1), `docs/eval/runs/2026-12-23_stress_set_v2_answer_v5_scores.csv` (current, v2; rows S01–S28), `tests/baseline/RAG_Baseline/scores_rag_v2.csv` (E1, v2), `tests/baseline/RAG_Baseline/scores_rag.csv` (E1, v1), `tests/baseline/LLM_Baseline/run1/scores_judge.csv` (E3, v1), `docs/eval/runs/2026-12-23_decline_check_answer_v5_answer_v9.json` (K01–K10).
