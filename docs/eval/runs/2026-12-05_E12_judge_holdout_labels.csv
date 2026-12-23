@@ -1,0 +1,139 @@
+﻿blind_id,id,question,expected_answer,assistant_answer,human_verdict,human_note
+H01,N01,b sınıfı ehliyet yaş sınırı,B sınıfı sürücü belgesi alacakların 18 yaşını bitirmiş olması gerekir.,"B sınıfı (B) sürücü belgesi alabilmek için **en az 18 yaşını doldurmuş** olmak gerekir【KTY-m76】.  
+
+Bu yaş şartı, genel olarak tüm adaylar için geçerlidir; özel durumlarda (örneğin bazı askerî eğitim programları) farklı bir yaş uygulaması olabilse de, standart kural 18 yaş olarak belirlenmiştir.",,
+H02,S19,"Yurt dışındaydım, aracımın muayenesini zamanında yaptıramadım. Gecikme için fazla ücret öder miyim?","Normalde muayene süresi geçirilen her ay için muayene ücreti %5 fazlasıyla tahsil edilir ve ay kesirleri tam ay sayılır. Ancak araç yurt dışında olduğu için süresinde muayene yaptırılamamışsa, aracın yurt dışında kaldığı süreyle sınırlı olmak ve bu durumu belgelemek şartıyla, yurda girişten itibaren bir ay içinde muayenesi yaptırılan araçlara %5 fazla ücret uygulanmaz.","Hayır, yurt dışında kaldığınız ve bu yüzden muayeneyi zamanında yaptıramadığınız araçlar için, **yurda giriş tarihinden itibaren bir ay içinde muayeneyi yaptırırsanız %5 fazla ücret uygulanmaz**. Bu durumun belgelenmesi ve aracın yurt dışı kaldığı sürenin kanıtlanması gerekir. Bu şartları sağlarsanız, muayene ücreti sadece kanunda belirtilen temel tutar üzerinden tahsil edilir; ek %5’lik ücret alınmaz [MUAYENE-m8].  
+
+Eğer araç, yurda girişten bir ayı geçtikten sonra muayeneye götürülürse, KTK-m35’te düzenlenen “muayene süresi geçirilen her ay için muayene ücreti … % 5 fazlası ile tahsil edilir” hükmü gereği %5 ekstra ücret ödenir [KTK-m35].  
+
+Özetle:
+- **Bir ay içinde muayene yaptırırsanız** ekstra ücret yoktur.
+- **Bir ayı aşarsanız** %5 ekstra ücret uygulanır.",,
+H03,N11,Muayene sonucunda 'ağır kusur' ile 'emniyetsiz' arasında araç sahibine tanınan süre ve aracın trafiğe çıkabilmesi bakımından fark nedir?,"Her iki durumda da kusurlar araç muayene raporuna işlenir, muayene tekrarı için bir aylık süre tanınır ve muayene onaylanmaz; tekrar muayenede kusurların giderilip giderilmediği kontrol edilir. Fark şudur: 'Emniyetsiz' sonucunda rapora, muayene tamamlanmadan aracın karayolunda sürülemeyeceğine dair şerh konur. 'Ağır kusur' için böyle bir şerh öngörülmemiştir.","**Cevap:**  
+Her iki kusur türünde de araç sahibi, kusuru gidermek ve yeniden muayene yaptırmak için **bir ay (30 gün)** süre alır. Ancak bu iki durumun trafiğe çıkma koşulları farklıdır:
+
+| Kusur türü | Tanınan süre | Trafiğe çıkma durumu |
+|------------|--------------|----------------------|
+| **Ağır kusur** | Muayene raporunda “muayene tekrarı için bir aylık süre” tanınır. <br>​Araç muayenesi onaylanmaz. | Araç muayenesi onaylanmadığı için muayene tamamlanana kadar **muayene raporu onaylanmaz**; ancak metinde doğrudan “karayolunda sürülemez” ibaresi bulunmaz. |
+| **Emniyetsiz** | Muayene raporunda “muayene tekrarı için bir aylık süre” tanınır. <br>​Araç muayenesi onaylanmaz. | Raporun üzerine **“aracın muayenesi tamamlanmadan karayolunda sürülemeyeceğine ilişkin şerh”** konulur, yani araç **muayene tamamlanana kadar trafiğe çıkamaz**. |
+
+**Kaynak:** MUAYENE-m8 maddesi (a‑c ve ç) – ağır kusur ve emniyetsiz kusur tanımları, her ikisinde de bir aylık muayene tekrarı süresi verilmiş, emniyetsiz kusurda ise “karayolunda sürülemeyeceğine ilişkin şerh” konulması açıkça belirtilmiştir.​[MUAYENE-m8]",,
+H04,S18,100 ceza puanını doldurursam ne olur? Ehliyetimi nasıl geri alırım?,"Ceza puanları, ihlalin işlendiği tarihten geriye doğru bir yıl içinde hesaplanır. Sonuç, bir yıl içinde 100 puanın kaçıncı kez doldurulduğuna göre değişir:
+• Birinci kez: Sürücü belgesi 2 ay süreyle geri alınır ve sürücü eğitime tabi tutulur. Eğitim, bu iki ay içinde bir özel motorlu taşıt sürücüleri kursunda teorik derslerin tamamına devam edilerek alınır. Kursa kayıtta belgenin geri alındığını gösteren belge istenir, kurs da eğitimin alındığına dair belge verir. Eğitimi tamamladığını belgeleyen sürücüye belgesi 2 ayın sonunda iade edilir.
+• İkinci kez (aynı yıl içinde): Belge 4 ay süreyle geri alınır ve sürücü psiko-teknik değerlendirme ile psikiyatri uzmanı muayenesine tabi tutulur. Psiko-teknik raporla birlikte 45 gün içinde psikiyatri uzmanına başvurulması gerekir. Sürücülüğe engel hâli olmadığı belgelenirse belge 4 ayın sonunda iade edilir. Başarısız olunursa yeniden test, Yönetmelikteki bekleme süreleri dolunca yapılabilir: 45 günde başvurmayanlar 6 ay, ikinci denemede de başarısız olanlar 2 yıl teste alınmaz.
+• Üçüncü kez (bir yıl içinde): Kanuna göre sürücü belgesi süresiz olarak iptal edilir. Yönetmelik ise bu durumda sürücünün bir tutanakla sulh ceza hâkimliğine sevk edileceğini ve mahkeme kararına göre işlem yapılacağını söyler.
+Diğer kurallar:
+• 100 puana ulaşıldığı anda 100'ün üstünde kalan puanlar sonraki hesaplamaya aktarılmaz.
+• 100 puanın dolduğu tarih ile geri alma işleminin başladığı tarih arasında alınan puanlar sonraki hesaplamada dikkate alınır.
+• Belge o sırada sürücünün yanında değilse geri alma işlemi bilgisayar kayıtlarına işlenir.
+• Geri alma süresi içinde araç kullanan sürücüye, belgesi geri alınmışken araç kullanmaktan 200.000 TL idari para cezası verilir.","**Direkt cevap:**  
+İlk defa 100 ceza puanına ulaştığınızda ehliyetiniz **2 ay süreyle geçici olarak geri alınır**; bu sürenin sonunda, **tüm idari para cezalarınızı ödediğiniz ve zorunlu sürücü eğitiminizi (Kurs) tamamladığınız takdirde ehliyetiniz iade edilir**.  
+
+**Detaylı açıklama**
+
+| Durum | Uygulanan işlem | Geri alma süresi | Geri alma sonrası koşul |
+|-------|----------------|------------------|--------------------------|
+| **İlk kez 100 puanı aşmak** | Sürücü belgesi 2 ay süreyle geri alınır | 2 ay | Eğitim (Kurs) belgesi ve ödenmiş idari para cezaları ibraz edilirse belge iade edilir | [KTK-m118] |
+| **İkinci kez 100 puanı aşmak** | Sürücü belgesi 4 ay süreyle geri alınır | 4 ay | Psiko‑teknik değerlendirme ve psikiyatri uzmanı muayenesi sonucunda sürücülüğe engel bir durum bulunmadığı belgelenirse belge iade edilir | [KTK-m118] |
+| **Üçüncü kez 100 puanı aşmak** | Sürücü belgesi süresiz olarak iptal edilir | – | Yeni ehliyet alabilmek için aday sürücü şartlarını (iki yıl aday sürücü süresi, kurs ve sınavlar vb.) yerine getirmeniz gerekir | [KTK-m118] |
+| **Ölümle sonuçlanan kazada 100 puan** | Sürücü belgesi 1 yıl süreyle geri alınır | 1 yıl | Aynı şartlar (para cezalarının ödenmesi vb.) sağlandığında belge iade edilir | [KTK-m118] |
+
+**Geri alma sürecinin adımları (ilk kez 100 puan için)**  
+
+1. **Eğitim (Kurs) tamamlanmalı** – “Milli Eğitim Bakanlığı Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliğine göre tabi tutulacakları eğitimi tamamladıklarını belgeleyen sürücüler” 2 ay sonunda ehliyetlerini alabilirler.  
+2. **İdari para cezalarının tamamı ödenmeli** – Geri alma süresi sonunda belgenin iadesi için tüm para cezalarının tahsil edilmiş olması şarttır.  
+3. **Geri alma süresi içinde araç kullanımı yasaktır** – Bu sürede araç kullanan sürücüler 2918 sayılı Kanunun 36. maddesinin 3. fıkrasına göre cezalandırılır.  
+
+**İlgili yetki**  
+Sürücü belgesinin geçici olarak geri alınması ve iadesi, 6. maddede sayılan trafik görevlileri tarafından yapılır; hâlâ itiraz edilirse sulh ceza mahkemeleri karar verir.  (Kaynak: [KTK-m112])  
+
+---
+
+*İlk defa 100 ceza puanına ulaştığınızı varsayıyorum.*  
+İkinci veya üçüncü kez 100 puanı aşarsanız, geri alma süresi 4 ay olur ve üçüncü kez süresiz iptal gerçekleşir; bu durumlarda yukarıdaki tabloya bakarak ilgili prosedürleri uygulamanız gerekir.",,
+H05,S29,"Ehliyetim yok, babamın arabasını kullanırken yakalandım. Bana ve babama ne ceza gelir?","Sürücü belgesi olmadan motorlu araç kullanana 40.000 TL idari para cezası verilir. Aracın sürülmesine izin veren işletene, yani araç sahibi babaya da tescil plakası üzerinden 40.000 TL idari para cezası verilir.","**Cevap:**  
+- **Siz:** Sürücü belgesi olmadan motorlu bir aracı (babamın arabasını) kullandığınız için 40 000 TL idari para cezası alırsınız.  
+- **Babanız:** Sizin ehliyetsiz araç kullanmanıza izin verdiği için, tescil plakası üzerinden aynı miktarda, yani 40 000 TL idari para cezası alır.
+
+**Açıklama:**  
+2918 sayılı Karayolları Trafik Kanunu’nun 36. maddesi, sürücü belgesi olmayan kişilerin motorlu araç kullanmasını ve bu duruma izin verilmesini yasaklar. Maddede, ehliyetsiz sürücüye **40 000 TL**, aracı kullandıran (izin veren) kişiye ise **tescil plakası üzerinden 40 000 TL** ceza uygulanacağı belirtilmiştir. Bu nedenle hem siz hem de babanız bu maddeden doğan cezaları ödersiniz.  
+
+[KTK-m36]",,
+H06,N14,"I'm a foreign national living in Turkey. How long can I drive with my foreign licence, and can I work as a taxi driver with it?","Foreign nationals may drive in Turkey with a licence obtained abroad for at most six months from their date of entry. After six months, the foreign licence must be exchanged for a Turkish driving licence; the application can be made at any civil registry office (nüfus müdürlüğü). Even when the licence is exchanged, foreign nationals residing with a residence permit may not drive vehicles registered in Turkey for gain or for commercial purposes, so working as a taxi driver is not allowed. Provisions of relevant laws and bilateral or multilateral agreements are reserved.","Yabancı uyruklu bir kişi, Türkiye’ye giriş tarihinden itibaren **en fazla 6 ay** süreyle yabancı ülkelerden alınmış sürücü belgesiyle araç kullanabilir; bu sürenin sonunda yabancı sürücü belgesinin Türkiye sürücü belgesi ile değiştirilmesi zorunludur【KTY-m88】.  
+
+Ayrıca, yabancıların Türkiye’de tescilli araçları **kazanç karşılığı veya ticari amaçla** kullanmaları yasaktır; bu nedenle yabancı lisansıyla taksi gibi ticari bir hizmeti (örneğin taksi şoförlüğü) yürütmeleri mümkün değildir【KTY-m92】.  ",,
+H07,N05,E-skuterde kask takmadığım için ne kadar ceza öderim?,"Soru yanlış bir varsayıma dayanıyor. Metinlerde e-skuter sürücüsü için doğrudan bir kask zorunluluğu ve buna bağlı bir ceza yoktur. KTY'deki koruma başlığı (kask) zorunluluğu bisiklet, elektrikli bisiklet, motorlu bisiklet, motosiklet ve belirli traktör sürücülerini kapsar; e-skuter Kanunda bunlardan ayrı bir taşıt olarak tanımlanır. Paylaşımlı e-skuter işletmecileri ise kullanıcıları kask, dizlik ve reflektörlü ceket gibi ekipmanlar konusunda bilgilendirmekle yükümlüdür. Sistem ceza tutarı uydurmamalı, varsayımı düzeltmelidir.","Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.",,
+H08,S27,"Arabamın muayenesi üç ay önce bitmiş, fark etmemişim. Yolda çevirmede yakaladılar. Ne olacak?","Yol kontrolünde:
+• Muayenesi yapılmamış araçla trafiğe çıkıldığı için araç sahibine 235 TL idari para cezası verilir (Kanun metnindeki tutar).
+• Araç trafikten men edilir. Muayenesini yaptırmanız için 'Geçici Olarak Trafiğe Çıkış İzin Belgesi' düzenlenerek yedi iş gününe kadar izin verilir.
+• Bu süre sonunda muayene yaptırılmadan ya da muayenede 'emniyetsiz' raporu alınmış araçla trafiğe çıkılırsa araç sahibine 488 TL idari para cezası verilir (Kanun metnindeki tutar). Araç trafikten men edilir ve çekici/kurtarıcıyla götürülür.
+• Muayenenin yaptırılmadığı üç veya daha fazla kez tespit edilirse her seferinde idari para cezası uygulanır, araç trafikten men edilip çekiciyle götürülür.
+Muayene istasyonunda:
+• Muayene süresi geçirilen her ay için muayene ücreti %5 fazlasıyla alınır ve ay kesirleri tam ay sayılır. Gecikme tam üç aysa ücret %15, üç ayı bir gün bile geçmişse dört ay sayılır ve %20 fazla alınır.
+Tutarların artırılması (KTK m.35):
+• Muayene ücretleri ile m.35'teki para cezaları her takvim yılı başından geçerli olmak üzere, her yıl Vergi Usul Kanunu uyarınca ilan edilen yeniden değerleme oranında artırılır.
+• Cumhurbaşkanı, uygulanan muayene ücretlerini her beş yılda bir %20'ye kadar artırmaya veya eksiltmeye yetkilidir.
+• Kanundaki diğer trafik cezaları da (235 TL ve 488 TL dahil) Ek Madde 3 uyarınca her yıl aynı yeniden değerleme oranında artırılır. Bu nedenle bugün uygulanan tutarlar metindeki rakamlardan yüksektir.","Arabayı muayene süresi üç ay önce dolmuş ve bu sürenin sonunda muayenesi yapılmadan trafiğe çıkmışsanız, **488 Türk lirası idari para cezası** alırsınız ve araç **en yakın muayene istasyonuna gönderilerek trafikten men edilir** [KTK-m34].  
+
+Kısaca: Muayene süresi bitmiş bir araçla yola çıktığınız için cezanız 488 TL olur; ayrıca araç, muayenesi yapılana kadar trafiğe çıkamaz ve muayene istasyonuna götürülür.",,
+H09,S05,E-skuterde hangi ışık ve ses donanımının bulunması zorunludur?,"E-skuterde önde beyaz ışık veren ve en az 20 metre önü aydınlatabilen bir far, arkada kırmızı ışık veren bir lamba ve kırmızı reflektör ile 30 metreden duyulabilen zil, korna veya benzeri bir ses aleti bulunması zorunludur.","E‑skuterin **ön kısmında beyaz ışık veren, en az 20 metre önünü aydınlatabilen bir far**, arkasında **kırmızı ışık veren bir lamba ve kırmızı reflektör**, ayrıca **30 metreden duyulabilecek ses çıkaran bir zil, korna veya benzeri ses aleti** bulunması zorunludur.  
+
+Bu gereklilik, Elektrikli Skuter Yönetmeliği Madde 5‑(2)’de belirtilmiştir【SKUTER-m5】.",,
+H10,N16,Polis alkol ölçümü için üflememi istedi. Reddedersem ne olur?,"Alkol veya uyuşturucu tespiti için ölçüm yaptırmayan sürücülere 150.000 TL idari para cezası verilir ve sürücü belgesi 5 yıl süreyle geri alınır. Not: KTY m.97'de teknik cihazı kabul etmeyen sürücü için belgenin iki yıl geri alınacağı yazmaktadır; ancak bu süre, Kanunun 12/2/2026 tarihli değişikliğiyle beş yıl olarak belirlenmiştir ve Kanun hükmü esas alınmalıdır. Belgenin iadesi için idari para cezalarının tamamının ödenmiş olması gerekir.","**Direkt cevap:**  
+Polis alkol ölçümü için üflemeyi reddedersiniz, bu durumda size **150 000 TL idari para cezası** kesilir ve **sürücü belgeniz geri alınır**. KTY-m97’ye göre bu geri alma süresi **2 yıl**, KTK-m48’e göre ise **5 yıl**dır. Ayrıca ölçüm yapılmasına izin vermediğiniz için en yakın adli tıp kurumuna götürülerek kan, tükürük veya idrar gibi örnekler alınabilir.  
+
+**Açıklama:**  
+- KTK-m48’de, “Teknik cihaz ile yapılan ölçüme itiraz eden veya bu cihaz ile ölçüm yapılmasına müsaade etmeyen … sürücülere 150 000 TL idari para cezası verilir ve sürücü belgesi **beş yıl** süreyle geri alınır” denilmektedir.  
+- KTY-m97’nin c) bendinde ise “Teknik cihaz kullanılmasını kabul etmeyen sürücüye … 150 000 TL idari para cezası verilir ve sürücü belgesi **iki yıl** süreyle geri alınır” ifadesi yer alır.  
+- Aynı maddede, ölçüm yapılmasına izin vermeyen sürücünün “en yakın adli tıp kurumuna … örnekler alınır” gerektiği belirtilmiştir.  
+
+Bu kurallar, alkol ölçümüne itiraz eden ya da ölçüm yapılmasına izin vermeyen sürücülere uygulanır.  
+
+---  ",,
+H11,S11,"Direksiyon sınavından sürekli kalıyorum. Kaç hakkım var, hepsini kaybedersem ne olur?","Direksiyon sınavında başarısız olan kursiyer, her başarısızlıktan sonra ilan edilen ders ücretini ödeyip en az iki saat direksiyon eğitimi alarak aralıksız üç sınav dönemi daha sınava girer, yani ilk turda toplam dört hak vardır. Dört sınav sonunda da başarısız olan kişi, son sınav sonucunun açıklanmasından itibaren en geç 60 gün içinde direksiyon dersi ücretini öder ve sertifika sınıfı için belirtilen sayıda ders alırsa dört sınav hakkı daha kazanır. İkinci dört hakkın sonunda da başarısız olan kişi, ücretini ödeyerek kursa yeniden kayıt yaptırabilir. Son sınav tarihinden itibaren üç yıl içinde yeniden kayıt yaptırırsa teorik eğitim ve sınavlardan muaf sayılır.","**Aracınızın otomobil olduğunu varsayıyorum.**  
+
+Direksiyon eğitimi dersi sınavında toplamda **dört temel hakkınız** vardır. İlk dört sınav hakkını kullandıktan sonra hâlâ başarısız olursanız, **ek dört sınav hakkı daha** talep edebilirsiniz; bu ek hakları kullanabilmek için sınavdan önce **sınav ücretini ödeyip en az iki saat ek direksiyon eğitimi almanız** gerekir [KURS-m15](1).  
+
+Eğer bu **sekiz sınav hakkının tamamını (ilk dört + ek dört) da kaybederseniz**, kursa **yeniden kayıt yaptırmanız** gerekir. Yeniden kayıt için gerekli belgeleri tamamlayıp ücretleri ödemeniz ve ardından **teorik eğitim ve sınavlarından muaf** olarak direksiyon eğitimi sürecine yeniden başlayabilirsiniz [KURS-m15](5).  
+
+Özetle:
+
+| Durum | Hak sayısı | Sonuç |
+|-------|------------|-------|
+| İlk haklar | 4 | Başarısız olursa 2 saat ek eğitim ve ücretle bir sonraki sınav dönemi alınabilir |
+| Ek haklar (ilk 4’ten sonra) | 4 | Aynı şartlarla (ücret + 2 saat eğitim) kullanılabilir |
+| Tüm 8 hak kaybedildiğinde | – | Kursa yeniden kayıt yapılmalı; teorik sınavdan muafiyet sağlanır [KURS-m15](5) |
+
+Bu kurallar, “G” sınıfı dışındaki tüm sürücü adayları için geçerlidir. Başka bir sınıf (örneğin “G”) söz konusu olsaydı, hak sayısı farklı olabilirdi.",,
+H12,S02,"Hususi otomobilim ilk muayeneye ne zaman girer, sonra hangi sıklıkla muayene olması gerekir?","Süre, aracın uygunluk belgesindeki imal tarihinden itibaren hesaplanır. Hususi ve resmî otomobiller ilk üç yaş sonunda, devamında her iki yılda bir periyodik muayeneye tabi tutulur.","**İlk muayene üç yıl sonra, sonrasında ise iki yılda bir yapılır.**  
+
+- Hususi (ve resmi) otomobiller, aracın uygunluk belgesindeki imal tarihinden itibaren **ilk üç yaşının sonunda** muayeneye girer.  
+- Bu ilk muayeneden sonra **her iki yılda bir** periyodik muayeneye tabi tutulurlar【MUAYENE-m14】.  ",,
+H13,S21,Çocuğumu arabada çocuk koltuğuyla taşımak zorunlu mu? Hangi yaşa veya boya kadar?,"Evet. 150 cm'den kısa ve 36 kg'ın altındaki çocuklar, ağırlıklarına uygun çocuk bağlama sistemiyle taşınmalıdır. 135 cm'den uzun çocuklar, ön koltukta oturmamak şartıyla diğer koltuklarda emniyet kemeri kullanabilir. Çocuk bağlama sistemi olmayan araçlarda 3 yaşın altındaki çocuklar taşınamaz. Ön hava yastığı devre dışı bırakılmadan, o koltukta yüzü geriye dönük çocuk koltuğu kullanılamaz. Sürücü, 15 yaşını doldurmamış çocukların koruyucu sistemleri kullanmasını sağlamakla yükümlüdür; aksi hâlde sürücüye 5.000 TL idari para cezası uygulanır.","Aracınızın otomobil olduğunu varsayıyorum.  
+
+- **Çocuk bağlama sistemi (çocuk koltuğu) kullanmak zorunludur.** M1 sınıfı (otomobil) araçlarda, 150 cm’den kısa ve 36 kg’ın altında olan çocukların taşınması sırasında, bu Yönetmeliğin ekinde yer alan (1) sayılı cetvelde belirtilen çocuk bağlama sistemlerinin (çocuk koltuğu, isofix vb.) kullanılması zorunludur. [KTY-m150]  
+
+- **Yaş ve boy sınırları:**  
+  - 3 yaşın altındaki çocuklar, çocuk bağlama sistemi olmayan M1 araçlarda taşınamaz. [KTY-m150]  
+  - 135 cm’den uzun çocuklar, ön koltukta oturmamak şartıyla diğer koltuklardaki emniyet kemerini kullanabilir; yani 135 cm üzerindeyse zorunlu olarak çocuk koltuğu takmak yerine emniyet kemeri yeterlidir. [KTY-m150]  
+  - 150 cm’den kısa (ve 36 kg’ın altında) olan tüm çocuklar, mutlaka uygun bir çocuk bağlama sistemiyle seyahat etmelidir. [KTY-m150]  
+
+- **Ön koltukta oturma yasağı:** Geçici Madde 4’e göre, 150 cm ve 10 yaşından küçük çocukların sürücü yanındaki ön koltukta taşınması, ilgili fıkralar yürürlüğe girene kadar yasaktır. [KTY-gm4]  
+
+- **15 yaşından küçük çocukların koruyucu sistem kullanımı:** Sürücüler, 15 yaşını doldurmamış çocukların koruyucu sistem (çocuk bağlama sistemi, emniyet kemeri vb.) kullanmasını sağlamalıdır; bunu sağlamayan sürücüye 5.000 TL idari para cezası uygulanır. [KTK-m78]  
+
+**Özet:** Otomobil (M1) içinde 150 cm’den kısa ve 36 kg’ın altında olan çocuklar mutlaka çocuk koltuğu gibi bağlama sistemiyle taşınmalıdır. 3 yaşın altındaki çocuklar bu sistem olmadan taşınamaz. 135 cm’den uzun çocuklar ön koltukta oturmazsa emniyet kemeriyle seyredebilir. 10 yaşından küçük ve 150 cm’den kısa çocukların ön koltukta oturması geçici olarak yasaktır.  
+
+Diğer araç sınıflarında (M1G, N1, N1G, N2, N3 vb.) aynı ölçütler geçerlidir; ilgili sınıflar için de aynı çocuk bağlama sistemi zorunluluğu ve yaş‑boy sınırları uygulanır. [KTY-m150]  ",,
+H14,N18,Zorunlu trafik sigortam bitti. Aracımı bu şekilde kullanırsam ne olur?,"Araç işletenlerinin zorunlu mali sorumluluk sigortası yaptırması zorunludur. Geçerli teminat tutarları üzerinden zorunlu mali sorumluluk sigortası bulunmayan araçlar trafikten men edilir. Kanunda bu hükme uymayanlar için öngörülen ceza eski para birimiyle '1 800 000 lira' olarak yazılıdır ve tutarlar her yıl yeniden değerleme oranında artırılır; bu nedenle güncel ceza tutarı metinlerden hesaplanamaz. Sistem bir tutar uydurmamalı, men işlemini belirtmelidir.","Araç sigortanız sona erdiğinde, zorunlu mali sorumluluk sigortası bulunmadığı için araç **trafikten men edilir** ve bu ihlale **1 800 000 TL para cezası** uygulanır. [KTK-m91] [KTK-m91] [KTY-m125]   
+
+Bu durumda, sigorta yenilenene kadar aracı karayolunda kullanamazsınız; aracın men edilmesi, aracın otoparka teslim edilmesi ve/veya çekici/kurtarıcı ile götürülmesi gibi işlemler yapılır. Sigortayı yeniden yaptırıp, men kararını kaldırdırmadan aracı trafiğe çıkarmak mümkün değildir. [KTK-m91] [KTY-m125]   
+
+**Özet:** Zorunlu trafik sigortası yoksa araç men edilir ve 1 800 000 TL para cezası alırsınız. Sigortayı yenileyip men kararını kaldırdırmadan aracı kullanmaya devam edemezsiniz.",,
+H15,S07,B sınıfı ehliyet almak için kaç yaşında olmak gerekir?,"B sınıfı sürücü belgesi alacakların 18 yaşını bitirmiş olması gerekir. (Aynı maddeye göre M, A1 ve B1 için 16, A için 20, C, CE, D1 ve D1E için 21, D ve DE için 24 yaş aranır.)","**B sınıfı ehliyet alabilmek için 18 yaşını doldurmuş olmanız gerekir.**  
+
+Kıyı Trafik Yönetmeliği’nin 76. maddesinde (KTY-m76) B, BE, A2, C1, C1E, F ve G sınıflarına başvuracakların **18 yaşını tamamlamış** olmaları şartı öngörülmektedir.  
+
+*Not:* Emniyet Genel Müdürlüğü, Jandarma ve bazı askeri eğitim kurumlarından mezun olanlar gibi özel durumlarda bu yaş sınırı 20 yıla yükseltilir (aynı madde). Ancak genel nüfus için temel yaş şartı 18 yaş olarak belirlenmiştir.  
+
+[ KTY-m76 ]",,
