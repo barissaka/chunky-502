@@ -1,5 +1,7 @@
 # Story Requirements for Epic 01 · Asking questions and getting sourced answers
 
+> **Superseded snapshot.** This file is the Jira export of 10/11/2026, kept as it was. Its statuses are out of date (for example, EN-06 and EN-07 have been Done since Sprint 2). The current backlog is the Jira export [`chunky-jira-backlog-2026-12-06.xlsx`](chunky-jira-backlog-2026-12-06.xlsx); a final export follows at the end of Sprint 4. Changed: ekindenizozturk, CHUNKY-246 (Sprint 3 review, A.5).
+
 <!-- Exported from Jira on 2026-11-10 (project CHUNKY); aligned with the Jira export of 2026-11-23. Jira is the source of truth for this backlog;
      this file is a snapshot for the sprint deliverable and is regenerated before each sprint review. -->
 
