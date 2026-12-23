@@ -38,6 +38,7 @@ docs/
   eval/                     evaluation results per sprint
   backlog/                  Jira exports
 requirements.txt            Python dependencies (pinned from Sprint 2)
+requirements-eval.txt       evaluation only: deepeval for the LLM judge of tests/baseline/eval.py
 ```
 
 ## Running the assistant (full pipeline)
@@ -93,6 +94,17 @@ python -m streamlit run log_view.py --server.port 8502
 ```
 
 It opens at http://localhost:8502. If the port is taken ("Port 8502 is not available"), use another one, for example `--server.port 8503`.
+
+### Scoring answers with the LLM judge
+
+`tests/baseline/eval.py` scores answers with an LLM judge (Claude Opus 5.5 through DeepEval GEval; rubric v1 or v2). It needs the packages of `requirements-eval.txt`, installed after `requirements.txt`, and an Anthropic API key in the environment:
+
+```bash
+pip install -r requirements-eval.txt
+export ANTHROPIC_API_KEY=...   # in the terminal only, never in a file of the repository
+```
+
+`pip check` then reports a `click` version conflict with `huggingface-hub` (see `requirements-eval.txt`); the pipeline and the judge ran in the same `.venv` without errors on 23 Dec 2026.
 
 ### Reproducing the Sprint 2 baseline
 
