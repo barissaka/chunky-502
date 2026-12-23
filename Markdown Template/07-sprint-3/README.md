@@ -11,6 +11,7 @@ The whole pipeline, user interface included, runs end to end and improves on the
 Deliverables of Sprint 3
 
 - [X] **Welcome page** (`README.md` in the sprint folder): the sprint goal, what we achieved, links to the other deliverables, and the Git commit we submit.
+- [X] **Definition of Ready and Done** [`03-definition-of-ready-definition-of-done.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/03-definition-of-ready-definition-of-done.md).
 - [X] **Burndown chart** for the whole sprint, from Jira  [`04-burndown-chart.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/04-burndown-chart.md)
 - [X] **Retrospective** (sprint folder): every "what went bad" row has an action and an owner. [Retrospective](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/07-sprint-3/02-sprint-3-retrospective.md)
 - [X] **Last sprint's review page** (sprint folder): our answer to every item of the [Sprint 2 review](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/05-sprint-2/04-sprint-2-review-page.md) and, for every accepted item, a link to its fix (CHUNKY-229).

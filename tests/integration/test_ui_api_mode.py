@@ -265,7 +265,6 @@ def test_example_is_sent_as_the_users_question(page):
     assert messages(page)[0] == ("user", ex) and messages(page)[1][0] == "assistant"
 
 
-@pytest.mark.xfail(reason="CHUNKY-205: the examples stay after the first question", strict=False)
 def test_examples_are_hidden_after_the_first_question(page):
     ask(page, "Kemer takmamanın cezası nedir?")
     assert not [b for b in page.button if b.label in T["examples"]]

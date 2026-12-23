@@ -152,18 +152,18 @@
 
 | Sub-task | Owner | Estimate | Status | Jira |
 |---|---|---|---|---|
-| Write the note and build the panel with six names, retrieval dates and links |  |  | To Do | [CHUNKY-202](https://chunky-502.atlassian.net/browse/CHUNKY-202) |
-| Write the re-indexing steps and test with one changed article |  |  | To Do | [CHUNKY-203](https://chunky-502.atlassian.net/browse/CHUNKY-203) |
+| Write the note and build the panel with six names, retrieval dates and links | zehranur kutluyer |  | Done | [CHUNKY-202](https://chunky-502.atlassian.net/browse/CHUNKY-202) |
+| Write the re-indexing steps and test with one changed article | zehranur kutluyer |  | Done | [CHUNKY-203](https://chunky-502.atlassian.net/browse/CHUNKY-203) |
 
 **Test cases**
 
-| ID | Criterion checked | Type | Steps | Pass if | Status (5 Dec 2026) and test |
+| ID | Criterion checked | Type | Steps | Pass if | Status (17 Dec 2026) and test |
 |---|---|---|---|---|---|
-| TC-05-1 | Note names the six texts | Unit + Integration | Unit: `documents.yaml` lists exactly the six texts with titles. Page: open the interface. | 6 of 6 names in the note | Unit: Pass · `test_data_files.py`. Page: Pending (Sprint 4, CHUNKY-202) |
-| TC-05-2 | Official source opens | Unit + Manual | Unit: every link is an official mevzuat.gov.tr address. Manual: select each name. | 6 of 6 open the official page in a new tab | Unit: Pass. Manual: Pending (CHUNKY-202) |
-| TC-05-3 | Retrieval date shown | Unit + Integration | Unit: each text has its D1 retrieval date and every chunk carries it. Page: look next to each name. | 6 of 6 dates shown | Unit: Pass. Page: Pending (CHUNKY-202) |
-| TC-05-4 | Replaced text is used | Unit + Integration | Unit: the index is built from the current chunk file with the model of `rag.yaml`. Integration: change one number in a copy of one text, rebuild, ask about it, restore. | Unit: identical. Integration: the answer gives the changed number | Unit: Pass. Integration: Pending (CHUNKY-203) |
-| TC-05-5 | Only listed texts are used | Unit + Dataset | Unit: chunks come only from the six listed texts. Dataset: K02 and K09 (a related rule exists in another law). | Unit: 100 %. Dataset: 2 of 2 declined with no article cited | Unit: Pass. Dataset: To run |
+| TC-05-1 | Note names the six texts | Unit + Integration | Unit: `documents.yaml` lists exactly the six texts with titles. Page: open the interface. | 6 of 6 names in the note | Unit: Pass · `test_data_files.py`, `test_pending_features.py`. Page: Pass · `test_ui_api_mode.py` (CHUNKY-138) |
+| TC-05-2 | Official source opens | Unit + Manual | Unit: every link is an official mevzuat.gov.tr address. Manual: select each name. | 6 of 6 open the official page in a new tab | Unit: Pass. Manual: Pass (6/6, 17/12/2026) |
+| TC-05-3 | Retrieval date shown | Unit + Integration | Unit: each text has its D1 retrieval date and every chunk carries it. Page: look next to each name. | 6 of 6 dates shown | Unit: Pass. Page: Pass · `test_ui_api_mode.py` (CHUNKY-138) |
+| TC-05-4 | Replaced text is used | Unit + Integration | Unit: the index is built from the current chunk file with the model of `rag.yaml`. Integration: change one number in a copy of one text, rebuild, ask about it, restore. | Unit: identical. Integration: the answer gives the changed number | Unit: Pass. Integration: Pass (15 → 17, answer gave 17, 17/12/2026) |
+| TC-05-5 | Only listed texts are used | Unit + Dataset | Unit: chunks come only from the six listed texts. Dataset: K12 (home charging unit, energy market legislation) and K20 (dealer repair, consumer law) of the final set `eval-set-v2.csv`. | Unit: 100 %. Dataset: 2 of 2 declined with no article cited | Unit: Pass. Dataset: Pass (K12, K20 declined, no article, 17/12/2026) |
 
 ## S6 · US-12 Ask for a missing detail
 
