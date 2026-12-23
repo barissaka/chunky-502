@@ -102,6 +102,33 @@ def test_words_between_numbers_are_not_plates(text):
     assert mask_personal_data(text) == text
 
 
+# --- added: ekindenizozturk, CHUNKY-238 (EN-47), 23 Dec 2026: lower-case word plates missed on held-out set v2 ---
+@pytest.mark.parametrize("text", [
+    "07da1234 ile kırmızı ışıkta geçtim.",          # joined: never two numbers and a word
+    "06-de-512 aracımın ruhsatını kaybettim.",      # dashes
+    "16.ya.789 numaralı araç çekildi.",             # dots
+    "06 de 4521 aracıma radar cezası gelmiş.",      # spaced, a vehicle noun right after
+    "55 ve 7788 aracım çekiciyle götürülmüş.",
+    "Ceza 41 bin 456 aracıma yazıldı, itiraz edebilir miyim?",  # spaced, "aracıma" right after
+])
+def test_lower_case_word_plates_written_as_plates_are_masked(text):
+    assert PLATE_PLACEHOLDER in mask_personal_data(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Aracım 50 ile 70 arasında gidiyordu, ceza ne?",       # vehicle noun before the numbers, not after
+    "Saat 22 de 120 ile gidiyordum, ceza gelir mi?",       # "de" as a loose clitic between two numbers
+    "Kavşaklara 50 ve 100 metre mesafede araç park edilir mi?",
+    "18 ile 21 yaş arası araç kullananlara kısıtlama var mı?",
+    "20 bin 500 lira ceza aracıma yazıldı.",
+    "Geçen yıl 20 bin 500 araç muayeneden kaldı mı?",     # vehicle noun after, but a count, not "my vehicle"
+    "50 ile 100 araçlık otoparkta engelli yeri zorunlu mu?",
+])
+def test_words_between_numbers_near_vehicle_words_are_not_plates(text):
+    assert mask_personal_data(text) == text
+# --- end of addition: ekindenizozturk, CHUNKY-238 (EN-47) ---
+
+
 # added: ekindenizozturk, CHUNKY-132. mask_pii is the name in TC-08-4; scope: ID and plate numbers only.
 def test_mask_pii_is_the_same_masking():
     text = f"TC {VALID_TC}, plaka 34 ABC 123, adım Ahmet Yılmaz."
