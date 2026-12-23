@@ -2,7 +2,7 @@
 
 **DI 502 Data Informatics Project · METU Informatics Institute · Fall 2026 · Team Chunky**
 
-Chunky answers single-turn questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running on a team laptop. The Sprint 2 baseline embeds the texts locally with bge-m3 and generates answers with an open-weight model (gpt-oss-120b) served by Google Cloud Vertex AI. When the answer is not in the texts, it says so instead of guessing.
+Chunky answers single-turn questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running on a team laptop or on [Google Cloud Run](#cloud-deployment-google-cloud-run). The Sprint 2 baseline embeds the texts locally with bge-m3 and generates answers with an open-weight model (gpt-oss-120b) served by Google Cloud Vertex AI. When the answer is not in the texts, it says so instead of guessing.
 
 Team: see [Team Members](Markdown%20Template/02-team-members.md). Project documentation lives in this repository as Markdown and is mirrored to Confluence on every push to `main`.
 
@@ -38,6 +38,7 @@ docs/
   eval/                     evaluation results per sprint
   backlog/                  Jira exports
 requirements.txt            Python dependencies (pinned from Sprint 2)
+Dockerfile                  image of the chat page for Google Cloud Run
 ```
 
 ## Running the assistant (full pipeline)
@@ -101,6 +102,75 @@ After steps 1–3 above, run `notebooks/04_index_check.ipynb` (index and retriev
 Notes:
 - On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
 - If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
+
+## Cloud deployment (Google Cloud Run)
+
+The chat page can also run on Google Cloud Run (EN-13, [CHUNKY-141](https://chunky-502.atlassian.net/browse/CHUNKY-141)). It is the same pipeline with the same `config/rag.yaml`; no application code is different.
+
+| Part | Where it runs |
+|---|---|
+| Chat page, masking, retrieval (bge-m3 and the index) | Cloud Run service `chunky`, one container, `us-central1` |
+| Image build and storage | Cloud Build, Artifact Registry repository `chunky` |
+| Answer model (gpt-oss-120b) | Vertex AI, called with the service account `chunky-run`; no API key |
+| Interaction log (US-13) | Cloud Storage bucket `di502-chunky-logs`, private; ID and plate numbers are masked |
+
+The [Dockerfile](Dockerfile) puts the code, the embedding model and the index into one image. Docker is not needed on the laptop: Cloud Build builds the image. You need the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) and access to the project. Run the commands from the repository root; each one is a single line. Use CMD: PowerShell splits the arguments that contain a comma.
+
+### First-time setup (done once per project)
+
+Granting roles needs the project owner or a similar role.
+
+```bat
+gcloud auth login
+gcloud config set project di502-rag-chatbot
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+gcloud artifacts repositories create chunky --repository-format=docker --location=us-central1
+gcloud iam service-accounts create chunky-run
+gcloud projects add-iam-policy-binding di502-rag-chatbot --member=serviceAccount:chunky-run@di502-rag-chatbot.iam.gserviceaccount.com --role=roles/aiplatform.user
+gcloud storage buckets create gs://di502-chunky-logs --location=us-central1 --uniform-bucket-level-access --public-access-prevention
+gcloud storage buckets add-iam-policy-binding gs://di502-chunky-logs --member=serviceAccount:chunky-run@di502-rag-chatbot.iam.gserviceaccount.com --role=roles/storage.objectUser
+```
+
+### Build and deploy a version
+
+Use a new tag (`v2`, `v3`, ...) for each version. Indexing alone took about 36 minutes on Cloud Build, so do not leave a new version to the day of the demo.
+
+```bat
+gcloud builds submit --timeout=7200 --tag us-central1-docker.pkg.dev/di502-rag-chatbot/chunky/app:v2
+gcloud run deploy chunky --image us-central1-docker.pkg.dev/di502-rag-chatbot/chunky/app:v2 --region us-central1 --service-account chunky-run@di502-rag-chatbot.iam.gserviceaccount.com --cpu 2 --memory 8Gi --min-instances 0 --max-instances 1 --timeout 3600 --cpu-boost --execution-environment gen2 --add-volume name=logs,type=cloud-storage,bucket=di502-chunky-logs --add-volume-mount volume=logs,mount-path=/mnt/logs --set-env-vars CHUNKY_LOG_PATH=/mnt/logs/interaction-log.jsonl --no-allow-unauthenticated
+```
+
+A merge to `main` does not change the running service; it changes only when a new image is built and deployed.
+
+### Open the page
+
+The service is private. A member with the role `roles/run.invoker` opens it through a proxy, at http://localhost:8090:
+
+```bat
+gcloud run services proxy chunky --region us-central1 --project di502-rag-chatbot --port 8090
+```
+
+For the demo, open the web address to everyone, and close it again afterwards:
+
+```bat
+gcloud run services describe chunky --region us-central1 --format="value(status.url)"
+gcloud run services add-iam-policy-binding chunky --region us-central1 --member=allUsers --role=roles/run.invoker
+gcloud run services remove-iam-policy-binding chunky --region us-central1 --member=allUsers --role=roles/run.invoker
+```
+
+The first visit after an idle period waits until the embedding model is loaded, so open the page some minutes before a demo.
+
+### Read the log
+
+```bat
+gcloud storage cat gs://di502-chunky-logs/interaction-log.jsonl
+```
+
+To use the [operator log view](#operator-log-view-us-13), copy the file to the default log path first: `gcloud storage cp gs://di502-chunky-logs/interaction-log.jsonl logs/interaction-log.jsonl` (this replaces the local log).
+
+### Cost
+
+The service stops when nobody uses it, but **an open browser tab keeps it running and is billed**, about 0.25 USD per hour with these settings (list prices, December 2026). Close the tab after use. The team's limit is 10 USD; set a budget alert in Billing > Budgets, which warns but does not stop the spending. To remove the service: `gcloud run services delete chunky --region us-central1`.
 
 ## Replacing a text of the document set (US-05)
 
