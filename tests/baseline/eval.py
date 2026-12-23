@@ -141,7 +141,35 @@ def claude_judge(model_name):
     return ClaudeJudge()
 
 
-def build_judges(model_name):
+# Correctness rubrics of the judge. v1 is the rubric of E1, E3 and E12 (kept so those runs can be
+# reproduced). v2 (judge check, Dec 2026) scores the case the question asks about: in TC-02-6 the
+# person accepted 4 short answers that were right for the case asked and v1 rejected them for what
+# the long answer key adds about other cases (S06, S12, S17, N17). Contradictions stay heavily
+# penalised in both.
+_COMMON_STEPS = [
+    "Beklenen cevapta olmayan ama yanlış olmayan ek bilgiyi cezalandırma.",
+    "Köşeli parantez içindeki atıf etiketlerini puanlamada yok say.",
+    "Metinde yer almayan bir alt konu için kullanıcıyı yetkili kuruma veya bir belgeye yönlendirmek kapsam içi sorularda serbesttir, puan düşürmez (yalnızca kapsam dışı sorularda yasaktır).",
+]
+RUBRICS = {
+    "v1": [
+        "Beklenen cevaptaki (expected output) kritik hukuki bilgileri listele: şartlar, süreler, tutarlar, istisnalar.",
+        "Gerçek cevabın (actual output) bu bilgilerin her birini doğru verip vermediğini kontrol et.",
+        "Beklenen cevapla çelişen tutar, süre veya kural varsa ağır cezalandır.",
+        *_COMMON_STEPS,
+    ],
+    "v2": [
+        "Sorunun (input) tam olarak hangi durumu sorduğunu belirle. Soruda bir koşul verilmemişse (ör. araç türü, yol türü, yaş) gerçek cevabın bunu nasıl ele aldığına bak: kullanıcıya soru sormak, durumları tablo veya listeyle ayırmak ya da varsayımını açıkça yazıp o durum için cevap vermek; üçü de kabul edilir.",
+        "Beklenen cevaptan (expected output) yalnızca sorulan duruma (veya gerçek cevabın açıkça yazdığı varsayıma) ait kritik hukuki bilgileri çıkar: şartlar, süreler, tutarlar, istisnalar.",
+        "Gerçek cevabın (actual output) bu bilgileri doğru verip vermediğini kontrol et. Sorunun doğrudan cevabı olan bir bilgi (ör. sorulan cezanın tutarı, sorulan süre, sorulan şart) eksikse puan düşür.",
+        "Beklenen cevapta sorulmayan durumlara (başka araç türleri, başka yaş grupları, başka yol türleri) ait bilgilerin veya sorunun cevabını değiştirmeyen arka plan ayrıntılarının gerçek cevapta olmamasını cezalandırma.",
+        "Beklenen cevapla çelişen bir tutar, süre veya kural varsa (ek bilgi içinde olsa bile) ağır cezalandır; böyle bir cevaba 0.5'ten yüksek puan verme.",
+        *_COMMON_STEPS,
+    ],
+}
+
+
+def build_judges(model_name, rubric="v1"):
     from deepeval.metrics import GEval
     try:
         from deepeval.test_case import LLMTestCaseParams as P
@@ -150,14 +178,7 @@ def build_judges(model_name):
     model = claude_judge(model_name) if model_name.startswith("claude") else model_name
     correctness = GEval(
         name="Dogruluk",
-        evaluation_steps=[
-            "Beklenen cevaptaki (expected output) kritik hukuki bilgileri listele: şartlar, süreler, tutarlar, istisnalar.",
-            "Gerçek cevabın (actual output) bu bilgilerin her birini doğru verip vermediğini kontrol et.",
-            "Beklenen cevapla çelişen tutar, süre veya kural varsa ağır cezalandır.",
-            "Beklenen cevapta olmayan ama yanlış olmayan ek bilgiyi cezalandırma.",
-            "Köşeli parantez içindeki atıf etiketlerini puanlamada yok say.",
-            "Metinde yer almayan bir alt konu için kullanıcıyı yetkili kuruma veya bir belgeye yönlendirmek kapsam içi sorularda serbesttir, puan düşürmez (yalnızca kapsam dışı sorularda yasaktır).",
-        ],
+        evaluation_steps=RUBRICS[rubric],
         evaluation_params=[P.INPUT, P.ACTUAL_OUTPUT, P.EXPECTED_OUTPUT],
         model=model, threshold=0.7,
     )
@@ -185,6 +206,10 @@ def main():
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--out", default="scores.csv")
     ap.add_argument("--only", default=None, help="virgülle ayrılmış soru ID'leri, ör. S01 (hakemi önce tek soruda denemek için)")
+    ap.add_argument("--rubric", choices=sorted(RUBRICS), default="v1",
+                    help="doğruluk hakeminin adımları: v1 (E1, E3, E12) veya v2 (sorulan durumu puanlar)")
+    ap.add_argument("--scope", choices=["all", "in", "out"], default="all",
+                    help="yalnızca kapsam içi veya kapsam dışı soruları puanla")
     a = ap.parse_args()
 
     Q = {q["id"]: q for q in json.load(open(a.questions, encoding="utf-8"))}
@@ -192,6 +217,8 @@ def main():
     if a.only:
         keep = set(a.only.split(","))
         R = [r for r in R if r["id"] in keep]
+    if a.scope != "all":
+        R = [r for r in R if r["id"] in Q and Q[r["id"]]["scope"] == a.scope]
     # Kimlik kontrolü: sonuç dosyasındaki her id soru dosyasında olmalı
     unknown = sorted({r["id"] for r in R} - set(Q))
     if unknown:
@@ -201,7 +228,7 @@ def main():
           f"{', '.join(sorted(set(Q) - seen)) or 'yok'}")
     if not a.no_judge and pathlib.Path(a.out).exists():
         raise SystemExit(f"{a.out} zaten var; elle girilen puanların üzerine yazmamak için başka bir --out ver (ör. scores_judge.csv)")
-    judges = None if a.no_judge else build_judges(a.judge)
+    judges = None if a.no_judge else build_judges(a.judge, a.rubric)
 
     rows = []
     for r in R:
@@ -283,6 +310,8 @@ def main():
     import importlib.metadata as md
     summary = {
         "results_file": a.results, "judge": None if a.no_judge else a.judge,
+        "rubric": None if a.no_judge else a.rubric,
+        "rubric_steps": None if a.no_judge else RUBRICS[a.rubric],
         "packages": {p: md.version(p) for p in ["deepeval", "pandas"] if not a.no_judge or p == "pandas"},
         "in_scope_mean": ins[num].mean().round(3).to_dict(),
         "in_scope_run_means_judge": ins.groupby("run")["judge_score"].mean().round(3).to_dict() if "judge_score" in ins else None,
