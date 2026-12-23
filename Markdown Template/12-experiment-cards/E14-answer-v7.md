@@ -14,7 +14,7 @@
 
 **Aim:**
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
-Does `answer_v7` (run 1), or `answer_v8` (run 2), keep or improve the answers of `answer_v5` (the prompt in `config/rag.yaml` since E6) on the development sets? `answer_v7` adds general rules for the causes found in the Sprint 3 failures of US-02 ([E12](E12-mvp-validation.md); EN-45, [CHUNKY-236](https://chunky-502.atlassian.net/browse/CHUNKY-236)) and US-12 (AMBIG-8; EN-48, [CHUNKY-239](https://chunky-502.atlassian.net/browse/CHUNKY-239)). [E13](E13-retrieval-grid.md) showed that on the development questions the supporting articles are mostly retrieved already, so this experiment changes the prompt, not retrieval.
+Does `answer_v7` (run 1), or `answer_v8` (run 2), keep or improve the answers of `answer_v5` (the prompt in `config/rag.yaml` since E6, on the baseline pipeline of [E1](E1-baseline.md) with the changes adopted since) on the development sets? `answer_v7` adds general rules for the causes found in the Sprint 3 failures of US-02 ([E12](E12-mvp-validation.md); EN-45, [CHUNKY-236](https://chunky-502.atlassian.net/browse/CHUNKY-236)) and US-12 (AMBIG-8; EN-48, [CHUNKY-239](https://chunky-502.atlassian.net/browse/CHUNKY-239)). [E13](E13-retrieval-grid.md) showed that on the development questions the supporting articles are mostly retrieved already, so this experiment changes the prompt, not retrieval.
 
 Changes of `answer_v7` (everything else of `answer_v5`, including the fixed sentences, is unchanged; `answer_v8` rewrites three of them after run 1, see the results):
 

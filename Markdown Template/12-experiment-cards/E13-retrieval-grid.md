@@ -14,7 +14,7 @@
 
 **Aim:**
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
-Does retrieving more articles (k) or adding more cross-referenced articles per retrieved article find more supporting articles on the development questions, at an acceptable growth of the context sent to the LLM? Compared against the product configuration adopted in [E5](E5-reference-expansion.md) (hybrid retrieval, k = 8, at most 1 reference per retrieved article). In [E12](E12-mvp-validation.md) (D8) the questions that need several articles did worst (0.33 and 0.40 correct), and for some wrong answers a supporting article was not in the context. Part of EN-45 ([CHUNKY-236](https://chunky-502.atlassian.net/browse/CHUNKY-236)), US-02.
+Does retrieving more articles (k) or adding more cross-referenced articles per retrieved article find more supporting articles on the development questions, at an acceptable growth of the context sent to the LLM? Compared against the product configuration, the baseline [E1](E1-baseline.md) with the one-hop reference expansion adopted in [E5](E5-reference-expansion.md) (hybrid retrieval, k = 8, at most 1 reference per retrieved article). In [E12](E12-mvp-validation.md) (D8) the questions that need several articles did worst (0.33 and 0.40 correct), and for some wrong answers a supporting article was not in the context. Part of EN-45 ([CHUNKY-236](https://chunky-502.atlassian.net/browse/CHUNKY-236)), US-02.
 
 **Setup:**
 <!--
