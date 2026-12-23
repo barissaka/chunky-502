@@ -29,7 +29,7 @@ Markdown Template/          project documentation (synced to Confluence)
   11-system-architecture-design-document.md
   12-experiment-cards/      one card per experiment; README is the index
 config/rag.yaml             product configuration: chunking, models, top-k, prompt variant
-prompts/                    prompt files, one version per file (never edited in place)
+prompts/                    answer prompts, one version per file (never edited in place); the long-context baseline prompt is in tests/baseline/LLM_Baseline/prompts/ and the judge rubrics in tests/baseline/eval.py
 data/                       source texts (Word), clean texts and article chunks (see datasheets)
 src/                        application code (indexer, retriever, query guard, UI)
 tests/                      pytest tests
