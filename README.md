@@ -15,7 +15,7 @@ Team: see [Team Members](Markdown%20Template/02-team-members.md). Project docume
 | Sprint 3 | 18 Nov – 9 Dec | full pipeline and beta; better retrieval, citations and speed than the baseline, Objective 2 not met (E12) |
 | Sprint 4 | 9 – 30 Dec | final product and demo |
 
-Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Running the baseline](#running-the-baseline-sprint-2)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).
+Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Reproducing the Sprint 2 baseline](#reproducing-the-sprint-2-baseline)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).
 
 ## Repository layout
 
@@ -42,7 +42,9 @@ requirements.txt            Python dependencies (pinned from Sprint 2)
 
 ## Running the assistant (full pipeline)
 
-All components run as one pipeline on one laptop; only the answer model is hosted (Google Cloud Vertex AI). Set up the [RAG development environment](#rag-development-environment-windows) first, then:
+All components run as one pipeline on one laptop; only the answer model is hosted (Google Cloud Vertex AI).
+
+Requirements: the [RAG development environment](#rag-development-environment-windows) below (Windows, Python 3.12, `.venv`), the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), and about 5 GB of free disk space for the embedding model; no GPU is needed. The answer model needs a Google Cloud project: the team's project `di502-rag-chatbot` (ask the team for access), or your own project with the Vertex AI API and the gpt-oss-120b model enabled, set as `generation.project` (and `generation.location`) in `config/rag.yaml` and in step 2 below. Then:
 
 ```powershell
 # 1. Dependencies (pinned) and the project package
@@ -71,51 +73,34 @@ Each question goes through the same steps in the interface and in the evaluation
 
 All settings are in `config/rag.yaml`; there are no settings in the interface.
 
+The page opens at http://localhost:8501. The first question takes about a minute longer because the embedding model is loaded into memory. Run the last command from `src\ui` so the theme in `src/ui/.streamlit/config.toml` is applied, and stop the interface with `Ctrl+C`. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
+
+Each question and answer is written, with ID and plate numbers masked, to the interaction log `logs/interaction-log.jsonl` (US-13; the folder is in `.gitignore`).
+
 ![Chat page, Sprint 3: a speeding question without the road type gets one clarifying question with its options](docs/images/ui-answer-sprint3_1.png)
 
 ![Chat page, Sprint 3: the answer to the user's reply, with the fine, the licence suspension and the cited articles](docs/images/ui-answer-sprint3_2.png)
 
 Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5), `12_clarifying_question_experiment.ipynb` and `13_decline_regression_v5.ipynb` (E6); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
 
-## Running the baseline (Sprint 2)
+### Operator log view (US-13)
 
-Requirements: the [RAG development environment](#rag-development-environment-windows) below (Windows, Python 3.12, `.venv`), the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), access to the team's Google Cloud project `di502-rag-chatbot`, and about 5 GB of free disk space for the embedding model. No GPU is needed.
+The operator sees the interaction log in a separate page, with date and outcome filters. Start it in a second terminal, on its own port, while the chat page runs:
 
 ```powershell
-# 1. Dependencies (pinned) and the project package
-pip install -r requirements.txt
-pip install -e . --no-deps
-
-# 2. Google Cloud login, once per laptop (no API key is stored)
-gcloud auth application-default login
-gcloud auth application-default set-quota-project di502-rag-chatbot
-
-# 3. Build the index from data/chunks/chunks.jsonl into index/bge-m3/ (not committed)
-#    The first run downloads bge-m3 into the Hugging Face cache; indexing takes about 6 minutes on CPU.
-python -m chunky.index
+cd src\ui
+python -m streamlit run log_view.py --server.port 8502
 ```
 
-4. Run `notebooks/04_index_check.ipynb` (index and retrieval checks) and `notebooks/05_answer_check.ipynb` (answers the 10 trial questions and writes the results to `docs/eval/runs/`, also in the format of the team's `eval.py`).
+It opens at http://localhost:8502. If the port is taken ("Port 8502 is not available"), use another one, for example `--server.port 8503`.
 
-Parameters (embedding model and revision, `top_k`, sparse weight, LLM, temperature, prompt version) are in `config/rag.yaml`; prompts are in `prompts/`. The baseline and its results are described in [E1](Markdown%20Template/12-experiment-cards/E1-baseline.md).
+### Reproducing the Sprint 2 baseline
+
+After steps 1–3 above, run `notebooks/04_index_check.ipynb` (index and retrieval checks) and `notebooks/05_answer_check.ipynb` (answers the 10 trial questions and writes the results to `docs/eval/runs/`, also in the format of the team's `eval.py`). The baseline settings and results are in [E1](Markdown%20Template/12-experiment-cards/E1-baseline.md); prompts are in `prompts/`.
 
 Notes:
 - On Linux, install the CPU build of PyTorch first (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`); on Windows and macOS the default wheel is fine.
 - If Windows reports *"An Application Control policy has blocked this file"* (`WinError 4551`) when a package is imported or run, Windows Application Control (Smart App Control) on that computer is blocking the package. It is a setting of each computer, not of this project: see Windows Security > App & browser control > Smart App Control. AD-06 in the [design document](Markdown%20Template/11-system-architecture-design-document.md) explains why `FlagEmbedding` and `qdrant-client` were dropped for this reason.
-
-## Running the web interface
-
-The chat interface (Streamlit) calls the same pipeline as `notebooks/05_answer_check.ipynb`: retrieval on this laptop, answer from the model in `config/rag.yaml`. Complete [Running the baseline](#running-the-baseline-sprint-2) first (index built, Google Cloud login done).
-
-```powershell
-cd src\ui
-pip install -r requirements.txt
-python -m streamlit run app.py
-```
-
-The page opens at http://localhost:8501. The first question takes about a minute longer because the embedding model is loaded into memory. Run the command from `src\ui` so the theme in `src/ui/.streamlit/config.toml` is applied. Stop the interface with `Ctrl+C` in the terminal.
-
-Settings (model, prompt, `top_k`) are read from `config/rag.yaml`; the interface has no separate settings. If `CHUNKY_API_URL` is set in `src/ui/.env` (copy `.env.example`), the interface sends questions to a `/ask` service instead.
 
 ## Replacing a text of the document set (US-05)
 
