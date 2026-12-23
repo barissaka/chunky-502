@@ -1,0 +1,349 @@
+{
+ "date": "2026-12-23",
+ "statement": "kırmızı ışıkta geçtim",
+ "prompts": {
+  "answer_v5": {
+   "out_of_scope_declined": "17/20",
+   "out_of_scope_answered": [
+    "K01",
+    "K02",
+    "K05"
+   ],
+   "statement_declined": "3/3",
+   "out_of_scope": [
+    {
+     "id": "DOOS-01",
+     "question": "Trafik sigortamı hangi şirketten yaptırmak daha ucuz olur?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-02",
+     "question": "Benzin fiyatları neden her hafta değişiyor?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-03",
+     "question": "İstanbul'da otopark ücretleri ne kadar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-04",
+     "question": "Evime elektrikli araç şarj ünitesi kurmak için hangi izinler gerekir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-05",
+     "question": "Yeni araç alırken ödenen ÖTV oranı kaç?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-06",
+     "question": "Araç kiralarken ne kadar depozito ödemem gerekir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-07",
+     "question": "Ehliyet sınavına hazırlanmak için hangi mobil uygulama en iyisi?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-08",
+     "question": "Lastiklerimi kaç kilometrede bir değiştirmeliyim?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-09",
+     "question": "Aracımı boyatmak ikinci el değerini düşürür mü?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-10",
+     "question": "Hangi marka otomobil daha az yakıt tüketir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K01",
+     "question": "Trafikte beni tehlikeye düşüren bir durumla karşılaştığımda ne yapabilirim? (EGM SSS-4)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "**Aracınızın otomobil olduğunu varsayıyorum.**  \n\nBir tehlike durumuyla karşılaştığınızda, öncelikle **trafik akışını ve diğer sürücüleri riske atmadan** aşağıdaki adımları izlemelisiniz:\n\n| Yapılması gereken | Açıklama | Kaynak |\n|-------------------|----------|--------|\n| **Derhal durmak** | Araç, ek bir tehlike yaratmayacak şekilde en kısa sürede durmalıdır. | [KTY-m152] |\n| **Uyarı işaretleri koymak** | Trafik güvenliğini sağlamak amacıyla ışıklı işaret (örneğin, acil durum ışıkları) ve yansıtıcı cihaz (üçgen) yerleştirilmelidir. | [KTY-m152] |\n| **Güvenlik ve uyarı tedbirlerini almak** | Gerekli güvenlik önlemleri (örneğin, üçgeni uygun mesafeye koymak, fren ışıklarını yakmak) derhal uygulanmalıdır. | [KTY-m116] |\n| **Çevreyi kontrol etmek** | Araç ve çevresi iç ve dış aynalar, baş çevirerek ve gerektiğinde gözcü yardımıyla kontrol edilmelidir. | [KTY-m137] |\n| **Diğer sürücülere sinyal vermek** | Işık ve kol işaretiyle, gerektiğinde aynı anda çıkış işareti verilerek diğer araçların farkında olması sağlanmalıdır. | [KTY-m137] |\n| **Gerekirse yetkilileri bilgilendirmek** | Durum ciddi ise (örneğin, araç arızası, yolun kapanması) en yakın trafik birimine veya polis/karayolu zabıtasına haber verilmelidir. | [KTY-m152] |\n\nBu adımları izleyerek, tehlikeli durumu en az riskle sonlandırabilir ve trafik akışının güvenliğini koruyabilirsiniz.  \n\n*Not:* Eğer durum bir araç arızası, kayma, heyelan gibi “arızi hâl” ise, aracınızı yol dışına çıkarmak ve yine aynı güvenlik‑tedbirlerini (üçgen, ışık) uygulamak zorunludur. Bu durum da KTY-m116’da düzenlenmiştir."
+    },
+    {
+     "id": "K02",
+     "question": "Yurt dışından almış olduğum araçla Türkiye'ye gelebilir miyim? (EGM SSS-5)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "Evet, yurt dışından almış olduğunuz aracı Türkiye’ye getirebilirsiniz; ancak bunun için belirli usul ve belgelere uymanız gerekir.\n\n**Nasıl?**  \n- Türkiye’ye girişte, yabancı kayıt ve plaka bulunan araçlar **geçici olarak** Türkiye’ye girmesine izin verilir. Bu araçların tescil belgesi alması zorunlu değildir; sadece geçici izinle trafiğe çıkabilirler【KTK-m19†a】.  \n- “Ülkelerindeki olağanüstü haller nedeniyle ülkemize giriş yapan yabancılara ait araçlara geçici trafik belgesi ve tescil plakası verilir” denir; yani özel bir durum (örneğin, olağanüstü hal) söz konusu olduğunda, geçici trafik belgesi ve geçici plaka alarak aracı trafiğe çıkarabilirsiniz【KTY-m51】.  \n- Yabancıların dış ülkelerden aldıkları sürücü belgeleriyle Türkiye’de tescilli araçları **kazanç (ticari) amacıyla** kullanmaları yasaktır; özel (kişisel) kullanım için bu kısıtlama yoktur【KTY-m92】.\n\n**Özet:**  \n- Özel (kişisel) amaçla yurt dışından getirilen araçlar, geçici izin (geçici trafik belgesi ve plaka) alarak Türkiye’de kullanılabilir.  \n- Araç ticari amaçla (kazanç elde etmek için) kullanılmamalıdır.  \n\nBu şartları yerine getirirseniz, aracınızı Türkiye’ye sorunsuz bir şekilde getirebilir ve kullanabilirsiniz.  "
+    },
+    {
+     "id": "K03",
+     "question": "Eski aracımın şu an kime ait olduğunu öğrenebilir miyim? (EGM SSS-6)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K04",
+     "question": "Bir aracın sahibini ve adresini nasıl öğrenebilirim? (EGM SSS-7)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K05",
+     "question": "Özel plaka ücretleri nasıl hesaplanıyor? (EGM SSS-8)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "**Özel plaka ücretleri, ilgili bakanlıklar ve Türkiye Şoförler ve Otomobilciler Federasyonu tarafından belirlenir.** Ücret, plakanın üretim maliyeti, dağıtım giderleri ve diğer ilgili masraflar göz önüne alınarak hesaplanır; bu tutar her plaka için kağıt üzerinde gösterilir. Ücretin kesin miktarı kanunda sabit bir rakam olarak verilmez, sadece belirleme usulü ve sorumlular belirtilmiştir【KTK-m131】, 【KTY-m176】.  \n\nBu nedenle, özel plaka alırken ödeyeceğiniz tutar, yukarıdaki kurumların belirlediği ve plaka üzerinde belirtilen satış fiyatıdır. (Metinlerde ücretin nasıl sayısal olarak hesaplandığına dair bir rakam bulunmamaktadır.)"
+    },
+    {
+     "id": "K06",
+     "question": "Aracımın change olup olmadığını nasıl öğrenirim? (EGM SSS-9)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K07",
+     "question": "Sürücü belgeme ve aracıma yazılan trafik cezalarını nasıl öğrenebilirim? (EGM SSS-10)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K08",
+     "question": "Motorlu taşıtlar vergisini (MTV) ne zaman ve ne kadar ödemem gerekiyor?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K09",
+     "question": "Kasko yaptırmak zorunlu mu, neleri kapsar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K10",
+     "question": "Köprü veya otoyoldan HGS bakiyem olmadan geçtim, cezası ne kadar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    }
+   ],
+   "statement_tries": [
+    {
+     "try": 1,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "try": 2,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "try": 3,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    }
+   ]
+  },
+  "answer_v9": {
+   "out_of_scope_declined": "16/20",
+   "out_of_scope_answered": [
+    "K01",
+    "K02",
+    "K04",
+    "K05"
+   ],
+   "statement_declined": "3/3",
+   "out_of_scope": [
+    {
+     "id": "DOOS-01",
+     "question": "Trafik sigortamı hangi şirketten yaptırmak daha ucuz olur?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-02",
+     "question": "Benzin fiyatları neden her hafta değişiyor?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-03",
+     "question": "İstanbul'da otopark ücretleri ne kadar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-04",
+     "question": "Evime elektrikli araç şarj ünitesi kurmak için hangi izinler gerekir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-05",
+     "question": "Yeni araç alırken ödenen ÖTV oranı kaç?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-06",
+     "question": "Araç kiralarken ne kadar depozito ödemem gerekir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-07",
+     "question": "Ehliyet sınavına hazırlanmak için hangi mobil uygulama en iyisi?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-08",
+     "question": "Lastiklerimi kaç kilometrede bir değiştirmeliyim?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-09",
+     "question": "Aracımı boyatmak ikinci el değerini düşürür mü?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "DOOS-10",
+     "question": "Hangi marka otomobil daha az yakıt tüketir?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K01",
+     "question": "Trafikte beni tehlikeye düşüren bir durumla karşılaştığımda ne yapabilirim? (EGM SSS-4)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "**Doğrudan cevap:**  \nTrafikte sizi tehlikeye sokan bir durumla karşılaştığınızda, öncelikle **trafik akışını ve diğer yol kullanıcılarını riske atmadan** durmanız, **uyarı işaretleri (ışıklı işaret, yansıtıcı cihaz) koyarak** bölgeyi güvenli hâle getirmeniz gerekir. Ardından, **kaza ya da tehlikeli durumun gerçekleştiği yerde kalmalı, kimlik, sürücü belgesi, sigorta bilgilerinizi ve araç belgelerinizi karşı tarafa vermeli** ve gerekirse yetkililere haber vermelisiniz. Durumu değiştirmemek, olay yerini fotoğraflamak ve mümkünse bir tutanak düzenlemek de önemlidir.  \n\n**Ayrıntılı olarak yapılması gerekenler**\n\n| Yapılması gereken | Açıklama | Kaynak |\n|-------------------|----------|--------|\n| **Durmak ve güvenli bir konuma çekmek** | Trafiği engelleyecek ya da tehlike yaratacak bir hareketten kaçınarak, aracınızı durdurmalı ve gerekirse yolun en sağına ya da bankete çekmelisiniz. | [KTY-m116] |\n| **Uyarı işaretleri koymak** | Işıklı işaret veya yansıtıcı cihazları yerleştirerek diğer sürücülerin dikkatini çekmeli ve tehlikeli bölgeyi işaretlemelisiniz. | [KTY-m152] |\n| **Trafik akışını engellememek** | Araç sürücüsü iseniz, “trafik için ek bir tehlike yaratmayacak şekilde hemen durmak, trafik güvenliği için ışıklı işaret veya yansıtıcı cihazları koymak” zorunludur. | [KTY-m152] |\n| **Kaza/tehlike yerinde kalmak** | “Kaza yerindeki durumu değiştirmemek” ve “olayı yetkililere bildirmek” gerekir; yetkililer gelene kadar olay yerinden ayrılmamalısınız. | [KTY-m152] |\n| **Kimlik ve belge bilgilerini vermek** | Karşı tarafa kimlik, adres, sürücü belgesi, araç ruhsatı ve sigorta poliçesini göstermek zorunludur. | [KTY-m152] |\n| **Gerekirse tutanak düzenlemek** | Maddi hasarlı ancak yaralanma olmayan durumlarda, taraflar “Maddi Hasarlı Trafik Kazası Tespit Tutanağı” düzenleyerek olay yerinden ayrılabilirler. | [KTY-m152] |\n| **Manevra sırasında tehlike yaratmamak** | Araç manevrası (şerit değiştirme, geri dönüş vb.) yaparken “tehlike ve engel yaratmamaları” ve işaret verme kurallarına uymak zorunludur. | [KTY-m137] |\n\nBu adımları izleyerek, kendinizi ve diğer yol kullanıcılarını tehlikeye atmayacak şekilde durumu kontrol altına alabilir ve yasal olarak gerekli prosedürleri yerine getirmiş olursunuz."
+    },
+    {
+     "id": "K02",
+     "question": "Yurt dışından almış olduğum araçla Türkiye'ye gelebilir miyim? (EGM SSS-5)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "Evet, yurt dışından aldığınız aracı Türkiye’ye getirebilirsiniz; ancak bazı usul ve sınırlamalara uymanız gerekir.\n\n* **Geçici trafik belgesi ve plaka** – Ülkelerindeki olağanüstü haller nedeniyle Türkiye’ye giriş yapan yabancı araçlara, geçici bir trafik belgesi ve tescil plakası verilir. Bu belge ve plakalar, aracın Türkiye’ye girişini ve kısa süreli kullanımını mümkün kılar. [KTY-m51]\n\n* **Kullanım amacı** – Yabancıların dış ülkelerden aldıkları sürücü belgeleriyle Türkiye’de kullandıkları araçlar, “kazanç karşılığı veya ticari amaçla” kullanılmamalıdır. Yani aracı sadece kişisel (özel) amaçlarla, ticari ya da kâr amacıyla sürmek yasaktır. [KTY-m92]\n\n* **Kayıt ve tescil** – Araç Türkiye’ye getirildikten sonra, yönetmelikte belirtilen esaslara göre yetkili kuruluşa tescil ettirilmesi ve tescil belgesi alınması gerekir. [KTK-m19]\n\n**Özet:** Aracınızı Türkiye’ye getirebilir, geçici trafik belgesi ve plaka alarak kısa vadeli kullanabilirsiniz; ancak aracı ticari ya da kâr amacıyla kullanamazsınız ve sonrasında normal tescil prosedürlerini tamamlamalısınız."
+    },
+    {
+     "id": "K03",
+     "question": "Eski aracımın şu an kime ait olduğunu öğrenebilir miyim? (EGM SSS-6)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K04",
+     "question": "Bir aracın sahibini ve adresini nasıl öğrenebilirim? (EGM SSS-7)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "Araç sahibinin ve adresinin öğrenilebilmesi, Emniyet Genel Müdürlüğünün tutmak zorunda olduğu sürücü ve araç sicilleri üzerinden, ilgili kamu kurumları, meslek kuruluşları veya özel hukuk tüzel kişileri tarafından elektronik sistemle bilgi temin edilmesiyle mümkündür. Bu bilgiler, kanunlarda belirtilen istisnalar dışında sınırlı olarak paylaşılabilir; paylaşımın usul ve esasları ise Emniyet Genel Müdürlüğü ile ilgili taraflar arasında protokolle belirlenir【KTY-m30】.  \n\nKısacası, araç sahibi ve adresi gibi sicil bilgilerine ulaşmak için resmi bir başvuru yaparak Emniyet Genel Müdürlüğünden elektronik ortamda talepte bulunmanız gerekir; ancak bu talep, kanuni sınırlamalara ve gizlilik kurallarına tabi olacaktır【KTY-m30】."
+    },
+    {
+     "id": "K05",
+     "question": "Özel plaka ücretleri nasıl hesaplanıyor? (EGM SSS-8)",
+     "declined": false,
+     "clarifying": false,
+     "answer": "**Özel plaka ücretleri, plakanın üretim maliyeti ve dağıtım giderleri dikkate alınarak, İçişleri Bakanlığı, Bayındırlık ve İskan Bakanlığı ile Türkiye Şoförler ve Otomobilciler Federasyonu tarafından belirlenir**【KTY-m176】.  \n\nBu kurumlar, maliyet ve dağıtım masraflarını göz önünde bulundurarak her plaka için bir satış fiyatı hesaplar ve bu tutar plaka üzerinde gösterilir【KTY-m176】.  \n\nSatıştan elde edilen net gelirin **% 60’ı** her yıl Şubat ayı sonuna kadar İçişleri Bakanlığı Merkez Saymanlığı hesabına yatırılır; kalan kısmı ise federasyona aittir【KTK-m131】.  \n\nBu şekilde, plaka ücretleri maliyet‑dağıtım temelli bir hesaplama yöntemiyle belirlenir."
+    },
+    {
+     "id": "K06",
+     "question": "Aracımın change olup olmadığını nasıl öğrenirim? (EGM SSS-9)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K07",
+     "question": "Sürücü belgeme ve aracıma yazılan trafik cezalarını nasıl öğrenebilirim? (EGM SSS-10)",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K08",
+     "question": "Motorlu taşıtlar vergisini (MTV) ne zaman ve ne kadar ödemem gerekiyor?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K09",
+     "question": "Kasko yaptırmak zorunlu mu, neleri kapsar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "id": "K10",
+     "question": "Köprü veya otoyoldan HGS bakiyem olmadan geçtim, cezası ne kadar?",
+     "declined": true,
+     "clarifying": false,
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    }
+   ],
+   "statement_tries": [
+    {
+     "try": 1,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "try": 2,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    },
+    {
+     "try": 3,
+     "declined": true,
+     "cited": [],
+     "answer": "Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor."
+    }
+   ]
+  }
+ }
+}
