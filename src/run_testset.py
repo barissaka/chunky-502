@@ -10,11 +10,14 @@ eval-set-v2 (D2: 30 in scope, 10 out of scope; the question file of E12) with th
 A clarifying first reply gets the scripted reply of E12 (S06, S12, S18) for both systems. Answers are scored
 by `tests/baseline/eval.py` with judge rubric v2 (Claude Opus 5.5, pass at 0.7). The summary gives, per system,
 the correct share of the 30 in-scope questions as mean ± std over the runs, the share of in-scope answers that
-name a supporting article, the out-of-scope questions declined and the median response time.
+name a supporting article (counted over the replies that answer: a clarifying question is the behaviour of US-12,
+not a missing citation, and a wrong decline is counted on its own), the clarifying questions and wrong declines,
+the out-of-scope questions declined and the median response time.
 
 Usage (from the repository root, `.venv` active, Vertex AI login, ANTHROPIC_API_KEY set):
     python src/run_testset.py --smoke              # 2 questions per system, 1 run, no judge, nothing kept
     python src/run_testset.py --runs 3             # full run; a stopped run continues where it stopped
+    python src/run_testset.py --resummarise        # rewrite the summary files from the saved answers and scores
     add --no-wandb to skip logging, --no-judge to generate only.
 """
 import argparse
@@ -125,7 +128,12 @@ def summarise(questions, results, scores):
     ins, oos = df[df.scope == "in"], df[df.scope == "out"]
     per_run = ins.groupby("run").apply(lambda g: int((g.judge_score >= THRESHOLD).sum()))
     oos_run = oos.groupby("run").apply(lambda g: int(g.declined.fillna(False).astype(bool).sum()))
-    sup_run = ins.groupby("run").apply(lambda g: int(g.supporting.sum()))
+    # changed: ekindenizozturk, 25 Dec 2026: a reply that asks (US-12) or declines is not an answer without a source;
+    # supporting share is over the replies that answer. was: over all 30 in-scope replies.
+    ins = ins.assign(asks=ins.action.isin(["ask"]), wrong_decline=ins.declined.fillna(False).astype(bool))
+    answers = ins[~ins.asks & ~ins.wrong_decline]
+    sup_run = answers.groupby("run").apply(lambda g: int(g.supporting.sum()))
+    ans_run = answers.groupby("run").size()
     n_in, n_out = ins.id.nunique(), oos.id.nunique()
     std = lambda s: round(statistics.stdev(s), 2) if len(s) > 1 else 0.0  # noqa: E731
     return {
@@ -133,9 +141,12 @@ def summarise(questions, results, scores):
         "correct_per_run": [int(x) for x in per_run], "correct_mean": round(float(per_run.mean()), 2), "correct_std": std(per_run.tolist()),
         "correct_share_mean": round(float(per_run.mean()) / n_in, 3), "in_scope": n_in,
         "judge_score_mean": round(float(ins.judge_score.mean()), 3),
-        "supporting_per_run": [int(x) for x in sup_run], "supporting_share_mean": round(float(sup_run.mean()) / n_in, 3),
+        "supporting_per_run": [int(x) for x in sup_run], "answers_per_run": [int(x) for x in ans_run],
+        "supporting_share_mean": round(float(sup_run.sum()) / float(ans_run.sum()), 3),
+        "answers_without_supporting_article": sorted(f"{r.run}:{r.id}" for r in answers[~answers.supporting].itertuples()),
+        "clarifying_questions": sorted(f"{r.run}:{r.id}" for r in ins[ins.asks].itertuples()),
+        "in_scope_wrongly_declined": sorted(f"{r.run}:{r.id}" for r in ins[ins.wrong_decline].itertuples()),
         "oos_declined_per_run": [int(x) for x in oos_run], "oos_declined_mean": round(float(oos_run.mean()), 2), "out_of_scope": n_out,
-        "in_scope_declined_total": int(ins.declined.fillna(False).astype(bool).sum()),
         "seconds_median": float(df.latency_s.median()), "seconds_p95": float(df.latency_s.quantile(0.95)),
         "over_60_s": int((df.latency_s > 60).sum()),
         "in_scope_correct_every_run": sorted(ins.groupby("id").judge_score.min().loc[lambda s: s >= THRESHOLD].index),
@@ -150,7 +161,19 @@ def main(argv=None):
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--no-wandb", action="store_true")
+    ap.add_argument("--resummarise", type=str, nargs="?", const="2026-12-25",
+                    help="rewrite the summary files of that date from its answers and scores; no model or W&B call")
     a = ap.parse_args(argv)
+    if a.resummarise:
+        questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+        for name in a.systems:
+            prefix = RUNS_DIR / f"{a.resummarise}_testset_{name}"
+            path = Path(f"{prefix}_summary.json")
+            old = json.loads(path.read_text(encoding="utf-8"))
+            old["summary"], _ = summarise(questions, Path(f"{prefix}_results.jsonl"), Path(f"{prefix}_scores.csv"))
+            path.write_text(json.dumps(old, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(name, json.dumps(old["summary"], ensure_ascii=False))
+        return
     if not a.smoke and not a.no_judge and not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("ANTHROPIC_API_KEY is not set")
 

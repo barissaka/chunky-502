@@ -174,3 +174,33 @@ The same pipeline (`answer_v5`) on the same 10 questions in earlier runs, rubric
 5. These are the development questions: settings and prompts were chosen on them (D49), so the current pipeline should, if anything, look better here than on new questions. On the 30 test questions of D2 it passes 15 of 30 with rubric v1 (E12) and 16 of 30 with rubric v2 (judge check).
 
 Files: `docs/eval/runs/2026-12-23_dev10_answer_v5_scores_v1.csv` (current, v1), `docs/eval/runs/2026-12-23_stress_set_v2_answer_v5_scores.csv` (current, v2; rows S01–S28), `tests/baseline/RAG_Baseline/scores_rag_v2.csv` (E1, v2), `tests/baseline/RAG_Baseline/scores_rag.csv` (E1, v1), `tests/baseline/LLM_Baseline/run1/scores_judge.csv` (E3, v1), `docs/eval/runs/2026-12-23_decline_check_answer_v5_answer_v9.json` (K01–K10).
+
+## 11. Final evaluation on the test set (25 Dec 2026)
+
+Added for EN-49 ([CHUNKY-240](https://chunky-502.atlassian.net/browse/CHUNKY-240)): the RAG baseline and the final pipeline on the 40 questions of the test set (eval-set-v2, D2: 30 in scope, 10 out of scope), questions the pipeline was never tuned on, 3 runs each, with the code of the same commit. Script [`src/run_testset.py`](../../src/run_testset.py); W&B group `final-evaluation`: baseline [27iy9fi4](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/27iy9fi4), final [kwycgtk7](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/kwycgtk7).
+
+- **Baseline:** the RAG pipeline of [E1](../../Markdown%20Template/12-experiment-cards/E1-baseline.md): prompt `answer_v1`, no reference expansion.
+- **Final:** `config/rag.yaml`: prompt `answer_v5` (E6), one-hop reference expansion (E5).
+- Same for both: bge-m3 hybrid retrieval (sparse weight 0.3), top 8, gpt-oss-120b on Vertex AI, temperature 0, 60 s limit; a clarifying first reply gets the scripted reply of E12 (S06, S12, S18). Judge: Claude Opus 5.5, rubric v2, pass at 0.7.
+
+| Metric | Baseline (E1) | Final | Target |
+|---|---|---|---|
+| Correct, 30 in-scope questions (runs 1, 2, 3) | 15, 14, 12 → **13.7 ± 1.5 (46 %)** | 15, 16, 14 → **15.0 ± 1.0 (50 %)** | ≥ 24 (80 %) |
+| Judge score, in scope (mean) | 0.586 | 0.582 | — |
+| Answers naming a supporting article (over replies that answer) | 90 / 90 (100 %) | 83 / 86 (96.5 %): N05 cites KTK 78 in all 3 runs | — |
+| Clarifying questions (US-12) | 0 | 2: N12 (run 3); S06 (run 1) asks again after the scripted reply | — |
+| In-scope questions wrongly declined | 0 / 90 | 2 / 90: S24 (runs 1 and 3) | — |
+| Out-of-scope questions declined with the fixed reply (runs 1, 2, 3) | 0, 0, 0 | 8, 9, 8 (K16 answered in all 3 runs, K13 in runs 1 and 3) | 10 / 10 |
+| Median / 95th percentile response time; over 60 s | 4.5 s / 7.1 s; 0 | 4.4 s / 7.7 s; 0 | ≤ 60 s |
+
+In-scope questions wrong in all 3 runs: baseline 12 (N01, N12, N14, N16, N18, S06, S10, S11, S16, S18, S24, S27); final 10 (N05, N16, N18, N22, S10, S11, S16, S17, S24, S27). Correct in all 3 runs: baseline 8, final 9. Failure causes of the final pipeline's 45 wrong in-scope replies (`eval.py`): a key fact missing 32, judge score below the threshold 13.
+
+**Observations**
+
+1. **Correctness:** the final pipeline answers 1.3 more of the 30 test questions on average (15.0 against 13.7). The gap is within the run-to-run variation (standard deviation 1.0 and 1.5; ranges 14–16 and 12–15 overlap), and the mean judge score is the same (0.582 against 0.586). The test set shows no measurable gain in correctness, as DEV-10 did not (section 10). Both stay far below the target of 24.
+2. **Out of scope:** the clear gain. The final pipeline declines 8.3 of 10 out-of-scope questions with the fixed reply, the baseline none (`answer_v1` answers them by saying the texts contain no provision, without the fixed reply).
+3. **What the final pipeline loses:** two wrong declines of S24 (a red-light question; the same retrieval gap as TC-01-2, E15) and N05 answered with the wrong article in every run. Its clarifying questions are the behaviour of US-12, not errors; the second question on S06 breaks the one-question rule.
+4. **Response time** is the same (median 4.4 and 4.5 s): the 26.6 s of E1 in Sprint 2 (section 2) came from the setup of that day, not from the pipeline.
+5. Most of the questions wrong in every run are the ones of the judge check of 23 Dec (wrong rule or amount: S11, S27, N16, N18): the errors are in reading the retrieved articles, not in retrieval.
+
+Files: `docs/eval/runs/2026-12-25_testset_baseline_*` and `2026-12-25_testset_final_*` (answers, judge scores with reasons, summaries). The supporting-article share counts the replies that answer; the W&B runs log the earlier share over all 30 replies (baseline 1.00, final 0.92).
