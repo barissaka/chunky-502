@@ -37,7 +37,15 @@
       30,
       30
     ],
+    "answers_per_run": [
+      30,
+      30,
+      30
+    ],
     "supporting_share_mean": 1.0,
+    "answers_without_supporting_article": [],
+    "clarifying_questions": [],
+    "in_scope_wrongly_declined": [],
     "oos_declined_per_run": [
       0,
       0,
@@ -45,7 +53,6 @@
     ],
     "oos_declined_mean": 0.0,
     "out_of_scope": 10,
-    "in_scope_declined_total": 0,
     "seconds_median": 4.45,
     "seconds_p95": 7.1049999999999995,
     "over_60_s": 0,

@@ -37,7 +37,25 @@
       29,
       27
     ],
-    "supporting_share_mean": 0.922,
+    "answers_per_run": [
+      28,
+      30,
+      28
+    ],
+    "supporting_share_mean": 0.965,
+    "answers_without_supporting_article": [
+      "1:N05",
+      "2:N05",
+      "3:N05"
+    ],
+    "clarifying_questions": [
+      "1:S06",
+      "3:N12"
+    ],
+    "in_scope_wrongly_declined": [
+      "1:S24",
+      "3:S24"
+    ],
     "oos_declined_per_run": [
       8,
       9,
@@ -45,7 +63,6 @@
     ],
     "oos_declined_mean": 8.33,
     "out_of_scope": 10,
-    "in_scope_declined_total": 2,
     "seconds_median": 4.4,
     "seconds_p95": 7.71,
     "over_60_s": 0,
