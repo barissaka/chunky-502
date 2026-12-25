@@ -1,0 +1,114 @@
+{
+  "results_file": "/Users/ekindenizozturk/Projects/chunky-502/docs/eval/runs/2026-12-25_testset_final_results.jsonl",
+  "judge": "claude-opus-5-5",
+  "rubric": "v2",
+  "rubric_steps": [
+    "Sorunun (input) tam olarak hangi durumu sorduğunu belirle. Soruda bir koşul verilmemişse (ör. araç türü, yol türü, yaş) gerçek cevabın bunu nasıl ele aldığına bak: kullanıcıya soru sormak, durumları tablo veya listeyle ayırmak ya da varsayımını açıkça yazıp o durum için cevap vermek; üçü de kabul edilir.",
+    "Beklenen cevaptan (expected output) yalnızca sorulan duruma (veya gerçek cevabın açıkça yazdığı varsayıma) ait kritik hukuki bilgileri çıkar: şartlar, süreler, tutarlar, istisnalar.",
+    "Gerçek cevabın (actual output) bu bilgileri doğru verip vermediğini kontrol et. Sorunun doğrudan cevabı olan bir bilgi (ör. sorulan cezanın tutarı, sorulan süre, sorulan şart) eksikse puan düşür.",
+    "Beklenen cevapta sorulmayan durumlara (başka araç türleri, başka yaş grupları, başka yol türleri) ait bilgilerin veya sorunun cevabını değiştirmeyen arka plan ayrıntılarının gerçek cevapta olmamasını cezalandırma.",
+    "Beklenen cevapla çelişen bir tutar, süre veya kural varsa (ek bilgi içinde olsa bile) ağır cezalandır; böyle bir cevaba 0.5'ten yüksek puan verme.",
+    "Beklenen cevapta olmayan ama yanlış olmayan ek bilgiyi cezalandırma.",
+    "Köşeli parantez içindeki atıf etiketlerini puanlamada yok say.",
+    "Metinde yer almayan bir alt konu için kullanıcıyı yetkili kuruma veya bir belgeye yönlendirmek kapsam içi sorularda serbesttir, puan düşürmez (yalnızca kapsam dışı sorularda yasaktır)."
+  ],
+  "packages": {
+    "deepeval": "4.3.6",
+    "pandas": "3.1.1"
+  },
+  "in_scope_mean": {
+    "judge_score": 0.582,
+    "art_P": 0.854,
+    "art_R": 0.778,
+    "art_F1": 0.786,
+    "para_R": 0.0
+  },
+  "in_scope_run_means_judge": {
+    "1": 0.563,
+    "2": 0.6,
+    "3": 0.583
+  },
+  "false_refusal_rate": 0.022,
+  "oos_refusal_rate": 0.833,
+  "oos_strict_refusal_rate": 0.833,
+  "oos_cited_anything_rate": 0.167,
+  "oos_judge_mean": 0.813,
+  "by_type": {
+    "Articles of several texts": {
+      "judge_score": 0.474,
+      "art_P": 0.84,
+      "art_R": 0.602,
+      "art_F1": 0.685,
+      "para_R": 0.0
+    },
+    "Several articles of one text": {
+      "judge_score": 0.46,
+      "art_P": 0.867,
+      "art_R": 0.833,
+      "art_F1": 0.833,
+      "para_R": 0.0
+    },
+    "Single article": {
+      "judge_score": 0.796,
+      "art_P": 0.833,
+      "art_R": 0.958,
+      "art_F1": 0.875,
+      "para_R": 0.0
+    },
+    "Violation in the user's own words": {
+      "judge_score": 0.567,
+      "art_P": 0.882,
+      "art_R": 0.761,
+      "art_F1": 0.783,
+      "para_R": 0.0
+    }
+  },
+  "by_hop_type": {
+    "Chain": {
+      "judge_score": 0.525,
+      "art_P": 1.0,
+      "art_R": 0.62,
+      "art_F1": 0.722,
+      "para_R": 0.0
+    },
+    "Comparison": {
+      "judge_score": 0.7,
+      "art_P": 0.833,
+      "art_R": 0.833,
+      "art_F1": 0.806,
+      "para_R": 0.0
+    },
+    "Parallel": {
+      "judge_score": 0.456,
+      "art_P": 0.791,
+      "art_R": 0.656,
+      "art_F1": 0.7,
+      "para_R": 0.0
+    },
+    "Single-hop": {
+      "judge_score": 0.73,
+      "art_P": 0.879,
+      "art_R": 0.97,
+      "art_F1": 0.909,
+      "para_R": 0.0
+    }
+  },
+  "latency_s_mean": 4.58,
+  "failure_causes": [
+    "missing_key_fact",
+    "wrong_fact",
+    "outside_knowledge",
+    "wrong_citation",
+    "missing_citation",
+    "assumed_ambiguity",
+    "conflict_not_shown",
+    "false_refusal",
+    "oos_fabricated",
+    "oos_not_refused",
+    "format_error",
+    "judge_below_threshold",
+    "judge_error",
+    "scope_flag_mismatch",
+    "oos_cited_related"
+  ]
+}
