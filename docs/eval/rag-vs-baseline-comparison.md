@@ -177,7 +177,7 @@ Files: `docs/eval/runs/2026-12-23_dev10_answer_v5_scores_v1.csv` (current, v1), 
 
 ## 11. Final evaluation on the test set (25 Dec 2026)
 
-Added for EN-49 ([CHUNKY-240](https://chunky-502.atlassian.net/browse/CHUNKY-240)): the RAG baseline and the final pipeline on the 40 questions of the test set (eval-set-v2, D2: 30 in scope, 10 out of scope), questions the pipeline was never tuned on, 3 runs each, with the code of the same commit. Script [`src/run_testset.py`](../../src/run_testset.py); W&B group `final-evaluation`: baseline [27iy9fi4](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/27iy9fi4), final [kwycgtk7](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/kwycgtk7).
+Added for EN-49 ([CHUNKY-240](https://chunky-502.atlassian.net/browse/CHUNKY-240); card [E16](../../Markdown%20Template/12-experiment-cards/E16-final-evaluation.md)): the RAG baseline and the final pipeline on the 40 questions of the test set (eval-set-v2, D2: 30 in scope, 10 out of scope), questions the pipeline was never tuned on, 3 runs each, with the code of the same commit. Script [`src/run_testset.py`](../../src/run_testset.py); W&B group `final-evaluation`: baseline [27iy9fi4](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/27iy9fi4), final [kwycgtk7](https://forge.coreweave.com/wandb/chunky-502/chunky-rag/runs/kwycgtk7).
 
 - **Baseline:** the RAG pipeline of [E1](../../Markdown%20Template/12-experiment-cards/E1-baseline.md): prompt `answer_v1`, no reference expansion.
 - **Final:** `config/rag.yaml`: prompt `answer_v5` (E6), one-hop reference expansion (E5).
