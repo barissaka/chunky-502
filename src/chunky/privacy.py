@@ -26,8 +26,10 @@ _TC_SPACED = re.compile(r"(?<!\d)\d{3}[ .\-]\d{3}[ .\-]\d{3}[ .\-]\d{2}(?!\d)")
 
 # Province code 01-81, letters, digits; the parts may be joined directly or with spaces,
 # dashes, dots or extra spaces: "34 ABC 123", "34abc123", "34-ABC-123". changed: ekindenizozturk, CHUNKY-132
+# changed: ekindenizozturk, CHUNKY-238 (EN-47), 23 Dec 2026: the two separators are captured (groups 2 and 4),
+# so that the way a word-shaped plate is written can be read. was: ...)[\s.\-]{0,3}([A-Za-z]{1,3})[\s.\-]{0,3}(...
 _PLATE = re.compile(
-    r"(?<![0-9A-Za-z])(0[1-9]|[1-7][0-9]|8[01])[\s.\-]{0,3}([A-Za-z]{1,3})[\s.\-]{0,3}([0-9]{2,5})(?![0-9A-Za-z])"
+    r"(?<![0-9A-Za-z])(0[1-9]|[1-7][0-9]|8[01])([\s.\-]{0,3})([A-Za-z]{1,3})([\s.\-]{0,3})([0-9]{2,5})(?![0-9A-Za-z])"
 )
 # Letter groups that are units or common words, not plate letters ("50 km 70", "3 ay 15").
 _NOT_PLATE_LETTERS = {"km", "kg", "cc", "cm", "mm", "lt", "gr", "kw", "hp", "tl", "sn", "dk", "m", "mt", "ay", "x",
@@ -41,6 +43,11 @@ _NOT_PLATE_LETTERS = {"km", "kg", "cc", "cm", "mm", "lt", "gr", "kw", "hp", "tl"
 _WORDS_BETWEEN_NUMBERS = {"ile", "bin", "ton", "ve", "da", "de", "ya", "yil"}
 _PLATE_CONTEXT = re.compile(r"plaka", re.IGNORECASE)
 _PLATE_CONTEXT_CHARS = 30
+# "My vehicle" right after the number marks the whole as the user's plate: "06 de 4521 aracıma",
+# "55 ve 7788 aracım". Only right after it ("Aracım 50 ile 70 arasında gidiyordu" is an ordinary question),
+# and only in the first person: "20 bin 500 araç", "50 ile 100 araçlık otopark" count vehicles.
+# added: ekindenizozturk, CHUNKY-238 (EN-47), found on the held-out set v2 (T2D-06, T2D-11), 23 Dec 2026.
+_VEHICLE_AFTER = re.compile(r"[\s,]*(?:aracım|arabam|otomobilim|kamyonetim|motosikletim|plaka)", re.IGNORECASE)
 
 
 def is_valid_tc(number):
@@ -60,15 +67,39 @@ def is_valid_tc(number):
     return d[9] == d10 and d[10] == d11
 
 
+def _is_word_between_numbers(m, letters):
+    """Tell whether lower-case word letters between two numbers are a word ("50 ile 70") or plate letters.
+
+    changed: ekindenizozturk, CHUNKY-238 (EN-47), 23 Dec 2026. was: a word unless "plaka" is within 30
+    characters; that missed 4 lower-case plates of the held-out set v2 (T2D-06, T2D-10, T2D-11, T2D-15).
+
+    Args:
+        m (re.Match): a match of _PLATE.
+        letters (str): its letters, one of _WORDS_BETWEEN_NUMBERS.
+
+    Returns:
+        bool: True if the match is read as two numbers and a word (left unchanged).
+    """
+    sep1, sep2 = m.group(2), m.group(4)
+    # A word between two numbers is written with a space on both sides. Joined ("07da1234") or with a dash
+    # or dot ("06-de-512") it is the letter group of a plate.
+    if not (sep1.strip() == "" and sep1 and sep2.strip() == "" and sep2):
+        return False
+    near = m.string[max(0, m.start() - _PLATE_CONTEXT_CHARS):m.end() + _PLATE_CONTEXT_CHARS]
+    if _PLATE_CONTEXT.search(near):
+        return False
+    if _VEHICLE_AFTER.match(m.string, m.end()):
+        return False
+    return True
+
+
 def _plate_or_text(m):
     """Return the placeholder if the match has the shape of a Turkish plate, else the text itself."""
-    letters, digits = m.group(2), m.group(3)
+    letters, digits = m.group(3), m.group(5)  # changed: CHUNKY-238 (EN-47): was m.group(2), m.group(3)
     if letters.lower() in _NOT_PLATE_LETTERS:
         return m.group(0)
-    if letters in _WORDS_BETWEEN_NUMBERS:  # lower case only: "50 ile 70", not "34 ILE 45"
-        near = m.string[max(0, m.start() - _PLATE_CONTEXT_CHARS):m.end() + _PLATE_CONTEXT_CHARS]
-        if not _PLATE_CONTEXT.search(near):
-            return m.group(0)
+    if letters in _WORDS_BETWEEN_NUMBERS and _is_word_between_numbers(m, letters):  # lower case only
+        return m.group(0)
     n_letters, n_digits = len(letters), len(digits)
     shape_ok = ((n_letters == 1 and n_digits in (4, 5))
                 or (n_letters == 2 and n_digits in (3, 4))

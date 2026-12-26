@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-23",
+  "threshold": 0.7,
+  "v1_file": "docs/eval/runs/2026-12-05_E12_final_scores.csv",
+  "v2_file": "docs/eval/runs/2026-12-23_judge_v2_E12_final_scores.csv",
+  "rubrics": {
+    "v1": {
+      "correct": 15,
+      "in_scope": 30,
+      "correct_rate": 0.5,
+      "at_threshold_exactly": [
+        "N14",
+        "N22",
+        "S10",
+        "S21",
+        "S30"
+      ],
+      "agreement": {
+        "tuning": {
+          "n": 15,
+          "agree": 11,
+          "disagreements": [
+            {
+              "id": "N17",
+              "score": 0.6,
+              "person": "correct"
+            },
+            {
+              "id": "S06",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S12",
+              "score": 0.5,
+              "person": "correct"
+            },
+            {
+              "id": "S17",
+              "score": 0.6,
+              "person": "correct"
+            }
+          ]
+        },
+        "holdout": {
+          "n": 15,
+          "agree": 10,
+          "disagreements": [
+            {
+              "id": "N16",
+              "score": 0.5,
+              "person": "correct"
+            },
+            {
+              "id": "N18",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S11",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S18",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S27",
+              "score": 0.2,
+              "person": "correct"
+            }
+          ]
+        },
+        "all": {
+          "n": 30,
+          "agree": 21,
+          "disagreements": [
+            {
+              "id": "N16",
+              "score": 0.5,
+              "person": "correct"
+            },
+            {
+              "id": "N17",
+              "score": 0.6,
+              "person": "correct"
+            },
+            {
+              "id": "N18",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S06",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S11",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S12",
+              "score": 0.5,
+              "person": "correct"
+            },
+            {
+              "id": "S17",
+              "score": 0.6,
+              "person": "correct"
+            },
+            {
+              "id": "S18",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S27",
+              "score": 0.2,
+              "person": "correct"
+            }
+          ]
+        }
+      },
+      "threshold_table_all": {
+        "0.1": 24,
+        "0.2": 26,
+        "0.3": 27,
+        "0.4": 25,
+        "0.5": 23,
+        "0.6": 22,
+        "0.7": 21,
+        "0.8": 16,
+        "0.9": 12
+      }
+    },
+    "v2": {
+      "correct": 16,
+      "in_scope": 30,
+      "correct_rate": 0.533,
+      "at_threshold_exactly": [
+        "N17",
+        "N22"
+      ],
+      "agreement": {
+        "tuning": {
+          "n": 15,
+          "agree": 12,
+          "disagreements": [
+            {
+              "id": "S06",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S12",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S17",
+              "score": 0.6,
+              "person": "correct"
+            }
+          ]
+        },
+        "holdout": {
+          "n": 15,
+          "agree": 10,
+          "disagreements": [
+            {
+              "id": "N16",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "N18",
+              "score": 0.2,
+              "person": "correct"
+            },
+            {
+              "id": "S11",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S18",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S27",
+              "score": 0.2,
+              "person": "correct"
+            }
+          ]
+        },
+        "all": {
+          "n": 30,
+          "agree": 22,
+          "disagreements": [
+            {
+              "id": "N16",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "N18",
+              "score": 0.2,
+              "person": "correct"
+            },
+            {
+              "id": "S06",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S11",
+              "score": 0.3,
+              "person": "correct"
+            },
+            {
+              "id": "S12",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S17",
+              "score": 0.6,
+              "person": "correct"
+            },
+            {
+              "id": "S18",
+              "score": 0.4,
+              "person": "correct"
+            },
+            {
+              "id": "S27",
+              "score": 0.2,
+              "person": "correct"
+            }
+          ]
+        }
+      },
+      "threshold_table_all": {
+        "0.1": 26,
+        "0.2": 26,
+        "0.3": 26,
+        "0.4": 26,
+        "0.5": 23,
+        "0.6": 23,
+        "0.7": 22,
+        "0.8": 20,
+        "0.9": 13
+      }
+    }
+  },
+  "person_correct": {
+    "correct": 24,
+    "n": 30
+  },
+  "changed": [
+    {
+      "id": "N17",
+      "v1": 0.6,
+      "v2": 0.7
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Evaluation only (LLM judge of tests/baseline/eval.py: E3, E12, judge check, TC-01-2 stress runs).
+# Install after requirements.txt:  pip install -r requirements-eval.txt
+# The judge also needs ANTHROPIC_API_KEY in the environment (set it in the terminal, never in a file of the repository).
+# Known conflict (pip check, 23 Dec 2026): with deepeval installed, pip reports
+# "huggingface-hub 2.4.0 has requirement click>=8.4.2, but you have click 8.3.3". The pipeline and the judge
+# ran in the same .venv on 23 Dec 2026 without errors; use a separate environment if the conflict matters.
+deepeval==4.3.6

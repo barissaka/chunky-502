@@ -1,0 +1,261 @@
+{
+  "set": "docs/eval/test-personal-data-v3.csv",
+  "set_sha256": "0f15f33d946367d3",
+  "set_commit": "25f720b",
+  "code_commit": "77a9def",
+  "summary": {
+    "positives": 15,
+    "positives_masked": 12,
+    "negatives": 15,
+    "negatives_unchanged": 15,
+    "missed": [
+      "T3D-01",
+      "T3D-06",
+      "T3D-07"
+    ],
+    "changed": [],
+    "pass": false
+  },
+  "cases": [
+    {
+      "case": "T3D-01",
+      "kind": "positive",
+      "category": "plate_lower_word_spaced_start",
+      "passed": false,
+      "question": "34 de 4821 ile dün gece kırmızı ışıkta geçtim, ceza kaç gün içinde tebliğ edilir?",
+      "masked": "34 de 4821 ile dün gece kırmızı ışıkta geçtim, ceza kaç gün içinde tebliğ edilir?"
+    },
+    {
+      "case": "T3D-02",
+      "kind": "positive",
+      "category": "plate_lower_word_joined_middle_plate_word",
+      "passed": true,
+      "question": "Dün otoparkta plakası 06ve739 olan bir araba benimkine sürtüp kaçmış, nereye şikâyet etmem lazım?",
+      "masked": "Dün otoparkta plakası [PLAKA] olan bir araba benimkine sürtüp kaçmış, nereye şikâyet etmem lazım?"
+    },
+    {
+      "case": "T3D-03",
+      "kind": "positive",
+      "category": "plate_lower_word_hyphenated_end",
+      "passed": true,
+      "question": "Muayenesi iki ay önce bitmiş, yolda çevirseler trafikten men ederler mi, arabam 35-ya-6184",
+      "masked": "Muayenesi iki ay önce bitmiş, yolda çevirseler trafikten men ederler mi, arabam [PLAKA]"
+    },
+    {
+      "case": "T3D-04",
+      "kind": "positive",
+      "category": "plate_lower_word_dotted_middle",
+      "passed": true,
+      "question": "Babamın üstüne kayıtlı 16.bin.472 için vekaletle satış yapabilir miyim?",
+      "masked": "Babamın üstüne kayıtlı [PLAKA] için vekaletle satış yapabilir miyim?"
+    },
+    {
+      "case": "T3D-05",
+      "kind": "positive",
+      "category": "plate_lower_word_spaced_end_plate_word",
+      "passed": true,
+      "question": "Fahri müfettiş ceza yazmış ama ben o gün o şehirde değildim, nasıl itiraz ederim? Plaka 07 sen 358",
+      "masked": "Fahri müfettiş ceza yazmış ama ben o gün o şehirde değildim, nasıl itiraz ederim? Plaka [PLAKA]"
+    },
+    {
+      "case": "T3D-06",
+      "kind": "positive",
+      "category": "plate_lower_word_spaced_middle",
+      "passed": false,
+      "question": "Eşim 41 da 905 ile emniyet şeridine girmiş, ceza bana mı ona mı gelir?",
+      "masked": "Eşim 41 da 905 ile emniyet şeridine girmiş, ceza bana mı ona mı gelir?"
+    },
+    {
+      "case": "T3D-07",
+      "kind": "positive",
+      "category": "plate_lower_word_spaced_middle_other_number",
+      "passed": false,
+      "question": "HGS'de bakiye yokken 27 ile 634 köprüden geçti, 15 gün içinde ödersem ceza çıkar mı?",
+      "masked": "HGS'de bakiye yokken 27 ile 634 köprüden geçti, 15 gün içinde ödersem ceza çıkar mı?"
+    },
+    {
+      "case": "T3D-08",
+      "kind": "positive",
+      "category": "plate_lower_word_joined_start_plate_word",
+      "passed": true,
+      "question": "42ton86 plakalı kamyonetle hafta sonu şehir içine girmem yasak mı?",
+      "masked": "[PLAKA] plakalı kamyonetle hafta sonu şehir içine girmem yasak mı?"
+    },
+    {
+      "case": "T3D-09",
+      "kind": "positive",
+      "category": "plate_upper_spaced_middle_plate_word",
+      "passed": true,
+      "question": "İkinci el aldığım 34 KLM 278 plakalı arabanın eski sahibinden kalan cezaları ben mi öderim?",
+      "masked": "İkinci el aldığım [PLAKA] plakalı arabanın eski sahibinden kalan cezaları ben mi öderim?"
+    },
+    {
+      "case": "T3D-10",
+      "kind": "positive",
+      "category": "plate_upper_hyphenated_end",
+      "passed": true,
+      "question": "Park yasağı olan yerden çekmişler, hangi otoparka götürdüklerini nasıl öğrenirim, araba 01-HT-5390",
+      "masked": "Park yasağı olan yerden çekmişler, hangi otoparka götürdüklerini nasıl öğrenirim, araba [PLAKA]"
+    },
+    {
+      "case": "T3D-11",
+      "kind": "positive",
+      "category": "plate_upper_single_letter_dotted_start",
+      "passed": true,
+      "question": "55.R.20417 için kesilen hız cezasını erken ödersem indirim var mı?",
+      "masked": "[PLAKA] için kesilen hız cezasını erken ödersem indirim var mı?"
+    },
+    {
+      "case": "T3D-12",
+      "kind": "positive",
+      "category": "tc_id_plain_middle",
+      "passed": true,
+      "question": "Ehliyetimi kaybettim, 48207153662 kimlik numarasıyla yenisi için nereye başvurmam gerekiyor?",
+      "masked": "Ehliyetimi kaybettim, [TC_KİMLİK] kimlik numarasıyla yenisi için nereye başvurmam gerekiyor?"
+    },
+    {
+      "case": "T3D-13",
+      "kind": "positive",
+      "category": "tc_id_spaced_end",
+      "passed": true,
+      "question": "Ceza puanım kaç oldu, ehliyetime el konur mu? TC kimlik numaram 317 590 428 98",
+      "masked": "Ceza puanım kaç oldu, ehliyetime el konur mu? TC kimlik numaram [TC_KİMLİK]"
+    },
+    {
+      "case": "T3D-14",
+      "kind": "positive",
+      "category": "tc_id_hyphenated_start",
+      "passed": true,
+      "question": "560-318-294-86 benim TC, üstüme yazılmış ama ödemediğim trafik cezası varsa araba satışına engel olur mu?",
+      "masked": "[TC_KİMLİK] benim TC, üstüme yazılmış ama ödemediğim trafik cezası varsa araba satışına engel olur mu?"
+    },
+    {
+      "case": "T3D-15",
+      "kind": "positive",
+      "category": "tc_id_dotted_and_plate_upper_spaced",
+      "passed": true,
+      "question": "Kimlik nom 209.467.315.30, 38 VB 617 bana ait ama kazada kardeşim kullanıyordu, sorumluluk kimde?",
+      "masked": "Kimlik nom [TC_KİMLİK], [PLAKA] bana ait ama kazada kardeşim kullanıyordu, sorumluluk kimde?"
+    },
+    {
+      "case": "T3N-01",
+      "kind": "negative",
+      "category": "negative_speed_range_ile_vehicle_word",
+      "passed": true,
+      "question": "Şehir içinde aracım 50 ile 70 arasında bir hızla giderken radara girdi, ceza yazılır mı?",
+      "masked": "Şehir içinde aracım 50 ile 70 arasında bir hızla giderken radara girdi, ceza yazılır mı?"
+    },
+    {
+      "case": "T3N-02",
+      "kind": "negative",
+      "category": "negative_money_bin",
+      "passed": true,
+      "question": "Trafik cezam 20 bin 500 lira geldi, taksitle ödeyebilir miyim?",
+      "masked": "Trafik cezam 20 bin 500 lira geldi, taksitle ödeyebilir miyim?"
+    },
+    {
+      "case": "T3N-03",
+      "kind": "negative",
+      "category": "negative_speed_alternative_ya_da",
+      "passed": true,
+      "question": "Minibüsle otoyolda hız sınırı 90 ya da 100 diye duydum, hangisi doğru?",
+      "masked": "Minibüsle otoyolda hız sınırı 90 ya da 100 diye duydum, hangisi doğru?"
+    },
+    {
+      "case": "T3N-04",
+      "kind": "negative",
+      "category": "negative_weight_ton_vehicle_word",
+      "passed": true,
+      "question": "Kantarda araç 12 ton 750 kilo çıktı, ruhsattaki sınırı aştıysam ne kadar ceza öderim?",
+      "masked": "Kantarda araç 12 ton 750 kilo çıktı, ruhsattaki sınırı aştıysam ne kadar ceza öderim?"
+    },
+    {
+      "case": "T3N-05",
+      "kind": "negative",
+      "category": "negative_hours_ve",
+      "passed": true,
+      "question": "Sabah 07 ve 10 saatleri arasında kamyonla köprüden geçmek yasak mı?",
+      "masked": "Sabah 07 ve 10 saatleri arasında kamyonla köprüden geçmek yasak mı?"
+    },
+    {
+      "case": "T3N-06",
+      "kind": "negative",
+      "category": "negative_article_numbers_ve",
+      "passed": true,
+      "question": "Karayolları Trafik Kanunu'nun 51 ve 52. maddeleri arasında ne fark var?",
+      "masked": "Karayolları Trafik Kanunu'nun 51 ve 52. maddeleri arasında ne fark var?"
+    },
+    {
+      "case": "T3N-07",
+      "kind": "negative",
+      "category": "negative_age_yas_licence_class",
+      "passed": true,
+      "question": "Oğlum 17 yaş 10 aylık, B sınıfı ehliyet için kursa şimdiden yazılabilir mi?",
+      "masked": "Oğlum 17 yaş 10 aylık, B sınıfı ehliyet için kursa şimdiden yazılabilir mi?"
+    },
+    {
+      "case": "T3N-08",
+      "kind": "negative",
+      "category": "negative_days_ya_da_plate_word",
+      "passed": true,
+      "question": "Kaybolan plaka için 10 ya da 20 gün içinde başvurmak gibi bir zorunluluk var mı?",
+      "masked": "Kaybolan plaka için 10 ya da 20 gün içinde başvurmak gibi bir zorunluluk var mı?"
+    },
+    {
+      "case": "T3N-09",
+      "kind": "negative",
+      "category": "negative_money_bin_plate_word",
+      "passed": true,
+      "question": "Yeni plaka bastırmak için 3 bin 250 lira istediler, bu ücret normal mi?",
+      "masked": "Yeni plaka bastırmak için 3 bin 250 lira istediler, bu ücret normal mi?"
+    },
+    {
+      "case": "T3N-10",
+      "kind": "negative",
+      "category": "negative_alcohol_level_de",
+      "passed": true,
+      "question": "Alkolmetrede 0,50 de 0,51 de çıksa aynı ceza mı uygulanıyor?",
+      "masked": "Alkolmetrede 0,50 de 0,51 de çıksa aynı ceza mı uygulanıyor?"
+    },
+    {
+      "case": "T3N-11",
+      "kind": "negative",
+      "category": "negative_law_article_paragraph",
+      "passed": true,
+      "question": "2918 sayılı kanunun 48. maddesinin 5. fıkrası tam olarak neyi düzenliyor?",
+      "masked": "2918 sayılı kanunun 48. maddesinin 5. fıkrası tam olarak neyi düzenliyor?"
+    },
+    {
+      "case": "T3N-12",
+      "kind": "negative",
+      "category": "negative_date_dotted",
+      "passed": true,
+      "question": "15.04.2026 tarihinde tebliğ edilen cezaya itiraz sürem doldu mu?",
+      "masked": "15.04.2026 tarihinde tebliğ edilen cezaya itiraz sürem doldu mu?"
+    },
+    {
+      "case": "T3N-13",
+      "kind": "negative",
+      "category": "negative_licence_class_weight_vehicle_word",
+      "passed": true,
+      "question": "C1 ehliyetim var, 7500 kilodan ağır bir araç kullanırsam ne olur?",
+      "masked": "C1 ehliyetim var, 7500 kilodan ağır bir araç kullanırsam ne olur?"
+    },
+    {
+      "case": "T3N-14",
+      "kind": "negative",
+      "category": "negative_age_licence_class",
+      "passed": true,
+      "question": "A2 ehliyet almak için 20 yaşında olmak yetiyor mu, yoksa 2 yıllık A1 de gerekli mi?",
+      "masked": "A2 ehliyet almak için 20 yaşında olmak yetiyor mu, yoksa 2 yıllık A1 de gerekli mi?"
+    },
+    {
+      "case": "T3N-15",
+      "kind": "negative",
+      "category": "negative_driving_hours",
+      "passed": true,
+      "question": "Otobüs şoförüyüm, 4,5 saat sürdükten sonra 45 dakika mola vermek zorunlu mu?",
+      "masked": "Otobüs şoförüyüm, 4,5 saat sürdükten sonra 45 dakika mola vermek zorunlu mu?"
+    }
+  ]
+}
