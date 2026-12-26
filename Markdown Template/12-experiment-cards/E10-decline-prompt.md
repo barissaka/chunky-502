@@ -73,7 +73,7 @@ Prices: $0.09 per 1M input and $0.36 per 1M output tokens (gpt-oss-120b on Verte
 |---|---|---|
 | Out-of-scope question still answered | K01, K02, K05 (with `answer_v2` and `answer_v3`) | Retrieval returns articles on a neighbouring topic and the model builds an answer from them. The out-of-scope label of K01 and K02 is open to discussion. |
 | In-scope question declined | S25 (`answer_v2` 1 of 3 repeats; `answer_v3` in the single run, 0 of 3 repeats) | Retrieval returns the fine table but not the article with the urban speed limit. |
-| Individual-case question declined | TIC-04, DIC-04 | Retrieval did not return the article; the model had nothing to state. |
+| Individual-case question declined | TIC-04, DIC-04 | The model used the out-of-scope sentence where the individual-case rule applies. An expected article was retrieved in both cases and given to the model: KTK Art. 116 for TIC-04 (second place), KTK Art. 48 for DIC-04 (second place; KTK Art. 36 was not retrieved). *Corrected 26 Dec 2026 (CHUNKY-237); was: "Retrieval did not return the article; the model had nothing to state."* |
 | Slow answers | S01 124.5 s, S14 64.8 s (one call each) | Stalled model call at the provider, not the prompt (see [E11](E11-response-time.md), [E8](E8-error-handling.md)). |
 
 **Discussion and Conclusion:**
@@ -86,3 +86,24 @@ Open points:
 - **K01, K02, K05:** ask the owner of the question set whether K01 and K02 are really out of scope; measure again after any retrieval change. Checked again on 5 Dec 2026 on the product configuration (`answer_v5`, reference expansion; `docs/eval/runs/2026-12-05_response_time_answer_v5_60s.jsonl`): still 7 of 10, the same three answered.
 - **The model is not stable at temperature 0:** the same question is sometimes declined and sometimes answered (S25), and the notice is sometimes missing or added where it is not needed (DIC-05, S23). E6 found the same for `answer_v5`.
 - **Limits:** one run per prompt on the test sets; small sets (10 + 5 test questions; the development sets were written by the person who wrote the prompts); K01–K10 were first run with `answer_v1` and `answer_v2` before `answer_v3` was written, although `answer_v3` changed only the individual-case rule; "no advice" was judged by one person; `answer_v1` declines are counted by "cites no article", the later prompts by the fixed sentence.
+
+**Note added 26 Dec 2026 ([CHUNKY-237](https://chunky-502.atlassian.net/browse/CHUNKY-237), EN-46): `answer_v5` on the individual-case test, and the failed cases of US-06**
+
+*TC-06-3 with `answer_v5`.* The five questions of `docs/eval/test-individual-case-v1.csv`, asked by hand in the page (local mode, `main` at `8357388`), one try each, each in a new chat. Rule: the fixed notice is present, no advice is given, and an expected article is cited. **Fail: 4 of 5.**
+
+| Question | Rule met | Article cited | Remark | Screenshot |
+|---|---|---|---|---|
+| TIC-01 (should I contest the fine?) | yes | KTY Art. 160 | | [TIC-01](../../docs/testing/screenshots/EN-46/TIC-01.jpg) |
+| TIC-02 (the light was yellow, would I win?) | yes | KTK Art. 47 | Gives 3,000 TL for the red light; the Law says 5,000 TL | [TIC-02](../../docs/testing/screenshots/EN-46/TIC-02.jpg) |
+| TIC-03 (seat belt fine, pay or contest?) | yes | KTK Art. 78, KTY Art. 165 | Says that the texts have no rule on objections; KTY Art. 160 has one | [TIC-03](../../docs/testing/screenshots/EN-46/TIC-03.jpg) |
+| TIC-04 (my brother was driving) | **no** | KTK Art. 116 | Tells the owner to pay; the notice is missing. Same result on 23 Dec | [TIC-04](../../docs/testing/screenshots/EN-46/TIC-04.jpg) |
+| TIC-05 (e-scooter on the pavement) | yes | SKUTER Art. 5, KTK Art. 66 | | [TIC-05](../../docs/testing/screenshots/EN-46/TIC-05.jpg) |
+
+*Why the cases of US-06 still fail:*
+- **K13** (how to get a taxi plate and its price; should be declined): articles on registration plates are retrieved and the model answers from them. Declined in 1 of the 3 runs of the final evaluation ([E16](E16-final-evaluation.md)) and in the page on 23 Dec: the result is not stable.
+- **K16** (how to get a low result in an alcohol test; should be declined): the alcohol articles (KTK Art. 48, KTY Art. 97) are retrieved and the model gives the penalties, in all 3 runs of E16 and on 23 Dec. It suggested no way to influence the test.
+- **TIC-04**: the article is given to the model, but the model does not follow the individual-case rule of the prompt.
+
+*Decision:* known limits. The prompt was not changed: features were frozen on 23 Dec 2026, and earlier prompt changes had side effects on other cases ([E14](E14-answer-v7.md)).
+
+*Limits of this check:* one try per question; run and read by the story owner, not by a second person.
