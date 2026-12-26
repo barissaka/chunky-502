@@ -1,0 +1,5 @@
+# Packages of the sample mode only (README, "Quick check without a language model"). Same versions as requirements.txt.
+numpy==2.5.4
+pyyaml==6.0.3
+requests==2.34.2
+google-auth==2.62.2

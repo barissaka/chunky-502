@@ -31,6 +31,7 @@ Markdown Template/          project documentation (synced to Confluence)
 config/rag.yaml             product configuration: chunking, models, top-k, prompt variant
 prompts/                    answer prompts, one version per file (never edited in place); the long-context baseline prompt is in tests/baseline/LLM_Baseline/prompts/ and the judge rubrics in tests/baseline/eval.py
 data/                       source texts (Word), clean texts and article chunks (see datasheets)
+  sample/                   small fixture of the sample mode (precomputed embeddings)
 src/                        application code (indexer, retriever, query guard, UI)
 tests/                      pytest tests
 docs/
@@ -41,6 +42,36 @@ requirements.txt            Python dependencies (pinned from Sprint 2)
 Dockerfile                  image of the chat page for Google Cloud Run
 requirements-eval.txt       evaluation only: deepeval for the LLM judge of tests/baseline/eval.py
 ```
+
+## Quick check without a language model (sample mode)
+
+Checks on Windows, macOS or Linux that the project installs and that retrieval works. It needs Python 3.12 and Git, but no Google Cloud account, no GPU and no model download: the embeddings of 20 articles and of the first 3 questions of the [evaluation set](docs/eval/eval-set-v2.csv) are already computed, in [`data/sample/`](data/sample/).
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/barissaka/chunky-502.git
+cd chunky-502
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-sample.txt
+pip install -e . --no-deps
+python -m chunky.ask --sample --no-llm
+```
+
+Windows (PowerShell): the same commands, with `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in place of the third and fourth.
+
+The last command builds a small vector store from the fixture (`index/sample/`) and searches it with the retrieval code and settings of the full system. For each question it prints the retrieved articles with their similarity scores and the prompt that would be sent to the language model. No model is called. The article each question should retrieve first:
+
+| Question | Expected first article |
+|---|---|
+| S02 "Hususi otomobilim ilk muayeneye ne zaman girer, sonra hangi sıklıkla muayene olması gerekir?" | `MUAYENE-m14` |
+| S04 "Araçta bulundurulması zorunlu ilk yardım malzemeleri nelerdir?" | `SAĞLIK-m10` |
+| S05 "E-skuterde hangi ışık ve ses donanımının bulunması zorunludur?" | `SKUTER-m5` |
+
+The summary at the end of the output shows `OK` for each question that matches the table.
+
+With the full setup ([next section](#running-the-assistant-full-pipeline), steps 1 and 3), `--no-llm` shows the same for any question on the full index: `python -m chunky.ask --no-llm "Kırmızı ışıkta geçmenin cezası ne kadar?"`. Without `--no-llm` the command also calls the language model and prints the answer.
 
 ## Running the assistant (full pipeline)
 
