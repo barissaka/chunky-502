@@ -118,7 +118,7 @@ There is no time left in Sprint 4 for more runs, so these points stay open:
 - **Small set.** FOLLOW-10 has 10 chats and only 2 topic changes, so one chat moves the mean by one answer; the result is one answer short of the pass rule.
 - **One rubric.** The answers were scored with rubric v2 only; v2 accepts a clarifying question, v1 was not run.
 - **Keyword check changed after the answers.** The separator change above was made after stage 1, before the judge; it only affects how numbers are written.
-- **The unit part of TC-03-1 is still pending** (CHUNKY-197): the product joins the previous question to the search query; it does not rewrite a follow-up into a stand-alone question.
+- **The unit part of TC-03-1 tests the joined search and the history, not a rewrite** (CHUNKY-141, 26 Dec 2026): the product joins the previous question to the search query; it does not rewrite a follow-up into a stand-alone question, so a topic change is covered only by FOLLOW-10.
 - **The old-lira amounts** in the Law texts remain a known limit of the answers (cause 1).
 
 ## Possible future work

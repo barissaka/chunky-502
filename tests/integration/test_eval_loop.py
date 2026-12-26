@@ -48,9 +48,8 @@ def test_eval_script_refuses_an_unknown_question_id(tmp_path):
 
 def test_development_and_final_sets_share_no_question():
     """Review feedback: tune on DEV-10 only; the final set must be held out."""
-    final = H.ROOT / "tests" / "dataset" / "final_set.csv"
-    if not final.exists():
-        pytest.skip("final held-out set not written yet (tests/dataset/final_set.csv)")
+    # changed: CHUNKY-141. was: tests/dataset/final_set.csv (never written); FINAL is docs/eval/eval-set-v2.csv
+    final = H.ROOT / "docs" / "eval" / "eval-set-v2.csv"
     dev = {q["Question"].strip().lower() for q in H.read_questions(H.DEV10)}
     held = {q["Question"].strip().lower() for q in H.read_questions(final)}
     assert not dev & held
