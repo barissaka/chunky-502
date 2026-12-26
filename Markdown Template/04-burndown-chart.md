@@ -43,3 +43,28 @@ The red line shows the story points still open in Sprint 3. The grey line shows 
 
 
 ## Sprint 4
+
+
+![Sprint 4 burndown](../docs/images/burndown-sprint-4.png)
+
+**How to read the chart**
+
+The red line shows the story points still open in Sprint 4. The grey line shows an even burn from the starting scope of 68 points to 0 on 30/12/2026, the end of the sprint. The chart was taken from Jira on 26/12/2026. Points count on stories and tasks, and they leave the line only when the item is moved to Done.
+
+- **Start:** 68 points on 09/12/2026. The sprint holds the five stories planned for it (US-03, US-04, US-05, US-10, US-13), the five stories whose tests failed earlier (US-01, US-02, US-06, US-08, US-12), and EN-12, EN-13 and EN-14.
+- **11/12, small correction (+1, to 69):** The points were corrected on the board, with a net change of one point.
+- **14/12, tasks added (+41, to 110):** The Sprint 4 backlog was completed with 15 tasks after the Sprint 3 review:
+
+| Items added | Story points |
+|---|---|
+| EN-40 and EN-45 to EN-48: fix and retest the five failed stories | 15 |
+| EN-49: compare the RAG baseline and the final pipeline | 3 |
+| EN-50 to EN-54: test US-03, US-04, US-05, US-10 and US-13 | 15 |
+| EN-41 to EN-44: answer the Sprint 3 review items | 8 |
+| **Total** | **41** |
+
+- **After 14/12, no scope change:** The total stays at 110 points. The two marks on 16/12 (110 to 108 and back to 110) cancel each other out. The guideline does not move when scope is added, so the line stays above it until the last items are closed.
+- **23/12 (−5, to 105):** EN-43 and EN-54 were closed.
+- **24/12 (−12, to 93):** US-04 and US-10 were closed with their tests, EN-51 and EN-53.
+- **26/12 (−93, to 0):** All remaining items were closed on one day. The steep drop shows when the items were moved to Done, not when the work was done. For example, the retests of EN-40 and EN-47 were recorded on 23/12, but both items were closed on 26/12.
+- **Done does not mean passed:** Six stories (39 points) did not meet all their acceptance criteria: US-01 (8), US-02 (5), US-03 (3), US-06 (5), US-08 (5) and US-12 (13). They were moved to Done because the project ended, not because they passed their tests. The line at 0 means that no item is open, not that every story passed.
