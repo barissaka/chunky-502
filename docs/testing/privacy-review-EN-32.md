@@ -5,6 +5,7 @@ Chunky · US-08 Keep my personal data private ([CHUNKY-132](https://chunky-502.a
 | Date | Reviewer(s) | Status |
 |---|---|---|
 | 2026-12-02 | Ekin Deniz Öztürk (Business Analyst); log and request review to be confirmed by the Data Science Architect | draft, to be approved by the team |
+| 2026-12-23 | Ekin Deniz Öztürk (Business Analyst) | Reviewed by the Business Analyst; the open point of 2 Dec (Vertex AI audit logs off) confirmed on 6 Dec 2026 (section 4). **Not yet approved by the team or the Data Science Architect.** Until it is, the test cases that cite this review (TC-08-2, TC-08-3, TC-08-5) pass on the review of one person (Sprint 3 review, A.14; CHUNKY-246) |
 
 Reviewed version: branch `CHUNKY-132-privacy`, merged with `main` at `64fd027` (PR #43 and #44); prompt `answer_v5` (kept in [E9](../../Markdown%20Template/12-experiment-cards/E9-personal-data.md)); local mode on the host laptop, the set-up of the pilot (AD-01).
 

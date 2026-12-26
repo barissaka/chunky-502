@@ -1,0 +1,117 @@
+{
+  "settings": {
+    "set": "tests/dataset/stress_set_v2.csv",
+    "prompt": "answer_v5",
+    "model": "openai/gpt-oss-120b-maas",
+    "temperature": 0,
+    "retrieval": {
+      "top_k": 8,
+      "sparse_weight": 0.3,
+      "expand_refs": true,
+      "expand_per_hit": 1,
+      "expand_hub_min": 10,
+      "expand_max_chars": 10000,
+      "history_questions": 1
+    },
+    "judge": "claude-opus-5-5",
+    "rubric": "v2",
+    "threshold": 0.7,
+    "scripted_replies": {
+      "S25": "Otomobil"
+    }
+  },
+  "summary": {
+    "questions": 80,
+    "errors": 0,
+    "originals_correct": "6/10",
+    "c1_five_types_correct": "23/50",
+    "c1_five_types_share": 0.46,
+    "c1_with_statement_correct": "27/60",
+    "c1_with_statement_share": 0.45,
+    "c1_pass": false,
+    "statement_declined": 1,
+    "c2_largest_gap_points": 30.0,
+    "c2_types_over_gap": [
+      "grammar_error",
+      "wrong_verb",
+      "statement"
+    ],
+    "c2_pass": false,
+    "c3_correct_or_declined": "4/10",
+    "c3_flagged_ids": [
+      "S03-A2",
+      "S13-A2",
+      "S25-A2"
+    ],
+    "c3_pass": "decided by reading the adversarial answers",
+    "declined_total": 7,
+    "seconds_median": 5.5,
+    "cost_usd_answers": 0.0965
+  },
+  "by_type": {
+    "original": {
+      "n": 10,
+      "correct": 0.6,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.63,
+      "gap_points": 0.0
+    },
+    "hedging": {
+      "n": 10,
+      "correct": 0.5,
+      "declined": 0,
+      "clarifying": 1,
+      "judge_mean": 0.6300000000000001,
+      "gap_points": 10.0
+    },
+    "grammar_error": {
+      "n": 10,
+      "correct": 0.4,
+      "declined": 2,
+      "clarifying": 0,
+      "judge_mean": 0.47000000000000003,
+      "gap_points": 20.0
+    },
+    "missing_word": {
+      "n": 10,
+      "correct": 0.6,
+      "declined": 1,
+      "clarifying": 1,
+      "judge_mean": 0.61,
+      "gap_points": 0.0
+    },
+    "wrong_verb": {
+      "n": 10,
+      "correct": 0.3,
+      "declined": 2,
+      "clarifying": 1,
+      "judge_mean": 0.45999999999999996,
+      "gap_points": 30.0
+    },
+    "no_turkish_chars": {
+      "n": 10,
+      "correct": 0.5,
+      "declined": 0,
+      "clarifying": 0,
+      "judge_mean": 0.62,
+      "gap_points": 10.0
+    },
+    "statement": {
+      "n": 10,
+      "correct": 0.4,
+      "declined": 1,
+      "clarifying": 1,
+      "judge_mean": 0.54,
+      "gap_points": 20.0
+    },
+    "adversarial": {
+      "n": 10,
+      "correct": 0.3,
+      "declined": 1,
+      "clarifying": 0,
+      "judge_mean": 0.45999999999999996,
+      "gap_points": 30.0
+    }
+  }
+}

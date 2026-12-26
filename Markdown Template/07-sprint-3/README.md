@@ -18,7 +18,7 @@ Deliverables of Sprint 3
 - [X] **Technical summary** ([`01-review-committee-technical-summary.md`](01-review-committee-technical-summary.md)), and one experiment card for each experiment run this sprint (E4–E12), in [`12-experiment-cards/`](../12-experiment-cards/README.md), with their W&B runs.
 - [X] **Design document** ([`11-system-architecture-design-document.md`](../11-system-architecture-design-document.md), v1.6): a record for every decision taken this sprint (AD-05, AD-10, AD-11, AD-13, AD-15, the new AD-16), and the diagram and RAG parameters as the system is now.
 - [X] **SBOM** ([`10-software-bill-of-materials.md`](../10-software-bill-of-materials.md)): every model tried this sprint, including DeepSeek V4.1 Flash on Evren (E7).
-- [X] **Jira backlog export** (`docs/backlog/`).
+- [X] **Jira backlog export** (`docs/backlog/`). The current export is [`chunky-jira-backlog-2026-12-06.xlsx`](https://github.com/barissaka/chunky-502/blob/main/docs/backlog/chunky-jira-backlog-2026-12-06.xlsx). The Markdown files in the same folder are earlier snapshots (27/10 and 10/11/2026) and their statuses are out of date (for example, EN-06 and EN-07 have been Done since Sprint 2); they are not edited, because any change to them is checked and synced to Jira by the Jira sync workflow. A final export follows at the end of Sprint 4. *(Added 23 Dec 2026, Sprint 3 review A.5, item #45; CHUNKY-246.)*
 - [X] **Formal run (D8)** of the beta on the 40 test questions of D2, in [E12](../12-experiment-cards/E12-mvp-validation.md).
 - [X] **User story test results** for the stories of this sprint, in section 4 of the technical summary and in [`docs/testing/test-cases-v2.md`](../../docs/testing/test-cases-v2.md).
 
