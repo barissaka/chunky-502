@@ -68,6 +68,18 @@ In-scope questions wrong in all 3 runs: baseline 12 (N01, N12, N14, N16, N18, S0
 Why the final pipeline's answers are wrong (checked after the run, from the saved answers, no model call):
 - `eval.py` failure causes of the 45 wrong in-scope replies: a key fact missing 32, judge score below the threshold 13.
 - Retrieval or reading: of the 117 gold articles of these 45 replies, 82 were among the articles given to the model. Most errors come from reading the given articles (wrong rule, wrong case or wrong amount), not from retrieval. Example: S27, KTK Art. 34 is given and holds both amounts; the answer gives the 488 TL of the later case instead of 235 TL.
+- By reply: in 26 of the 45 every gold article was given to the model; in 19 at least one was missing (S16, S18, S22, S24, S27, N05, N18). A missing article is not always the cause: S27, for example, takes the wrong amount from an article that was given.
+- One main cause per reply, read from the saved answer, the judge's reason and the article (one reading, not checked by a second person):
+
+| Main cause | Replies | Questions (replies) | Example |
+|---|---|---|---|
+| Right article given, wrong case, step or condition taken, or the rule reversed | 19 | S10 (3), S11 (3), S16 (3), S27 (3), N12 (2), S22 (2), S12, S17, N09 | S10: KURS Art. 14 gives make-up lessons to those who *miss* up to 1/5 of the driving lessons; the answer gives them to those who *attend* up to 1/5 |
+| Needed article not retrieved | 8 | S24 (3), N05 (3), S18 (2) | S24: KTK Art. 47 (60 days of licence withdrawal) is missing; two replies decline, one says that the licence is not withdrawn |
+| Old-lira amount of the Law given as TL | 6 | N18 (3), N22 (3) | N18: "1 800 000 lira" of KTK Art. 91 given as today's fine |
+| Main answer right, a wrong statement added | 6 | N01 (2), S02, S06, S21, N11 | N01: 18 years is right, but the exception of KTY Art. 76 for classes A, C, D and D1 is extended to class B |
+| Law and regulation differ, the answer gives both | 3 | N16 (3) | KTK Art. 48 gives 5 years, KTY Art. 97 still gives 2; the answer does not say that the Law prevails |
+| Key detail of a given article left out | 3 | S17 (2), S30 | S17: private practices (muayenehane) are excluded by SAĞLIK Art. 4; the answer does not say so |
+
 - The 35 gold articles not given are not referred to by number in any retrieved article, so one-hop reference expansion could not have added them (S24: KTK Art. 47 and KTY Art. 157; N05: KTK Art. 3, KTY Art. 150 and KTY Additional Art. 1; S27 and N18: KTK Additional Art. 3, the yearly revaluation).
 
 **Discussion and Conclusion:**
