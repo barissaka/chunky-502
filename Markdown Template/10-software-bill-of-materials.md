@@ -41,6 +41,11 @@ Checksums were taken with `pip download <package>==<version> --no-deps` and `pip
 | Git / GitHub | — | Version control; repository `barissaka/chunky-502` | GPL-2.0 (Git); GitHub terms | Git project; GitHub (Microsoft) |
 | Visual Studio Code with the Python and Jupyter extensions | — | Editor and notebook runner | MIT (extensions); Microsoft licence (VS Code) | Microsoft |
 | GitHub Actions | runner ubuntu-latest; actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4 | Runs pytest -m "not live" on every pull request and push to main (.github/workflows/tests.yml); installs torch 2.15.0 from the PyTorch CPU index | MIT (the three actions); GitHub terms | GitHub (Microsoft) |
+| Docker base image `python:3.12-slim` | 3.12 (tag, not pinned to a digest) | Base image of the optional Cloud Run deployment (`Dockerfile`, CHUNKY-141); the image installs the packages of the chat page with the versions of `requirements.txt` (torch 2.15.0 CPU build) | PSF License (Python); Debian packages under their own licences | Docker Official Images (Docker Inc.); Python Software Foundation |
+| Google Cloud Build | service | Builds the image of the optional Cloud Run deployment from the `Dockerfile`, including the index (`gcloud builds submit`); no Docker on the laptops | Google Cloud terms of service | Google LLC |
+| Google Cloud Artifact Registry | service; repository `chunky`, us-central1 | Stores the images of the optional Cloud Run deployment (`app:v2`, ...) | Google Cloud terms of service | Google LLC |
+| Google Cloud Run | service; service `chunky`, us-central1 | Optional deployment of the chat page, retrieval and index (2 CPUs, 8 GB, at most 1 instance), run with the service account `chunky-run`; private, opened through `gcloud run services proxy` or to everyone for the demo (README, "Cloud deployment") | Google Cloud terms of service | Google LLC |
+| Google Cloud Storage | service; bucket `di502-chunky-logs`, us-central1 | Interaction log of the optional Cloud Run deployment (US-13), mounted into the container; private, uniform bucket-level access, public access prevention; question and answer masked (C-12) | Google Cloud terms of service | Google LLC |
 
 ### Packages tried and not used
 
