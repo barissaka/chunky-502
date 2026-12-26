@@ -131,7 +131,7 @@ The team writes no model card: no model is trained or fine-tuned. The question s
 
 | Project Deliverable #: | D11: Release candidate |
 |---|---|
-| Description: | Final build of the assistant, with the changes made after the pilot. It is the build shown in the live demo. |
+| Description: | Final build of the assistant, with the changes made after the pilot. It is the build shown in the live demo, on the host laptop and, as an option added in Sprint 4, on Google Cloud Run (CHUNKY-141). |
 | Acceptance Criteria: | 1. Re-run after the last change, on the 30 in-scope questions of D2: at least 80% of answers are correct and at least 80% name an article that supports the answer. 2. 10 of 10 out-of-scope questions of D2 are declined with the fixed reply recorded for them in D2 (Objective 4). 3. The question set supplied by the Project Review Committee, not seen by the team before, is run in full and every answer is recorded. 4. In the live demo, every question of the demo script returns a response without an error. 5. At least 4 of the 5 follow-up questions of D2, each asked after the question it depends on in the same session, are answered correctly (US-03; Risk R-14). |
 | Due Date: | 27/12/2026 |
 | Stakeholders: | AI customer: General Directorate of Security (EGM); AI users: drivers and driving-licence candidates |
