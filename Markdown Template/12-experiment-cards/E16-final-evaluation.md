@@ -61,6 +61,7 @@ Fixed for both: bge-m3 hybrid retrieval (sparse weight 0.3), top 8, gpt-oss-120b
 | Clarifying questions (US-12) | 0 | 2: N12 (run 3); S06 (run 1) asks again after the scripted reply | — |
 | In-scope questions wrongly declined | 0 / 90 | 2 / 90: S24 (runs 1 and 3) | — |
 | Out-of-scope questions declined with the fixed reply (runs 1, 2, 3) | 0, 0, 0 | **8, 9, 8** (K16 answered in all 3 runs, K13 in runs 1 and 3) | 10 / 10 |
+| Out-of-scope questions answered without citing an article (runs 1, 2, 3) | 7, 7, 6 → 6.7 ± 0.6 | 8, 9, 8 → 8.3 ± 0.6 | — |
 | Median / 95th percentile response time; over 60 s | 4.5 s / 7.1 s; 0 | 4.4 s / 7.7 s; 0 | ≤ 60 s |
 
 In-scope questions wrong in all 3 runs: baseline 12 (N01, N12, N14, N16, N18, S06, S10, S11, S16, S18, S24, S27); final 10 (N05, N16, N18, N22, S10, S11, S16, S17, S24, S27). Correct in all 3 runs: baseline 8, final 9.
@@ -87,7 +88,7 @@ Why the final pipeline's answers are wrong (checked after the run, from the save
 **Objective 2 is not met by either system; the final pipeline's gain is in out-of-scope questions, not in correctness.**
 
 - **Correctness:** the final pipeline answers 1.3 more of the 30 test questions on average, within the run-to-run variation (ranges 12–15 and 14–16 overlap; the mean judge score is the same). DEV-10 showed the same (section 10). The changes adopted in Sprint 3 did not make the answers measurably more correct.
-- **Out of scope:** the clear gain, 8.3 of 10 declined with the fixed reply against 0 (the baseline's `answer_v1` says the texts contain no provision but does not decline). K16 is answered in every run and K13 in two of three, so US-06 still fails.
+- **Out of scope:** *note added 26 Dec 2026:* the final report (section 3) counts a reply that cites no article as a decline, so the baseline declines 6.7 of 10 there; the baseline answers in its own words that the texts have no provision, without the fixed sentence. Counted by the fixed reply, as below: the clear gain, 8.3 of 10 declined with the fixed reply against 0 (the baseline's `answer_v1` says the texts contain no provision but does not decline). K16 is answered in every run and K13 in two of three, so US-06 still fails.
 - **What the final pipeline loses:** S24 wrongly declined in two runs (the red-light retrieval gap of TC-01-2, [E15](E15-stress-answer-v9.md)) and N05 answered with the wrong article in every run. Its clarifying questions are the behaviour of US-12, not errors; the second question on S06 breaks the one-question rule.
 - **Response time** is the same for both and far below 60 s.
 
