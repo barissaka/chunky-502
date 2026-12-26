@@ -114,19 +114,19 @@ def expand_by_references(hits, index, ret):
                        max_chars=ret.get("expand_max_chars"), per_hit=ret.get("expand_per_hit"), skip=skip)
 
 
-def answer(question, embedder, index, cfg, history=None):
-    """Answer one turn of a session: retrieval, one LLM call, decline path and citation check.
+def prepare_request(question, embedder, index, cfg, history=None):
+    """Everything before the model call: masking, retrieval, reference expansion and the prompt.
+
+    added: barissaka, CHUNKY-142 (README install check). Moved out of answer() without changes, so that the
+    --no-llm mode of chunky.ask shows exactly what answer() sends to the model.
 
     Args:
-        question (str): the user's question or reply in this turn.
-        embedder (Embedder): the embedding model.
-        index (tuple): the loaded index (dense, sparse, payload) from index.load_index.
-        cfg (dict): config/rag.yaml; uses the `retrieval` and `generation` sections.
-        history (list[dict] | None): earlier messages of the session, oldest first, each with "role"
-            ("user" or "assistant") and "content" (CHUNKY-226, US-12). None or [] for the first turn.
+        question, embedder, index, cfg, history: as in answer().
 
     Returns:
-        dict: the answer, its citations and the run details (see the keys below).
+        dict: "question" (masked), "query" (the text that was searched), "hits" (the articles given to the
+        model, as (score, payload) pairs, best first), "added" (IDs of the articles added by reference
+        expansion, at the end of "hits") and "messages" (the messages for the model).
     """
     # --- added: ekindenizozturk, CHUNKY-132 (EN-32), personal data masking ---
     # ID and plate numbers are replaced before the question is searched, sent to the model
@@ -134,7 +134,6 @@ def answer(question, embedder, index, cfg, history=None):
     question = mask_personal_data(question)
     history = mask_history(history)
     # --- end of addition: ekindenizozturk, CHUNKY-132 ---
-    start = time.time()
     ret, gen = cfg["retrieval"], cfg["generation"]
     # CHUNKY-226 (US-12, AD-11): a later turn is searched together with the user's previous question(s),
     # and the last turn(s) of the session are passed to the model. retrieval.history_questions = 0 turns this off.
@@ -150,7 +149,29 @@ def answer(question, embedder, index, cfg, history=None):
         *history_messages(history, n_history),  # CHUNKY-226 (US-12): earlier turn(s) of the session
         {"role": "user", "content": f"Articles:\n\n{format_context(hits)}\n\nQuestion: {question}"},
     ]
-    text, usage = call_llm(messages, gen)
+    return {"question": question, "query": query, "hits": hits, "added": added, "messages": messages}
+
+
+def answer(question, embedder, index, cfg, history=None):
+    """Answer one turn of a session: retrieval, one LLM call, decline path and citation check.
+
+    Args:
+        question (str): the user's question or reply in this turn.
+        embedder (Embedder): the embedding model.
+        index (tuple): the loaded index (dense, sparse, payload) from index.load_index.
+        cfg (dict): config/rag.yaml; uses the `retrieval` and `generation` sections.
+        history (list[dict] | None): earlier messages of the session, oldest first, each with "role"
+            ("user" or "assistant") and "content" (CHUNKY-226, US-12). None or [] for the first turn.
+
+    Returns:
+        dict: the answer, its citations and the run details (see the keys below).
+    """
+    start = time.time()
+    gen = cfg["generation"]
+    # changed: barissaka, CHUNKY-142. The steps before the model call are now in prepare_request (unchanged).
+    request = prepare_request(question, embedder, index, cfg, history)
+    question, query, hits, added = (request[key] for key in ("question", "query", "hits", "added"))
+    text, usage = call_llm(request["messages"], gen)
     # Normalize cited IDs to the plain-hyphen form used in chunks.jsonl.
     text = CHUNK_ID.sub(lambda m: f"{m[1]}-{m[2]}", text)
     # --- added: barissaka, CHUNKY-130 (US-06), decline path ---
