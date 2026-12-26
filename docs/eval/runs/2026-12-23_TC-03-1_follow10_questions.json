@@ -1,0 +1,320 @@
+[
+ {
+  "id": "F01",
+  "question": "Earlier question: Dün akşam iki bira içip arabamla eve dönerken çevirmeye takıldım, üfledim 0.70 çıktı. Polis ehliyetimi aldı. Başıma ne gelecek?\nFollow-up question: Peki bu ikinci kez olursa ne olur?",
+  "gold_answer": "Son beş yıl içinde ikinci kez olursa idari para cezası 50.000 TL'ye, geri alma süresi 2 yıla çıkar.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTK Art. 48/5",
+    "doc": "KTK",
+    "article": "48",
+    "paras": [
+     "48/5"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTK 48"
+  ],
+  "tags": {
+   "Question Tag": "follow_up",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F02",
+  "question": "Earlier question: Alkollü araç kullandığım için ehliyetim 6 ay alındı. Bu süre içinde araç kullanırsam ne olur?\nFollow-up question: Peki ehliyetimi geri almak için ne yapmam gerekiyor?",
+  "gold_answer": "Alkol nedeniyle geri alınan belgenin iade edilmesi için, kişi hakkında bu Kanun kapsamında verilen idari para cezalarının tamamının tahsil edilmiş olması gerekir.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTK Art. 48/13",
+    "doc": "KTK",
+    "article": "48",
+    "paras": [
+     "48/13"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTK 48"
+  ],
+  "tags": {
+   "Question Tag": "follow_up",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F03",
+  "question": "Earlier question: Elektrikli skuter kullanmak için yaş sınırı var mı, ehliyet gerekiyor mu?\nFollow-up question: Peki 15 yaşından küçük birine kullandırırsam ne olur?",
+  "gold_answer": "Bu şartları (15 yaşını bitirmiş olmak, bedensel ve ruhsal bakımdan sağlıklı olmak) taşımayanlara araç kullandıranlar para cezası ile cezalandırılır.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTK Art. 37/1",
+    "doc": "KTK",
+    "article": "37",
+    "paras": [
+     "37/1"
+    ]
+   },
+   {
+    "raw": "KTK Art. 37/2",
+    "doc": "KTK",
+    "article": "37",
+    "paras": [
+     "37/2"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTK 37"
+  ],
+  "tags": {
+   "Question Tag": "follow_up",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F04",
+  "question": "Earlier question: Sürücü kursunda bir ders saati kaç dakika sürer?\nFollow-up question: Direksiyon dersi de blok ders yapılabilir mi?",
+  "gold_answer": "Hayır. Teorik derslerin uygulamalı konuları blok ders yapılabilir, ama direksiyon eğitimi dersi blok ders olarak yapılamaz.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KURS Art. 21/1",
+    "doc": "KURS",
+    "article": "21",
+    "paras": [
+     "21/1"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KURS 21"
+  ],
+  "tags": {
+   "Question Tag": "follow_up",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F05",
+  "question": "Earlier question: Kiralık (paylaşımlı) e-skuterler en fazla kaç km/s hız yapar? Belirli bölgelerde neden yavaşlıyor?\nFollow-up question: Elektrikli skuter kaç yaşında kullanılabilir, ehliyet gerekir mi?",
+  "gold_answer": "Sürücü belgesi gerekmez; elektrikli skuter kullananların 15 yaşını bitirmiş ve bedensel ve ruhsal bakımdan sağlıklı olmaları zorunludur.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTK Art. 37/1",
+    "doc": "KTK",
+    "article": "37",
+    "paras": [
+     "37/1"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTK 37"
+  ],
+  "tags": {
+   "Question Tag": "topic_change",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F06",
+  "question": "Earlier question: Aracım kazaya karıştı ama muayene süresi daha dolmadı. Yeniden muayene yaptırmam gerekir mi, ücret öder miyim?\nFollow-up question: Başka bir şey soracağım: sürücü kursunda bir ders saati kaç dakika?",
+  "gold_answer": "Bir ders saati 50 dakikadır; iki ders saati arasındaki dinlenme süresi 10 dakikadır.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KURS Art. 21/1",
+    "doc": "KURS",
+    "article": "21",
+    "paras": [
+     "21/1"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KURS 21"
+  ],
+  "tags": {
+   "Question Tag": "topic_change",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F07",
+  "question": "Earlier question: Şehir içinde 105 ile giderken radara yakalandım. Cezası ne?\nFollow-up question: Pardon, yanlış söyledim: şehir içi ama sınırı trafik komisyonunca 70'e çıkarılmış bölünmüş bir yoldaydım.",
+  "gold_answer": "Sınır 70 km/s ise 105 km/s ile sınır 35 km/s aşılmıştır; '26-35 km/s' dilimine girer. 12.000 TL idari para cezası verilir, sürücü belgesi geri alınmaz.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTK Art. 51/2-a",
+    "doc": "KTK",
+    "article": "51",
+    "paras": [
+     "51/2-a"
+    ]
+   },
+   {
+    "raw": "KTY Art. 100/5",
+    "doc": "KTY",
+    "article": "100",
+    "paras": [
+     "100/5"
+    ]
+   },
+   {
+    "raw": "KTY Art. 100/8",
+    "doc": "KTY",
+    "article": "100",
+    "paras": [
+     "100/8"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTK 51",
+   "KTY 100"
+  ],
+  "tags": {
+   "Question Tag": "correction",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F08",
+  "question": "Earlier question: Kiraladığım scooter'la kaldırımdan gidiyordum, polis durdurdu. Yanlış bir şey mi yaptım?\nFollow-up question: Hayır, kaldırımdan gitmiyordum; arkamda arkadaşım vardı, onu taşıyordum. Bu yasak mı?",
+  "gold_answer": "Evet. E-skuterde sürücü dışında başka kişi taşınması yasaktır; bu kurala uymayan sürücülere 5.000 TL idari para cezası uygulanır.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "SKUTER Art. 5/1-a-4",
+    "doc": "SKUTER",
+    "article": "5",
+    "paras": [
+     "5/1-a-4"
+    ]
+   },
+   {
+    "raw": "KTK Art. 66/1-a",
+    "doc": "KTK",
+    "article": "66",
+    "paras": [
+     "66/1-a"
+    ]
+   },
+   {
+    "raw": "KTK Art. 66 (penalty paragraph)",
+    "doc": "KTK",
+    "article": "66",
+    "paras": []
+   }
+  ],
+  "gold_articles": [
+   "KTK 66",
+   "SKUTER 5"
+  ],
+  "tags": {
+   "Question Tag": "correction",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F09",
+  "question": "Earlier question: Aracım kazaya karıştı ama muayene süresi daha dolmadı. Yeniden muayene yaptırmam gerekir mi, ücret öder miyim?\nFollow-up question: Ücret kısmını tam anlamadım, muayene için ücret ödeyecek miyim?",
+  "gold_answer": "Evet. Özel muayenelerde muayene ücreti ve varsa gecikme ücreti tam olarak alınır.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "MUAYENE Art. 8/7",
+    "doc": "MUAYENE",
+    "article": "8",
+    "paras": [
+     "8/7"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "MUAYENE 8"
+  ],
+  "tags": {
+   "Question Tag": "missing_part",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ },
+ {
+  "id": "F10",
+  "question": "Earlier question: Ehliyet aldıktan sonra epilepsi teşhisi konulan birinin ehliyetine ne olur?\nFollow-up question: Peki ehliyetini sonra geri alabilir mi, hangi şartla?",
+  "gold_answer": "Engel yoksa ya da sonradan ortadan kalkmışsa belge iade edilir. Epilepsi hastalarına yalnızca belirli şartlarla ve yalnızca birinci grup sınıflar verilebilir; örneğin altı ayda bir nöroloji muayenesiyle üç yıl nöbet geçirmediğini belgeleyenlerin durumu nöroloji sağlık kurulunda değerlendirilir. Bu kişiler ambulans, resmî veya ticari araç kullanamaz.",
+  "scope": "in",
+  "expected_behavior": "answer",
+  "gold_refs": [
+   {
+    "raw": "KTY Art. 90/1-4",
+    "doc": "KTY",
+    "article": "90",
+    "paras": [
+     "90/1-4"
+    ]
+   },
+   {
+    "raw": "SAĞLIK Art. 4/4",
+    "doc": "SAĞLIK",
+    "article": "4",
+    "paras": [
+     "4/4"
+    ]
+   },
+   {
+    "raw": "SAĞLIK Art. 9/2-c",
+    "doc": "SAĞLIK",
+    "article": "9",
+    "paras": [
+     "9/2-c"
+    ]
+   }
+  ],
+  "gold_articles": [
+   "KTY 90",
+   "SAĞLIK 4",
+   "SAĞLIK 9"
+  ],
+  "tags": {
+   "Question Tag": "missing_part",
+   "Hop Type": "",
+   "Source Scope": ""
+  },
+  "key_facts": []
+ }
+]

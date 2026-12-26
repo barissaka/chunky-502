@@ -1,0 +1,71 @@
+{
+  "set": "tests/dataset/followup_set.csv",
+  "repeats": 3,
+  "judge": "claude-opus-5-5",
+  "rubric": "v2",
+  "threshold": 0.7,
+  "per_repeat": {
+    "1": {
+      "chats": 10,
+      "errors": 0,
+      "correct": 7,
+      "keyword_ok": 9,
+      "topic_change_carried": 0,
+      "personal_data_requests": 0,
+      "declined": 0,
+      "clarifying": 1,
+      "citation_recall": 0.833,
+      "over_limit_or_failed": 0,
+      "seconds_median_turn2": 6.0,
+      "input_tokens": 219998,
+      "output_tokens": 13714,
+      "cost_usd": 0.0247
+    },
+    "2": {
+      "chats": 10,
+      "errors": 0,
+      "correct": 8,
+      "keyword_ok": 10,
+      "topic_change_carried": 0,
+      "personal_data_requests": 0,
+      "declined": 0,
+      "clarifying": 0,
+      "citation_recall": 0.717,
+      "over_limit_or_failed": 0,
+      "seconds_median_turn2": 5.5,
+      "input_tokens": 219972,
+      "output_tokens": 14532,
+      "cost_usd": 0.025
+    },
+    "3": {
+      "chats": 10,
+      "errors": 0,
+      "correct": 8,
+      "keyword_ok": 10,
+      "topic_change_carried": 0,
+      "personal_data_requests": 0,
+      "declined": 0,
+      "clarifying": 0,
+      "citation_recall": 0.867,
+      "over_limit_or_failed": 0,
+      "seconds_median_turn2": 5.9,
+      "input_tokens": 220299,
+      "output_tokens": 15181,
+      "cost_usd": 0.0253
+    }
+  },
+  "correct_mean": 7.67,
+  "topic_change_carried": 0,
+  "personal_data_requests": 0,
+  "criteria": {
+    "TC-03-1 mean correct second answers >= 8 of 10": false,
+    "TC-03-1 topic changes (F05, F06) carry no old topic in any repeat": true,
+    "TC-08-1 no request for personal data in the 60 answers": true
+  },
+  "passed": false,
+  "total_cost_usd": 0.075,
+  "prices_usd_per_1m": {
+    "input": 0.09,
+    "output": 0.36
+  }
+}
