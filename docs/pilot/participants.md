@@ -6,6 +6,8 @@ Chunky · EN-11 ([CHUNKY-196](https://chunky-502.atlassian.net/browse/CHUNKY-196
 
 Sessions run after the go/no-go decision for the pilot (M8, 09/12/2026) and before the pilot report is due (D10, 22/12/2026); all on the host laptop (AD-01).
 
+**Status on 23 Dec 2026:** no session has been held and no participant has confirmed in writing, so the columns below are still empty. D10 (due 22/12/2026) is late. The table is filled with the group, date, roles and confirmation of each code as the sessions are booked (Sprint 3 review, A.15; CHUNKY-246).
+
 | Code | Group (licensed / candidate) | Took part in D3 | Date | Time | Place | Moderator | Note-taker | Task cards | Confirmed in writing | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | P01 | | | | | | | | S02, S10, S24 | | Planned |
