@@ -12,7 +12,7 @@ Assemble the final product, with the improvements we and our reviewers judged ne
 
 - [X] **Welcome page** (`README.md` in the sprint folder): the sprint goal, what we achieved, links to the other deliverables, and the Git commit we submit.
 - [X] **Definition of Ready and Done:** [`03-definition-of-ready-definition-of-done.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/03-definition-of-ready-definition-of-done.md)
-- [ ] **Burndown chart** for the whole sprint, from Jira: [`04-burndown-chart.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/04-burndown-chart.md)
+- [x] **Burndown chart** for the whole sprint, from Jira: [`04-burndown-chart.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/04-burndown-chart.md)
 - [X] **Retrospective:** [`02-sprint-4-retrospective.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/08-sprint-4/02-sprint-4-retrospective.md)
 - [ ] **Last sprint's review page:** our answer to every item of the Sprint 3 review, with a link to the fix of every accepted item. Fixes are in [#78](https://github.com/barissaka/chunky-502/pull/78) (CHUNKY-247) and [#86](https://github.com/barissaka/chunky-502/pull/86) (CHUNKY-246).
 - [ ] **Technical summary:** the final test results, and the final system against the baseline and the charter's success criteria: [`01-review-committee-technical-summary.md`](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/08-sprint-4/01-review-committee-technical-summary.md)
