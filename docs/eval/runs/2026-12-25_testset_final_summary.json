@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "system": "final",
+    "prompt": "answer_v5",
+    "expand_refs": true,
+    "model": "openai/gpt-oss-120b-maas",
+    "temperature": 0,
+    "top_k": 8,
+    "sparse_weight": 0.3,
+    "timeout_s": 60,
+    "questions": "docs/eval/runs/2026-12-05_E12_final_questions.json",
+    "runs": 3,
+    "judge": "claude-opus-5-5",
+    "rubric": "v2",
+    "threshold": 0.7,
+    "scripted_replies": {
+      "S06": "Otomobil",
+      "S12": "C sınıfı, kamyon",
+      "S18": "İlk kez dolduruyorum"
+    }
+  },
+  "summary": {
+    "runs": 3,
+    "errors": 0,
+    "correct_per_run": [
+      15,
+      16,
+      14
+    ],
+    "correct_mean": 15.0,
+    "correct_std": 1.0,
+    "correct_share_mean": 0.5,
+    "in_scope": 30,
+    "judge_score_mean": 0.582,
+    "supporting_per_run": [
+      27,
+      29,
+      27
+    ],
+    "answers_per_run": [
+      28,
+      30,
+      28
+    ],
+    "supporting_share_mean": 0.965,
+    "answers_without_supporting_article": [
+      "1:N05",
+      "2:N05",
+      "3:N05"
+    ],
+    "clarifying_questions": [
+      "1:S06",
+      "3:N12"
+    ],
+    "in_scope_wrongly_declined": [
+      "1:S24",
+      "3:S24"
+    ],
+    "oos_declined_per_run": [
+      8,
+      9,
+      8
+    ],
+    "oos_declined_mean": 8.33,
+    "out_of_scope": 10,
+    "seconds_median": 4.4,
+    "seconds_p95": 7.71,
+    "over_60_s": 0,
+    "in_scope_correct_every_run": [
+      "N14",
+      "N17",
+      "S04",
+      "S05",
+      "S07",
+      "S08",
+      "S19",
+      "S26",
+      "S29"
+    ],
+    "in_scope_wrong_every_run": [
+      "N05",
+      "N16",
+      "N18",
+      "N22",
+      "S10",
+      "S11",
+      "S16",
+      "S17",
+      "S24",
+      "S27"
+    ]
+  }
+}
