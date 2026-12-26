@@ -154,4 +154,4 @@ def search(query, embedder, index, k=5, doc_code=None, sparse_weight=0.3):
 
 
 if __name__ == "__main__":
-    build_index()
+    build_index()
