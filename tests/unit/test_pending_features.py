@@ -102,36 +102,13 @@ def test_mask_pii_leaves_legal_text_unchanged(text):
     assert mask(text) == text
 
 
-# ----------------------------------------------------------------------------- US-03 (CHUNKY-197) and prompt size
-HISTORY = [{"role": "user", "content": "Kırmızı ışıkta geçmenin cezası nedir?"},
-           {"role": "assistant", "content": "İdari para cezası verilir [KTK-m47]."}]
 
-
-def test_build_messages_cuts_history_oldest_first_and_keeps_instructions_and_question():
-    """src/chunky/answer.py: build_messages(question, hits, history, budget_tokens) -> list of messages."""
-    build = _need("chunky.answer", "build_messages")
-    hits = [(0.0, {"chunk_id": f"KTK-m{i}", "doc_title": "T", "article_label": f"Madde {i}",
-                   "article_heading": None, "version_date": "2026-07-31", "text": "x" * 20_000}) for i in range(8)]
-    history = [{"role": r, "content": f"tur {i} " + "y" * 4000} for i in range(10) for r in ("user", "assistant")]
-    msgs = build("peki ikinci seferde ne olur?", hits, history, budget_tokens=60_000)
-    assert msgs[0]["role"] == "system" and msgs[-1]["content"].endswith("peki ikinci seferde ne olur?")
-    kept = [m["content"] for m in msgs[1:-1]]
-    assert "tur 9" in " ".join(kept) and "tur 0" not in " ".join(kept)      # newest turns kept
-    assert sum(len(m["content"]) for m in msgs) / 3 <= 60_000
-
-
-@pytest.mark.parametrize("follow_up, must, must_not", [
-    ("peki ikinci seferde ne olur?", ["kırmızı", "ikinci"], []),
-    ("Elektrikli skuteri kaç yaşında kullanabilirim?", ["skuter"], ["kırmızı"]),     # topic change
-    ("hayır, motosiklet demek istemiştim", ["motosiklet"], []),                        # correction
-])
-def test_rewrite_follow_up_into_a_full_question(follow_up, must, must_not):
-    """src/chunky/followup.py: rewrite(follow_up, history) -> stand-alone question (may call the LLM: live)."""
-    rewrite = _need("chunky.followup", "rewrite")
-    q = rewrite(follow_up, HISTORY).lower()
-    assert all(w in q for w in must) and not any(w in q for w in must_not)
-
-
+# ----------------------------------------------------------------------------- US-03 (CHUNKY-197)
+# removed: CHUNKY-141, 26 Dec 2026. was: test_build_messages_cuts_history_oldest_first_... and
+# test_rewrite_follow_up_into_a_full_question, written ahead of chunky.answer.build_messages and
+# chunky.followup.rewrite. US-03 was built in chunky.clarify instead (CHUNKY-226: retrieval_query,
+# history_messages, one earlier turn), tested in tests/test_clarify.py and tests/unit/test_answer.py.
+# Rewriting a follow-up before the search is future work in docs/testing/acceptance-US-03-EN-50.md.
 # ----------------------------------------------------------------------------- US-05 AC1-AC3 (CHUNKY-138)
 def test_load_documents_reads_the_six_texts_of_the_register():
     """src/ui/logic.py: load_documents() -> [{code, title, url, accessed}] from data/legal/documents.yaml."""
