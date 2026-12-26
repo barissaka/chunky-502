@@ -22,6 +22,31 @@ pytest markers: `unit`, `integration`, `live` (needs bge-m3 and a Google Cloud l
 
 **Status** in the tables: **Pass** = passes on the current code; **Fails (finding)** = written, runs, and fails on the current code for the reason given (kept as `xfail` so that CI stays green and turns into a pass when the Jira item is done); **Pending** = the code does not exist yet; **To run** = dataset or manual test, not yet run.
 
+## Final results
+
+Final system at commit `<commit>`, 26 Dec 2026. **13 user stories, 50 test cases: 34 pass, 16 fail; 6 stories pass, 7 fail.**
+
+Counting rule: a test case passes only if every part of it (unit, integration, dataset, live, manual) passes on the final system; a story passes only if all its test cases pass. TC-13-4 (criterion aligned with AD-10, then passed on 16 Dec 2026) counts as a pass. Automated tests at the same commit: `pytest -m "not live"`, 468 passed, 0 failed, 1 xfailed, 6 skipped ([results log](../../tests/results/results.md)).
+
+| Story | Priority | Test cases | Pass | Fail | Failed cases | Story |
+|---|---|---|---|---|---|---|
+| US-01 Ask in my own words | Highest | 4 | 3 | 1 | TC-01-2 | Fail |
+| US-02 Get a correct answer with its sources | Highest | 6 | 1 | 5 | TC-02-1, 02-2, 02-3, 02-5, 02-6 | Fail |
+| US-03 Ask a follow-up question | Medium | 2 | 1 | 1 | TC-03-1 | Fail |
+| US-04 Start a new chat | Low | 3 | 2 | 1 | TC-04-2 | Fail |
+| US-05 Know what the assistant covers | Medium | 5 | 5 | 0 | — | Pass |
+| US-06 Decline when the assistant does not know | High | 3 | 1 | 2 | TC-06-2, 06-3 | Fail |
+| US-07 Understand what went wrong | Medium | 4 | 4 | 0 | — | Pass |
+| US-08 Keep my personal data private | High | 5 | 4 | 1 | TC-08-4 | Fail |
+| US-09 Use the assistant in a web interface | Highest | 3 | 3 | 0 | — | Pass |
+| US-10 See example questions | Low | 3 | 3 | 0 | — | Pass |
+| US-11 Read the full answer within one minute | High | 2 | 2 | 0 | — | Pass |
+| US-12 Ask for a missing detail | Medium | 6 | 1 | 5 | TC-12-1, 12-3, 12-4, 12-5, 12-6 | Fail |
+| US-13 View the interaction log | Medium | 4 | 4 | 0 | — | Pass |
+| **Total** | | **50** | **34** | **16** | | **6 pass, 7 fail** |
+
+Each failed case is a row of section 3 below, with the measured value, the pass rule and the file or W&B run that holds the answers.
+
 ## 2. Question sets
 
 | Set | File | Content | Used by |
