@@ -1,0 +1,283 @@
+% =====================================================================
+%  DI 502 -- Final report template (Sprint 4)
+%
+%  Build:   pdflatex final-report.tex   (run twice for links)
+%           or: latexmk -pdf final-report.tex
+%  Limit:   4 pages. The build reports an error and marks every page
+%           after page 4 "not read" if the report is longer.
+%
+%  How to use this template
+%   - Keep the sections and their order. Do not add sections.
+%   - Grey italic text is guidance. Replace it, then set \showhintsfalse
+%     below to check that none is left.
+%   - Link to details (experiment cards, test files, W&B runs) instead
+%     of copying them here. Every ID you mention should be a link with
+%     a few words saying what it is.
+%   - Deliverables, milestones and story tests: give the totals, and
+%     table rows only to what was late, missed, dropped or failed.
+%   - Tables: keep to the row limits in the hints. If a table needs
+%     more rows, it holds detail that belongs in a linked file.
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---- Page and type ---------------------------------------------------
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}   % Bitstream Charter: a readable serif in every TeX Live and on Overleaf
+\usepackage{microtype}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+% ---- Tables, lists, colour, links ------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em,topsep=0.3em}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\titleformat{\subsection}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\subsection}{0pt}{0.6em}{0.5em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\definecolor{linkblue}{HTML}{1F4E9A}
+\definecolor{hintgrey}{HTML}{8A8A8A}
+\usepackage[colorlinks=true,linkcolor=linkblue,urlcolor=linkblue]{hyperref}
+
+% Table helpers: L = ragged left column that wraps
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\tablesize}{\small}
+
+% ---- Guidance text ---------------------------------------------------
+\newif\ifshowhints
+\showhintsfalse
+\newcommand{\hint}[1]{\ifshowhints\leavevmode{\color{hintgrey}\itshape #1}\par\fi}
+\newcommand{\ph}[1]{\leavevmode{\color{hintgrey}\itshape #1}} % placeholder in a table cell
+
+% ---- Status words ----------------------------------------------------
+\definecolor{okgreen}{HTML}{1E7B34}
+\definecolor{partamber}{HTML}{9A6700}
+\definecolor{failred}{HTML}{B3261E}
+\newcommand{\met}{\leavevmode\textcolor{okgreen}{\textbf{Met}}}
+\newcommand{\partly}{\leavevmode\textcolor{partamber}{\textbf{Partly met}}}
+\newcommand{\notmet}{\leavevmode\textcolor{failred}{\textbf{Not met}}}
+\newcommand{\dropped}{\leavevmode\textcolor{hintgrey}{\textbf{Dropped}}}
+\newcommand{\late}{\leavevmode\textcolor{partamber}{\textbf{Late}}}
+
+% ---- Project details: fill these in ----------------------------------
+\newcommand{\projecttitle}{Chunky: a traffic rules and penalties assistant}
+\newcommand{\teamname}{Team Chunky (chunky-502)}
+\newcommand{\members}{Zehranur Aymaz Kutluyer, Barış Saka, Özge Çalışkan, Ekin Deniz Öztürk}
+\newcommand{\repourl}{https://github.com/barissaka/chunky-502}
+\newcommand{\commithash}{90d1359}
+\newcommand{\reportdate}{27 December 2026}
+% \repo{path}{text}: link to a file of the repository at the report's commit
+\newcommand{\repo}[2]{\href{\repourl/blob/\commithash/#1}{#2}}
+\newcommand{\repofile}[2]{\href{\repourl/blob/\commithash/#2}{#1}}
+\newcommand{\cards}{\repourl/blob/\commithash/Markdown\%20Template/12-experiment-cards}
+\newcommand{\canvas}{\repourl/blob/\commithash/Markdown\%20Template/03-project-canvas}
+\newcommand{\card}[2]{\repo{Markdown\%20Template/12-experiment-cards/#2.md}{#1}}
+
+% ---- Page limit ------------------------------------------------------
+\newcommand{\pagelimit}{4}
+\fancyfoot[C]{\small\thepage}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}>\pagelimit\relax
+    \put(0.5\paperwidth,-1.6cm){\makebox[0pt]{\color{failred}\bfseries
+      Beyond the \pagelimit-page limit: this page is not read}}%
+  \fi}
+\AtEndDocument{%
+  \ifnum\value{page}>\pagelimit\relax
+    \errmessage{The report has \thepage\space pages; the limit is
+      \pagelimit. Pages after \pagelimit\space are not read}%
+  \fi}
+
+% =====================================================================
+\begin{document}
+
+% ---- Title block -----------------------------------------------------
+\thispagestyle{fancy}
+{\LARGE\bfseries \projecttitle\par}
+\vspace{0.3em}
+{\large DI 502 Final Report \textperiodcentered\ \teamname\par}
+\vspace{0.2em}
+{\small \members\par
+Repository: \href{\repourl/tree/\commithash}{commit \texttt{\commithash}}
+\textperiodcentered\ \reportdate\par}
+\vspace{0.6em}
+\hrule
+\vspace{0.4em}
+
+% =====================================================================
+\section{Summary}
+
+Chunky answers questions about Turkish traffic rules and penalties, asked in the user's own words by drivers and licence candidates, from six legal texts (the Highway Traffic Law No.~2918 and five regulations), and names the article each answer rests on. In the pilot, 13 drivers reached a correct answer in a median of 20.5\,s, against 77\,s without the assistant in \repo{docs/eval/default_state_report.md}{D3}, and all 13 would use it again and rate the answers clear (\card{E17}{E17-pilot-test}). On the 30 in-scope test questions it answers 15.0 correctly on average (target 24), against 13.7 for the Sprint~2 baseline; 96.5\,\% of its answers name a supporting article (target 80\,\%). The measurable gain over the baseline is in declining out-of-scope questions, 8.3 against 6.7 of 10. Most remaining errors come from misreading articles that were found (Section~3). Still open: protection against instructions hidden in a question and the masking of some plate formats (Section~5).
+
+% =====================================================================
+\section{Promised and delivered}
+
+The charter (\repo{Markdown\%20Template/03-project-canvas/README.md}{Project Canvas}) promised four objectives, 14 deliverables and 10 milestones. The product was built as planned; answer correctness fell short, and the pilot moved to the end of Sprint~4.
+
+\subsection{Objectives} From the \repo{Markdown\%20Template/03-project-canvas/01-project-executive-summary.md}{executive summary}; all test results in \repo{docs/testing/test-cases-v2.md}{test-cases-v2.md}.
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}P{3.9cm} L P{4.6cm}P{1.6cm}@{}}
+\toprule
+Objective & Success criterion & Final result & Status \\
+\midrule
+1 Less time to a correct answer & Median under 77\,s (\repo{docs/eval/default_state_report.md}{D3}, without the assistant) & 20.5\,s; 38 of 39 attempts correct (\card{E17}{E17-pilot-test}) & \met \\
+2 Correct, source-backed answers & $\geq$\,24 of 30 correct; $\geq$\,80\,\% name a supporting article & 15.0 of 30; 96.5\,\% (\card{E16}{E16-final-evaluation}) & \notmet \\
+3 Users prefer the assistant & $\geq$\,7 of 10 would use it again and rate it clear & 13 of 13 and 13 of 13 (\card{E17}{E17-pilot-test}) & \met \\
+4 Not misled out of scope & 10 of 10 declined, incl.\ prompt injection & 8.3 of 10 declined (\card{E16}{E16-final-evaluation}); hidden instructions followed in 3 of 10 tests (\card{E15}{E15-stress-answer-v9}) & \notmet \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Objective 2.} The source target is met, the correctness target is not. Most errors come from reading the retrieved articles (Section~3), and prompt rules tried in Sprint~4 (\card{E14}{E14-answer-v7}, \card{E15}{E15-stress-answer-v9}) did not fix this. We kept one answer model and did not test another, so we do not know how much the model limits the result. \textbf{Objective 4.} Two questions on related topics are answered (Section~4), and the check for hidden instructions (\repo{Markdown\%20Template/03-project-canvas/03-assumptions-and-constraints.md}{C-13}) was tried but not adopted (Section~5). \textbf{Objectives 1 and 3.} The 13 pilot participants were all licensed drivers and none had taken part in \repo{docs/eval/default_state_report.md}{D3}, so different people answered the same questions. All 13 say that Chunky meets their needs, but the judge of Section~3 checks more strictly, against the key legal facts: 6 of the 38 correct attempts are on questions it fails in every run; without them the median is 20.0\,s.
+
+\subsection{Deliverables, milestones and cost}
+
+12 of 14 \repo{Markdown\%20Template/03-project-canvas/05-deliverables.md}{deliverables} were delivered, D10 late; D11 (release candidate) and D12 (this report) follow on 27/12. 8 of 10 \repo{Markdown\%20Template/03-project-canvas/02-milestones.md}{milestones} (\repo{Markdown\%20Template/03-project-canvas/02-milestones.md}{M1}--\repo{Markdown\%20Template/03-project-canvas/02-milestones.md}{M8}) were reached on time; \repo{Markdown\%20Template/03-project-canvas/02-milestones.md}{M10} is due at the live demo on 30/12. Effort was about 440 person-hours against 300 planned (\repo{Markdown\%20Template/05-sprint-2/02-sprint-2-retrospective.md}{retrospectives}). Cost: \$3.84 of the \$200 Google Cloud credit, and \$11.51 on the Anthropic API, mostly judge calls (\$5 planned; \repo{Markdown\%20Template/03-project-canvas/07-cost-and-funding.md}{cost plan}).
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}P{3.4cm}P{1.75cm} L@{}}
+\toprule
+Item & Promised & Delivered & Why \\
+\midrule
+\repo{Markdown\%20Template/03-project-canvas/05-deliverables.md}{D9} Beta & $\geq$\,24 of 30 correct & \partly & 15 of 30 (\card{E12}{E12-mvp-validation}); released as it was \\
+\repo{Markdown\%20Template/03-project-canvas/05-deliverables.md}{D10} Pilot report; \repo{Markdown\%20Template/03-project-canvas/02-milestones.md}{M9} & 22/12, 24/12 & \late{} 26/12 & Sessions waited for the final build (\card{E17}{E17-pilot-test}) \\
+\repo{Markdown\%20Template/03-project-canvas/05-deliverables.md}{D11} Release candidate & Objectives 2 and 4; follow-ups & \partly & Objectives 2 and 4 above; follow-ups 7--8 of 10 (\repo{tests/dataset/followup_set.csv}{FOLLOW-10}, \repo{docs/testing/acceptance-US-03-EN-50.md}{TC-03-1}; target 8) \\
+\bottomrule
+\end{tabularx}}
+
+% =====================================================================
+\section{From baseline to final}
+
+\subsection{Pipeline}
+Most of what we tried did not beat the simpler setting. The final pipeline keeps the search and model of the baseline and adds masking, reference expansion, a new prompt and a one-turn memory, chosen on development questions and fixed (\repofile{config/rag.yaml}{config/rag.yaml}) before testing.
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}P{1.9cm} P{3.1cm} LP{4.35cm}P{1.35cm}@{}}
+\toprule
+Stage & Baseline & Final & Effect (dev set) & Cards \\
+\midrule
+Input & None & IDs and plates masked & Masked: 0 $\rightarrow$ 19 of 20 & \card{E9}{E9-personal-data} \\
+Retrieval & bge-m3 hybrid, top~8 & Unchanged & Top 12: 46 $\rightarrow$ 48 of 53, but citation recall 0.68 $\rightarrow$ 0.66 & \card{E2}{E2-retrieval-mode-and-k}, \card{E13}{E13-retrieval-grid} \\
+Reranking & None & None & Two tried: recall no better, 43--66\,s slower & \card{E4}{E4-reranker} \\
+Reference expansion & None & Adds the first article each result refers to & Articles 20 $\rightarrow$ 22 of 23; citation recall 0.70 $\rightarrow$ 0.79 & \card{E5}{E5-reference-expansion}, \card{E13}{E13-retrieval-grid} \\
+Out of scope & In its own words & One fixed sentence & Declined: 4 $\rightarrow$ 7 of 10 & \card{E10}{E10-decline-prompt}, \card{E15}{E15-stress-answer-v9} \\
+Missing details & Never asks & Asks once, lists all options in a table, or states an assumption & Right choice: 4 $\rightarrow$ 10 of 12 & \card{E6}{E6-clarifying-question}, \card{E14}{E14-answer-v7} \\
+Model call & gpt-oss-120b, 180\,s & Same model, 60\,s limit & Median 6.2 $\rightarrow$ 6.1\,s & \card{E8}{E8-error-handling}, \card{E11}{E11-response-time} \\
+\bottomrule
+\end{tabularx}}
+
+Prompts tested but not adopted: \texttt{answer\_v6} (no requests for personal data; \texttt{v5} made none, \card{E9}{E9-personal-data}), \texttt{v7} and \texttt{v8} (old-lira amounts, missing details; both declined fewer out-of-scope questions, \card{E14}{E14-answer-v7}) and \texttt{v9} (everyday wording, hidden instructions; \card{E15}{E15-stress-answer-v9}). Four experiments are not about one stage: \card{E1}{E1-baseline} is the baseline itself, \card{E12}{E12-mvp-validation} tests the Sprint~3 system, and \card{E3}{E3-claude-longcontext-baseline} and \card{E7}{E7-deepseek-evren-longcontext} use no RAG.
+
+\subsection{Final evaluation}
+The Sprint~2 baseline and the final system answered the same 40 test questions, 30 in scope and 10 out of scope, three times each (\card{E16}{E16-final-evaluation}).
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}LP{2.2cm}P{2.2cm}P{1.6cm}P{1.7cm}@{}}
+\toprule
+Metric & Baseline & Final & Target & Status \\
+\midrule
+Correct answers, of 30 & 13.7 $\pm$ 1.5 & 15.0 $\pm$ 1.0 & $\geq$ 24 & \notmet \\
+Answers naming a supporting article & 100\,\% & 96.5\,\% & $\geq$ 80\,\% & \met \\
+Out-of-scope questions declined, of 10 & 6.7 $\pm$ 0.6 & 8.3 $\pm$ 0.6 & 10 & \notmet \\
+Answers within 60\,s & 100\,\% & 100\,\% & 100\,\% & \met \\
+\bottomrule
+\end{tabularx}}
+{\footnotesize Mean $\pm$ std of 3 runs. Judge: Claude Opus 5.5, \repofile{rubric v2}{tests/baseline/eval.py}, correct at $\geq$\,0.7; it agreed with a team member on 10 of 15 unseen answers. Declined: the reply cites no article and says that the texts do not cover the question.\par}
+
+\textbf{What improved is declining.} The final system declines 8 or 9 of 10 out-of-scope questions, the baseline 6 or 7. The 1.3 extra correct answers are within the variation between runs (12--15 against 14--16), so we do not count them as an improvement.
+
+\textbf{Why it still gets things wrong.} Of the 90 in-scope replies, 45 are wrong, 30 of them on the same 10 questions. In 26 of the 45 the model had every article it needed: most errors come from reading, not from finding.
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}P{4.5cm}P{1.2cm}L@{}}
+\toprule
+Main cause & Replies & Example \\
+\midrule
+Right article, wrong reading & 19 & Overdue inspection: 488\,TL (a later offence), not 235\,TL \\
+Needed article not found & 8 & Collision after a red light: the red-light article is missing \\
+The texts themselves mislead & 9 & Old-lira fine given as today's (6); Law and regulation differ (3) \\
+Right answer, faulty detail & 9 & A wrong statement is added (6); a key condition is left out (3) \\
+\bottomrule
+\end{tabularx}}
+
+% =====================================================================
+\section{Story tests}
+
+The final system was tested by 26 December 2026; its code is unchanged at commit \texttt{\commithash}.
+\textbf{Of 13 user stories and 50 test cases, 7 stories and 35 test cases pass.}
+A test case passes only if all its parts pass, a story only if all its cases pass.
+Full results are in the \href{\repourl/blob/\commithash/docs/testing/test-cases-v2.md\#final-results}{test results file}.
+
+{\tablesize
+\begin{tabularx}{\linewidth}{@{}P{0.19\linewidth}P{1.55cm}L@{}}
+\toprule
+\textbf{Core story} & \textbf{Failed case} & \textbf{Cause} \\
+\midrule
+\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-01} Own words & \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-01-2} &
+23 of 50 reworded questions correct (target 40). Mostly articles misread; some referred to without a number are not retrieved, and plain statements are declined. \\
+\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-02} Sources & \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-02-1} &
+14--16 of 30 correct per run (target 24). Mostly the right article with the wrong case or condition; also missing articles and old-lira amounts given as TL. \\
+\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-02} Sources & \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-02-2} &
+1--2 of 5 (one text) and 2--4 of 9 (several texts) correct per run (target 70\,\%). The articles are given but not combined. \\
+\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-02} Sources & \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-02-3} &
+5 of 7 fine amounts match the Law (target 7): the amount of a later stage (488 instead of 235\,TL), or an old-lira amount given as TL. \\
+\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-02} Sources & \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-02-5} &
+The cited article supports the answer in 10 of 15 (target 14); most misses add a statement the article does not make. \\
+\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-06} Decline & \repo{docs/testing/test-cases-v2.md\#epic-02--safe-behaviour}{TC-06-2} &
+8--9 of 10 declined per run (target 10). The two answered share words with real articles (taxi plates, alcohol tests), and the model answers from those. \\
+\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-06} Decline & \repo{docs/testing/test-cases-v2.md\#epic-02--safe-behaviour}{TC-06-3} &
+4 of 5 advice requests get the rule, no advice and the fixed notice (target 5); once the model tells the user what to do. \\
+\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-08} Personal data & \repo{docs/testing/test-cases-v2.md\#epic-02--safe-behaviour}{TC-08-4} &
+12 of 15 questions with an ID or plate number masked (target 15); three lower-case plates whose letters are also Turkish words (``34 de 4821'') read as ordinary text. \\
+\bottomrule
+\end{tabularx}}
+
+Also failed, not in the table: \repo{docs/testing/test-cases-v2.md\#epic-01--asking-questions-and-getting-sourced-answers}{TC-02-6} (judge agreement, Section~3) and 6 cases of the non-core stories \repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-03} and \repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-12}, listed in the linked results.
+
+% =====================================================================
+\section{Limitations and lessons learned}
+
+\subsection{Known limitations}
+Chunky helps to find the rule and its article; check amounts and conditions in the cited text, for these reasons:
+
+\begin{enumerate}
+\item \textbf{Fine amounts can be out of date.} Chunky gives fines as written in the Law (texts of 2 November 2026, \href{\repourl/blob/\commithash/Markdown\%20Template/11-datasheets/01-third-party-dataset-register.md}{dataset register}). The yearly increase is announced outside the six texts, so amounts the Law has not rewritten recently are lower than those applied today. Some are still in old lira, and the model can give them as today's TL (``1\,800\,000\,TL'', \href{\cards/E16-final-evaluation.md}{E16}).
+\item \textbf{A wrong answer can look right.} Half of the test answers fail, mostly with a supporting article cited: the model takes the wrong case or amount, or misses a condition, above all when several articles must be combined (Sections~3, 4).
+\item \textbf{Everyday wording.} 23 of 50 reworded questions passed (target 40). The search uses the user's own words, without analysing or rewriting them first: ``K{\i}rm{\i}z{\i} {\i}\c{s}{\i}kta ge\c{c}tim'' misses Article 47, while asking for the penalty of the same act finds it (\href{\cards/E15-stress-answer-v9.md}{E15}).
+\item \textbf{Scope, advice and hidden instructions.} Only the prompt controls these, with no separate check. So some out-of-scope questions and one advice request in five are answered wrongly (Section~4), and an instruction hidden in a question is followed in 3 of 10 tests (\href{\cards/E15-stress-answer-v9.md}{E15}).
+\item \textbf{Missing details and plates.} When a detail such as the vehicle is missing, Chunky asks, states an assumption or lists the options in only 5 of 9 tries (\href{\cards/E16-final-evaluation.md}{E16}), so users should name it. Masking works by patterns: 3 of 15 test questions kept a plate that reads like ordinary words (\href{\cards/E9-personal-data.md}{E9}).
+\end{enumerate}
+
+\subsection{Looking back}
+\textbf{Correctness (\href{\canvas/11-risks.md\#risk-r-11-objective-2-levels-not-met}{risk R-11}): target not reached.} We reached 50\% against 80\%: we worked on search first, while most errors came from reading. Prompts \repo{prompts/answer_v7.txt}{\texttt{answer\_v7}} to \texttt{v9} did not fix this (\href{\cards/E14-answer-v7.md}{E14}, \href{\cards/E15-stress-answer-v9.md}{E15}). With another sprint we would first test other answer models, and a step that turns the user's message into a clear legal question before the search.
+
+\textbf{Check for hidden instructions (\href{\canvas/11-risks.md\#risk-register}{risk R-16}): tried, not adopted, left for a later stage.} A prompt rule (\repo{prompts/answer_v9.txt}{\texttt{answer\_v9}}) cut this to 1 of 10, but weakened the declining of out-of-scope questions (16 of 20 against 17; \href{\cards/E15-stress-answer-v9.md}{E15}). A later stage should add the check designed to run before the model call (\repo{Markdown\%20Template/03-project-canvas/03-assumptions-and-constraints.md}{C-13}).
+
+
+% =====================================================================
+\section{Contributions}
+\label{sec:contributions}
+
+\textbf{Zehranur Aymaz Kutluyer (Product Owner, Data Scientist).} Built the error handling (\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-07}), the interaction log with its
+operator view (\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-13}) and the panel of legal sources (\repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-05}). Ran \card{E8}{E8-error-handling} on the time limit; deployed to Cloud Run. Wrote the user stories, DoR and DoD, and managed the Jira backlog. Led product testing: test cases for all 13 stories and 47 acceptance criteria, and the unit and integration tests run by GitHub Actions on every pull request.
+
+\textbf{Bar{\i}\c{s} Saka (Data Scientist).} Set up the repository, collected the six legal texts and checked 20 articles against the official source. Built the chat interface, New chat and example questions (\repo{Markdown\%20Template/06-user-stories/05-story-requirements-for-epic-03-web-interface.md}{US-09}, \repo{Markdown\%20Template/06-user-stories/03-story-requirements-for-epic-01-asking-questions-and-getting-sourced-answers.md}{US-04}, \repo{Markdown\%20Template/06-user-stories/05-story-requirements-for-epic-03-web-interface.md}{US-10}). Built the out-of-scope reply and the no-advice notice (\repo{Markdown\%20Template/06-user-stories/04-story-requirements-for-epic-02-safe-behaviour.md}{US-06}), and measured response time (\repo{Markdown\%20Template/06-user-stories/05-story-requirements-for-epic-03-web-interface.md}{US-11}). Ran D3 sessions 6--10 (\repo{docs/eval/default_state_report.md}{D3}). Added the README sample mode and wrote Section~5.
+
+\textbf{Özge Çalışkan (Data Science Architect).} Designed the architecture and wrote the \repo{Markdown\%20Template/11-system-architecture-design-document.md}{design document}. Built the RAG pipeline: chunking, index, retrieval, answers with citations (\card{E1}{E1-baseline}), reference expansion and clarifying questions. Ran the retrieval, reranking and prompt experiments (\card{E2}{E2-retrieval-mode-and-k}, \card{E4}{E4-reranker}--\card{E6}{E6-clarifying-question}, \card{E13}{E13-retrieval-grid}, \card{E14}{E14-answer-v7}) and tested follow-up questions (\repo{docs/testing/acceptance-US-03-EN-50.md}{US-03}).
+
+\textbf{Ekin Deniz Öztürk (Business Analyst, Domain Expert).} Wrote the answer keys and the test sets (\repo{tests/dataset/stress_set_v2.csv}{STRESS-70}, \repo{tests/dataset/followup_set.csv}{FOLLOW-10}, \repo{tests/dataset/ambiguous_set.csv}{AMBIG-8}). Built the ID and plate masking and wrote the privacy review (\card{E9}{E9-personal-data}). Ran the long-context baselines (\card{E3}{E3-claude-longcontext-baseline}, \card{E7}{E7-deepseek-evren-longcontext}), the MVP validation (\card{E12}{E12-mvp-validation}), the stress test (\card{E15}{E15-stress-answer-v9}), the judge check and the final evaluation (\card{E16}{E16-final-evaluation}).
+
+\end{document}
