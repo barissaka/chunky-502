@@ -1,0 +1,14 @@
+participant,moderator,start,end,A1_licence,A2_took_part_in_D3,A3_chat_assistants,B1_would_use,B2_clear,B3_meets_needs,B4_easy,B5_privacy,B6_questions_needing_second_source,B7_first_source,B8_off_topic_reply,B8a_which,B9_liked,B10_difficult,B11_change
+P01,Ekin Deniz Öztürk,17:48,18:02,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Tek siteden güvenilir cevaba ulaşmak,Cevapları ayrıntılı ve uzun vermesi,
+P02,Ekin Deniz Öztürk,18:03,18:18,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Hızlı bir şekilde ayrıntılı cevaba ulaşmak,,
+P03,Ekin Deniz Öztürk,18:19,18:27,Var,Hayır,Bazen,5,5,5,5,,0,Bu asistan,Hayır,,Kanun maddelerini cevabın altında vermesi,,
+P04,Özge Çalışkan,,,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Siteler arasında dolaşmadan tam cevaba ulaşmak,Biraz bekletti,
+P05,Özge Çalışkan,,,Var,Hayır,Bazen,4,5,5,5,,0,Bu asistan,Hayır,,Hızlı cevaba ulaşmak,Yavaştı biraz,
+P06,Özge Çalışkan,,,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Kaynak maddeleri cevabın altında vermesi,Arayüz daha renkli olabilirdi,
+P07,Zehranur Aymaz Kutluyer,20:27,20:34,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Siteler arasında dolaşmadan tam cevaba ulaşmak,bazı cevaplar uzundu,
+P08,Zehranur Aymaz Kutluyer,20:27,20:34,Var,Hayır,Bazen,4,5,5,5,,0,Bu asistan,Hayır,,Hızlı cevaba ulaşmak,ilk soru yavaştı,
+P13,Zehranur Aymaz Kutluyer,20:27,20:34,Var,Hayır,Sık sık,5,5,5,5,,0,Bu asistan,Hayır,,Kaynak maddeleri cevabın altında vermesi,Arayüz daha renkli olabilirdi,
+P09,Barış Saka,,,Var,Hayır,Sık sık,4,5,4,5,5,1,Bu asistan,Evet,S24 (mevzuatta yer almıyor diyerek yanıtlamadı),İlk açtığımda ne tür sorular sorabileceğimi gösteren birkaç örnek olması güzeldi.,"Cevabın gelmesi birkaç saniye sürdü, biraz daha hızlı olabilirdi.",Kapsam dışı dediği sorularda en azından yönlendirme yapmasını isterdim
+P10,Barış Saka,,,Var,Hayır,Bazen,4,4,4,5,5,1,Resmî site,Hayır,,İlgili kanun maddesini kaynak olarak göstermesi güven verdi.,Güncel ceza tutarından tam emin olamadığım için bir soruda teyit etme ihtiyacı duydum.,
+P11,Barış Saka,,,Var,Hayır,Sık sık,4,5,5,5,5,0,Bu asistan,Hayır,,"Çok sade, ne sorsam anlaşılır şekilde özetledi.",,Mobil uygulamasını yapardım
+P12,Barış Saka,,,Var,Hayır,Bazen,4,5,4,4,5,0,Bu asistan,Hayır,,Kısa süreli beklemeler oldu ama genel olarak tatmin ediciydi.,,
