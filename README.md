@@ -2,7 +2,7 @@
 
 **DI 502 Data Informatics Project · METU Informatics Institute · Fall 2026 · Team Chunky**
 
-Chunky answers single-turn questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running on a team laptop or on [Google Cloud Run](#cloud-deployment-google-cloud-run). The Sprint 2 baseline embeds the texts locally with bge-m3 and generates answers with an open-weight model (gpt-oss-120b) served by Google Cloud Vertex AI. When the answer is not in the texts, it says so instead of guessing.
+Chunky answers questions in Turkish about road-traffic rules, procedures and penalties, and cites the articles (*madde*) of the legislation it used. It takes follow-up questions in the same chat (US-03), and when a missing detail changes the answer it asks for it or states an assumption (US-12). It is a retrieval-augmented generation (RAG) system over six legal texts (Kanun 2918 and five regulations), running on a team laptop or on [Google Cloud Run](#cloud-deployment-google-cloud-run). The system embeds the texts locally with bge-m3 and generates answers with an open-weight model (gpt-oss-120b) served by Google Cloud Vertex AI. When a question is outside the texts it gives a fixed decline reply; in the final evaluation it did so for 8.3 of 10 out-of-scope questions ([E16](Markdown%20Template/12-experiment-cards/E16-final-evaluation.md)).
 
 Team: see [Team Members](Markdown%20Template/02-team-members.md). Project documentation lives in this repository as Markdown and is mirrored to Confluence on every push to `main`.
 
@@ -13,16 +13,16 @@ Team: see [Team Members](Markdown%20Template/02-team-members.md). Project docume
 | Sprint 1 | until 27 Oct 2026 | project canvas, user stories, system design v1 |
 | Sprint 2 | 28 Oct – 18 Nov | baseline retrieval, evaluation set, first experiment |
 | Sprint 3 | 18 Nov – 9 Dec | full pipeline and beta; better retrieval, citations and speed than the baseline, Objective 2 not met (E12) |
-| Sprint 4 | 9 – 30 Dec | final product and demo |
+| Sprint 4 | 9 – 30 Dec | final product, final evaluation, pilot and demo; 35 of 50 test cases and 7 of 13 stories pass; 15.0 of 30 test questions correct on average (target 24, not met; [E16](Markdown%20Template/12-experiment-cards/E16-final-evaluation.md)) |
 
-Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Reproducing the Sprint 2 baseline](#reproducing-the-sprint-2-baseline)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)).
+Sprint 2 adds the baseline pipeline: text extraction, chunking, the index and answering with citations (see [Reproducing the Sprint 2 baseline](#reproducing-the-sprint-2-baseline)). Sprint 3 adds the chat interface on the pipeline, the decline reply for questions outside the six texts, experiment tracking in W&B and one-hop reference expansion (see [Running the assistant](#running-the-assistant-full-pipeline)). Sprint 4 adds follow-up questions, the interaction log with its operator view, the sample mode and the optional Cloud Run deployment, and closes with the final evaluation against the baseline ([E16](Markdown%20Template/12-experiment-cards/E16-final-evaluation.md)), the story tests ([results](docs/testing/test-cases-v2.md#final-results)) and the pilot with 13 participants ([E17](Markdown%20Template/12-experiment-cards/E17-pilot-test.md)).
 
 ## Repository layout
 
 ```
 Markdown Template/          project documentation (synced to Confluence)
   03-project-canvas/        charter: summary, milestones, risks, release plan
-  04-sprint-1/ 05-sprint-2/ 07-sprint-3/  sprint README, technical summary, retrospective, review pages
+  04-sprint-1/ 05-sprint-2/ 07-sprint-3/ 08-sprint-4/  sprint README, technical summary, retrospective, review pages
   06-user-stories/          user story maps and epic requirements
   10-software-bill-of-materials.md
   11-datasheets/            third-party dataset register, dataset and Q&A reports
@@ -34,13 +34,18 @@ data/                       source texts (Word), clean texts and article chunks 
   sample/                   small fixture of the sample mode (precomputed embeddings)
 src/                        application code (indexer, retriever, query guard, UI)
 tests/                      pytest tests
+notebooks/                  experiment notebooks, one or two per experiment card
 docs/
   spikes/                   research spikes
   eval/                     evaluation results per sprint
   backlog/                  Jira exports
+  testing/                  test cases and final results (test-cases-v2.md), acceptance tests, privacy review, screenshots
+  pilot/                    pilot protocol, survey, participants and results (D10)
+  images/                   architecture diagrams, interface screenshots, burndown charts
 requirements.txt            Python dependencies (pinned from Sprint 2)
 Dockerfile                  image of the chat page for Google Cloud Run
 requirements-eval.txt       evaluation only: deepeval for the LLM judge of tests/baseline/eval.py
+requirements-sample.txt     sample mode only: the few packages of the check without a language model
 ```
 
 ## Quick check without a language model (sample mode)
@@ -101,7 +106,7 @@ Each question goes through the same steps in the interface and in the evaluation
 
 1. **Retrieval:** bge-m3 hybrid search (dense + 0.3 × sparse) returns the top 8 articles.
 2. **Reference expansion:** the articles that the retrieved ones refer to by number are added after them (AD-15).
-3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06). When a missing detail (for example the vehicle or road type) changes the answer, it asks one clarifying question with its options instead; the user's reply is searched together with the question and answered without a second question (US-12, prompt `answer_v5`).
+3. **Answer:** gpt-oss-120b answers in Turkish from these articles only and cites them, or gives the fixed decline reply when the six texts do not cover the question (US-06). When a missing detail (for example the vehicle or road type) changes the answer, it asks one clarifying question with its options instead; the user's reply is searched together with the question and answered (US-12, prompt `answer_v5`). Known limit: if the user replies "bilmiyorum" (I don't know), the assistant asks again instead of assuming the usual case (TC-12-5, 6 of 6 tries).
 4. **Citation check:** cited articles that were not given to the model are reported as unknown citations.
 
 All settings are in `config/rag.yaml`; there are no settings in the interface.
@@ -115,6 +120,8 @@ Each question and answer is written, with ID and plate numbers masked, to the in
 ![Chat page, Sprint 3: the answer to the user's reply, with the fine, the licence suspension and the cited articles](docs/images/ui-answer-sprint3_2.png)
 
 Experiments of Sprint 3: `notebooks/09_reranker_experiment.ipynb` (E4), `10_reference_expansion.ipynb` and `11_reference_expansion_answers.ipynb` (E5), `12_clarifying_question_experiment.ipynb` and `13_decline_regression_v5.ipynb` (E6); results in the [experiment cards](Markdown%20Template/12-experiment-cards/README.md) and the [technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md).
+
+Experiments of Sprint 4: `19_retrieval_grid.ipynb` and `20_retrieval_grid_answers.ipynb` (E13, more articles per question), `21_answer_v7.ipynb` and `22_answer_v8.ipynb` (E14, new answer prompts), `src/run_stress.py` and `src/check_prompt_declines.py` (E15, everyday wording and `answer_v9`); E13–E15 were tried and not adopted, so the configuration above stayed. The final measurement is `src/run_testset.py` (E16: the Sprint 2 baseline against this pipeline on the 40 test questions, 3 runs each).
 
 ### Operator log view (US-13)
 
@@ -259,8 +266,11 @@ The key is stored in your user folder (`_netrc`), never in the repository. `wand
 - **What we are building and why:** [Project Executive Summary](Markdown%20Template/03-project-canvas/01-project-executive-summary.md)
 - **How it is built:** [System Architecture Design Document](Markdown%20Template/11-system-architecture-design-document.md)
 - **What has been tried:** [Experiment Cards](Markdown%20Template/12-experiment-cards/README.md)
+- **Final evaluation:** [E16, baseline against the final pipeline](Markdown%20Template/12-experiment-cards/E16-final-evaluation.md)
+- **Test results:** [test cases and final results](docs/testing/test-cases-v2.md#final-results)
+- **Pilot (D10):** [E17, pilot test with 13 participants](Markdown%20Template/12-experiment-cards/E17-pilot-test.md)
 - **Where the data comes from:** [Datasheets](Markdown%20Template/11-datasheets/README.md)
-- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md), Sprint 3 ([technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md))
+- **Sprint reports:** [Sprint 1](Markdown%20Template/04-sprint-1/README.md), [Sprint 2](Markdown%20Template/05-sprint-2/README.md), [Sprint 3](Markdown%20Template/07-sprint-3/README.md) ([technical summary](Markdown%20Template/07-sprint-3/01-review-committee-technical-summary.md)), [Sprint 4](Markdown%20Template/08-sprint-4/README.md)
 - **Confluence:** https://chunky-502.atlassian.net
 - **Jira backlog (project key CHUNKY):** https://chunky-502.atlassian.net/jira/software/projects/CHUNKY/boards/1/backlog
 - **Course repository and templates:** https://github.com/volgasezen/di502
