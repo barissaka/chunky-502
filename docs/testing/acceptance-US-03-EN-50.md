@@ -134,4 +134,4 @@ Not decided and not tried in this project:
 
 | Test case | Jira item | Status |
 |---|---|---|
-| TC-03-1 | To be opened by the Product Owner, linked to US-03 ([CHUNKY-136](https://chunky-502.atlassian.net/browse/CHUNKY-136)) and EN-50 ([CHUNKY-199](https://chunky-502.atlassian.net/browse/CHUNKY-199)) | — |
+| TC-03-1 | No separate item; recorded as a known limit in EN-50 ([CHUNKY-199](https://chunky-502.atlassian.net/browse/CHUNKY-199)) | Known limit |
