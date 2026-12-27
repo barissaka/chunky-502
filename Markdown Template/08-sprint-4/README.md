@@ -24,7 +24,7 @@ Assemble the final product, with the improvements we and our reviewers judged ne
 
 ## Sprint 4 · Product
 
-**Submitted Commit:** `<commit>`
+**Submitted Commit:** the commit named in the title of the [final report](https://github.com/barissaka/chunky-502/blob/main/Markdown%20Template/08-sprint-4/final-report.pdf)
 
 **What we achieved:**
 
