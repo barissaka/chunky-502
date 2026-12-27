@@ -1,6 +1,6 @@
 # RAG compared with the long-context baseline: 10 in-scope questions
 
-The comparison covers the first RAG pipeline ([E1](../Markdown%20Template/12-experiment-cards/E1-baseline.md)) and the long-context baseline ([E3](../Markdown%20Template/12-experiment-cards/E3-claude-longcontext-baseline.md)) on the same 10 in-scope questions of the trial subset, scored by the same judge. Section 9 adds a second long-context model, DeepSeek V4.1 Flash on the Evren LLM API ([E7](../Markdown%20Template/12-experiment-cards/E7-deepseek-evren-longcontext.md), EN-35). All values are taken from the three experiment cards.
+The comparison covers the first RAG pipeline ([E1](../../Markdown%20Template/12-experiment-cards/E1-baseline.md)) and the long-context baseline ([E3](../../Markdown%20Template/12-experiment-cards/E3-claude-longcontext-baseline.md)) on the same 10 in-scope questions of the trial subset, scored by the same judge. Section 9 adds a second long-context model, DeepSeek V4.1 Flash on the Evren LLM API ([E7](../../Markdown%20Template/12-experiment-cards/E7-deepseek-evren-longcontext.md), EN-35). All values are taken from the three experiment cards.
 
 ## 1. Compared systems
 

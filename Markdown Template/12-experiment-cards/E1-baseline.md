@@ -90,7 +90,7 @@ These are scores on the development set, not a check of the Objective 2 target. 
 **Answer correctness (`eval.py` LLM judge, added 2026-11-14):**
 <!-- Added after the run; the sections above are unchanged. -->
 
-The 10 answers of this run (`2026-11-14_trial10_gpt-oss-120b-maas_eval.jsonl`) scored with the team's `eval.py`: judge `claude-opus-5-5` via DeepEval GEval against the gold answers, current correctness rubric, pass at 0.7 or above, one run. Results: [`tests/baseline/rag/scores_rag.csv`](../../tests/baseline/rag/scores_rag.csv) (score and reason per answer) and [`scores_rag_summary.json`](../../tests/baseline/rag/scores_rag_summary.json).
+The 10 answers of this run (`2026-11-14_trial10_gpt-oss-120b-maas_eval.jsonl`) scored with the team's `eval.py`: judge `claude-opus-5-5` via DeepEval GEval against the gold answers, current correctness rubric, pass at 0.7 or above, one run. Results: [`tests/baseline/RAG_Baseline/scores_rag.csv`](../../tests/baseline/RAG_Baseline/scores_rag.csv) (score and reason per answer) and [`scores_rag_summary.json`](../../tests/baseline/RAG_Baseline/scores_rag_summary.json).
 
 | Metric | Value |
 |---|---|

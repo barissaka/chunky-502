@@ -24,9 +24,9 @@ pytest markers: `unit`, `integration`, `live` (needs bge-m3 and a Google Cloud l
 
 ## Final results
 
-Final system at commit `<commit>`, 26 Dec 2026. **13 user stories, 50 test cases: 35 pass, 15 fail; 7 stories pass, 6 fail.**
+Final system at commit `8357388`, 26 Dec 2026 (the last change to the code). **13 user stories, 50 test cases: 35 pass, 15 fail; 7 stories pass, 6 fail.**
 
-Counting rule: a test case passes only if every part of it (unit, integration, dataset, live, manual) passes on the final system; a story passes only if all its test cases pass. TC-13-4 (criterion aligned with AD-10, then passed on 16 Dec 2026) counts as a pass. Automated tests at the same commit: `pytest -m "not live"`, 468 passed, 0 failed, 1 xfailed, 6 skipped ([results log](../../tests/results/results.md)).
+Counting rule: a test case passes only if every part of it (unit, integration, dataset, live, manual) passes on the final system; a story passes only if all its test cases pass. TC-13-4 (criterion aligned with AD-10, then passed on 16 Dec 2026) counts as a pass. Automated tests on the same day, at `8826f75`: `pytest -m "not live"`, 468 passed, 0 failed, 1 xfailed, 6 skipped ([results log](../../tests/results/results.md)).
 
 | Story | Priority | Test cases | Pass | Fail | Failed cases | Story |
 |---|---|---|---|---|---|---|

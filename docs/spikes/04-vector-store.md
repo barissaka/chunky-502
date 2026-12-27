@@ -1,6 +1,6 @@
 # Spike 04: Vector store — Chroma, FAISS or Qdrant (literature review)
 
-**Project:** Traffic rules and penalties assistant · **Team:** Chunky · **Date:** 28/10/2026 · **Time box:** 3 hours (reading only) · **Decision served:** [AD-06 Vector store](../../Markdown%20Template/11-system-architecture-design-document-local.md#ad-06-vector-store--to-be-chosen-among-chroma-faiss-and-qdrant) (needed by 11/11/2026) · **Jira:** [CHUNKY-172](https://chunky-502.atlassian.net/browse/CHUNKY-172) "Create the embeddings and build the vector index" (depends on this decision); related [CHUNKY-171](https://chunky-502.atlassian.net/browse/CHUNKY-171) · **Prepared by:** Barış Saka
+**Project:** Traffic rules and penalties assistant · **Team:** Chunky · **Date:** 28/10/2026 · **Time box:** 3 hours (reading only) · **Decision served:** [AD-06 Vector store](../../Markdown%20Template/11-system-architecture-design-document.md#ad-06-vector-store--numpy-index-on-disk-qdrant-blocked-on-the-host-laptop) (needed by 11/11/2026) · **Jira:** [CHUNKY-172](https://chunky-502.atlassian.net/browse/CHUNKY-172) "Create the embeddings and build the vector index" (depends on this decision); related [CHUNKY-171](https://chunky-502.atlassian.net/browse/CHUNKY-171) · **Prepared by:** Barış Saka
 
 ## Question
 
