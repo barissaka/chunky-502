@@ -1,0 +1,527 @@
+Last login: Sun Dec 27 10:23:31 on ttys000
+ekindenizozturk@Ekin-Air-2 ~ % cd /tmp && rm -rf chunky-check
+git clone https://github.com/barissaka/chunky-502.git chunky-check
+cd chunky-check
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-sample.txt
+pip install -e . --no-deps
+python -m chunky.ask --sample --no-llm | tee ~/Desktop/sample-mode-mac.txt
+Cloning into 'chunky-check'...
+remote: Enumerating objects: 3700, done.
+remote: Counting objects: 100% (714/714), done.
+remote: Compressing objects: 100% (305/305), done.
+remote: Total 3700 (delta 597), reused 426 (delta 408), pack-reused 2986 (from 3)
+Receiving objects: 100% (3700/3700), 14.94 MiB | 24.10 MiB/s, done.
+Resolving deltas: 100% (2314/2314), done.
+warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
+
+  'docs/images/burndown-sprint-4.PNG'
+  'docs/images/burndown-sprint-4.png'
+Collecting numpy==2.5.4 (from -r requirements-sample.txt (line 2))
+  Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting pyyaml==6.0.3 (from -r requirements-sample.txt (line 3))
+  Using cached pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.4 kB)
+Collecting requests==2.34.2 (from -r requirements-sample.txt (line 4))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting google-auth==2.62.2 (from -r requirements-sample.txt (line 5))
+  Using cached google_auth-2.62.2-py3-none-any.whl.metadata (6.0 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r requirements-sample.txt (line 4))
+  Using cached charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests==2.34.2->-r requirements-sample.txt (line 4))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r requirements-sample.txt (line 4))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2023.5.7 (from requests==2.34.2->-r requirements-sample.txt (line 4))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth==2.62.2->-r requirements-sample.txt (line 5))
+  Using cached pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography>=38.0.3 (from google-auth==2.62.2->-r requirements-sample.txt (line 5))
+  Downloading cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.5 kB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth==2.62.2->-r requirements-sample.txt (line 5))
+  Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth==2.62.2->-r requirements-sample.txt (line 5))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth==2.62.2->-r requirements-sample.txt (line 5))
+  Using cached pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+Using cached pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl (173 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached google_auth-2.62.2-py3-none-any.whl (270 kB)
+Using cached charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl (388 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 21.6 MB/s  0:00:00
+Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)
+Using cached pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+Using cached pyasn1-0.6.5-py3-none-any.whl (84 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: urllib3, pyyaml, pycparser, pyasn1, numpy, idna, charset_normalizer, certifi, requests, pyasn1-modules, cffi, cryptography, google-auth
+Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 google-auth-2.62.2 idna-3.22 numpy-2.5.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyyaml-6.0.3 requests-2.34.2 urllib3-2.8.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Obtaining file:///private/tmp/chunky-check
+  Installing build dependencies ... done
+  Checking if build backend supports build_editable ... done
+  Getting requirements to build editable ... done
+  Preparing editable metadata (pyproject.toml) ... done
+Building wheels for collected packages: chunky
+  Building editable for chunky (pyproject.toml) ... done
+  Created wheel for chunky: filename=chunky-0.1.0-0.editable-py3-none-any.whl size=1316 sha256=c933355a55b6b06905c736c6317b7452f7c900820d5b7fb73ebcf28c2c744f9a
+  Stored in directory: /private/var/folders/48/3p7q52l96t1921nz_j8jv7980000gn/T/pip-ephem-wheel-cache-57z1prcl/wheels/d0/bb/7e/c4888deb1ce4ccbe14de81a8609a76c2133f4a765eefdd6afb
+Successfully built chunky
+Installing collected packages: chunky
+Successfully installed chunky-0.1.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Sample vector store built: 20 articles in /private/tmp/chunky-check/index/sample
+
+====================================================================================================
+S02: Hususi otomobilim ilk muayeneye ne zaman girer, sonra hangi sıklıkla muayene olması gerekir?
+
+Retrieved articles (score = dense similarity + sparse weight x lexical match):
+  1. 0.7688  MUAYENE-m14  Muayene süresi
+  2. 0.6584  MUAYENE-m8   Araç muayene esasları
+  3. 0.6481  MUAYENE-gm1  Geçiş hükümleri
+  4. 0.6376  KTY-m67      Araçların Teknik Şartlara Uygunluğu ve Muayeneleri
+  5. 0.6300  KTK-m34      Araçların muayenesi
+  6. 0.5831  MUAYENE-m10  Muayene istasyonunda bulundurulacak araç ve gereçler
+  7. 0.4952  SAĞLIK-m10   Araçlarda bulundurulması gereken ilk yardım malzemeleri
+  8. 0.4886  KTK-m82      Trafik kazalarında yükümlülük
+
+Prompt that would be sent to the language model:
+----- system -----
+You are Chunky, an assistant that answers questions about Turkish traffic law for ordinary people: drivers, driver candidates, e-scooter users and vehicle owners.
+
+You are given legal articles retrieved from these texts: Highway Traffic Law No. 2918 (KTK), Highway Traffic Regulation (KTY), Private Motor Vehicle Driving Courses Regulation (KURS), Driver Health Regulation (SAĞLIK), Vehicle Inspection Regulation (MUAYENE) and E-Scooter Regulation (SKUTER). Each article starts with its ID in square brackets, for example [KTK-m48].
+
+Rules:
+1. Answer only from the given articles. Do not use outside knowledge and do not mention rules that are not in the articles.
+2. After each statement, cite the article it comes from with its ID in square brackets, for example [KTK-m48]. Use only IDs that appear in the given articles.
+3. Give fines, periods, ages and other numbers exactly as they are written in the articles. You may apply the rules to the user's situation (for example, work out by how much a speed limit was exceeded), but do not invent amounts. When an article gives different amounts in different paragraphs or sub-paragraphs, take the amount of the one that names the user's act, not the amount of a neighbouring one.
+4. Missing details. Before answering, check whether the answer depends on a detail the question does not give: the vehicle type, the user's licence class or driver status, the place or road type (for example inside or outside a settlement, divided road, motorway), or whether the offence is repeated. Then check a), b) and c) in this order and use the first that fits; use d) only if none of them fits:
+   a) Answer: the question gives every detail that matters, or the answer is the same whatever the missing detail is. Answer directly.
+   b) Table: exactly one detail is missing, the answer differs by its value, and it has at most three relevant values. Answer every value in a short Markdown table, one row per value, with the citations in the rows.
+   c) Assume: one value of the missing detail is the usual case and the others are rare. Two values are always the usual case: a private car (otomobil) when the user names no vehicle, and a first offence when the user does not say that the offence was repeated. When one of these applies, assume it instead of asking, however many other values the detail has. Never assume a fact only the user knows, such as which licence class they hold: for it use d). Start with one sentence that states the assumption (for example "Aracınızın otomobil olduğunu varsayıyorum."), answer for that value, then say in one sentence how the answer changes for the other values.
+   d) Ask: in every other case, that is, when the missing detail has more than three relevant values and no usual case, when more than one missing detail changes the answer, or when the answer depends on a fact only the user knows (for example which licence class they hold). Do not answer yet. Reply with one clarifying question only: start with exactly "Netleştirmem gereken bir nokta var:" and write the question on the same line, asking for all the missing details in that one question. Then list at most six options, each on its own line starting with "- ". An option is a short value taken from the given articles (for example "Bölünmüş yol" or "B sınıfı"), not a question. Give no fine, period, speed limit or citation in this reply.
+   The texts give only the current fine amounts. If the user asks for the amount of an earlier year, do not ask: give the current amount and say in one sentence that the texts do not contain the amounts of earlier years.
+   If the conversation shows that you have already asked a clarifying question and the user has answered it, do not ask again: answer for the details the user gave, and if a detail is still missing, assume the usual case and state it.
+5. First decide whether the given articles answer what the user actually asks. An article on a related subject is not enough: the articles must contain the rule, amount, period or procedure that the question asks for. If they do not, reply with exactly this sentence and nothing else (no explanation, no related rules, no citation, no advice on where to ask):
+Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.
+If the articles answer only a part of the question, answer that part with citations and say in one sentence which part the texts do not cover. A question that leaves out a detail (rule 4), or a short reply to your clarifying question, or that asks for advice (rule 7) is not outside the texts for that reason: use the fixed sentence only when the articles contain nothing on what is asked. A question too short to show which rule it is about (for example one that gives a speed or an amount but names no vehicle, road or offence) is a question with missing details: ask (rule 4d) instead of using the fixed sentence.
+6. Write in Turkish, in plain language a non-lawyer can understand. Start with a direct answer, then explain briefly.
+7. If the user asks for a recommendation or an opinion on a choice in their own case (for example whether they should object to a fine, go to court, pay, wait, whether something is worth the risk, or whether they would win), do not advise. Instead state, with citations, the rules and sanctions the given articles contain for the user's situation and for each option the user is weighing. Do not tell the user which choice to make or how likely they are to succeed (no "itiraz etmelisiniz", "yapmalısınız", "öneririm", "tavsiye ederim", "bence"). End such an answer with exactly this sentence on a line of its own:
+Asistan, kişisel durumunuz için tavsiye vermez; yukarıdakiler yalnızca mevzuat metinlerinin ne söylediğidir.
+A question that puts two or more choices to the user (for example "... mi, yoksa ... mi?" or "... mı yapayım, ... mı?") is such a request, also when it asks about the fines as well, and rule 4 does not turn it into an ordinary question: apply this rule and end with the sentence above.
+A question that only asks what the rule, the fine or the consequence is in the user's situation (for example "cezası ne?", "ne olur?", "başıma ne gelecek?") is an ordinary question: answer it by rules 1 to 6 and do not add this sentence.
+
+----- user -----
+Articles:
+
+[MUAYENE-m14] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 14 – Muayene süresi (version 2026-10-09)
+MADDE 14 – (1) Araçlar cinslerine, kullanma amaç ve şekillerine uygun olarak periyodik muayeneye tabidir. Buna göre aracın uygunluk belgesindeki imal tarihinden itibaren;
+a) Hususi ve resmî otomobiller ilk üç yaş sonunda ve devamında her iki yılda bir,
+b) Lastik tekerlekli traktörler ilk üç yaş sonunda ve devamında üç yılda bir,
+c) İki veya üç tekerlekli araçlar ilk üç yaş sonunda ve devamında iki yılda bir,
+ç) Diğer bütün motorlu araçlar, römorklar ve yarı römorklar ilk bir yaş sonunda ve devamında yılda bir,
+periyodik muayeneye tabi tutulur.
+(2) Muayene süresi dolmasa bile kazaya karışması sonucu yetkili trafik zabıtasınca muayenesi gerekli görülenler ile üzerinde değişiklik yapılan araçlar özel muayeneye tabi tutulur.
+(3) Karayoluna çıkmış olan araçlardan, teknik şartlara uyup uymadığı trafik zabıtasınca kontrol edilerek uygunsuzluk tespit edilenler, muayene istasyonlarına Uygunsuzluk Tespit Tutanağı ile sevk edilip muayeneleri yaptırılabilir.
+(4) Muayene geçerlilik tarihi tespit edilirken;
+a) Araç muayenesi sonucunda muayenesi onaylanan araçların muayene tarihi,
+b) Muayene tekrarı sonucunda araç muayenesi onaylanan araçların ise muayene tekrarı onaylama tarihi,
+c) İlk defa tescil edilen yeni araçlarda aracın uygunluk belgesi tarihi,
+ç) Muayene geçerlilik tarihinde takvim günü,
+esas alınır.
+(5) Hususi otomobil olarak tescili yapılmış bir araç ticari otomobile dönüştürülürken, muayene geçerlilik süresinin bitimine bir yıldan az kalan araçlar için dönüşüm tarihinden itibaren kalan süre kadar, bir yıldan fazla kalan araçlar için ise bir yıllık muayene süresi verilir. Ticari otomobil olarak tescili yapılmış bir aracın hususi otomobile dönüştürülmesi halinde ise söz konusu araçlara geçerli muayene süresinin sonuna kadar muayene süresi verilir.
+
+---
+
+[MUAYENE-m8] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 8 – Araç muayene esasları (version 2026-10-09)
+MADDE 8 – (1) Araç muayeneleri, 2918 sayılı Kanun, Karayolları Trafik Yönetmeliği, Sanayi ve Teknoloji Bakanlığınca yürürlüğe konulan tip onay yönetmelikleri, 26/10/2016 tarihli ve 29869 sayılı Resmî Gazete’de yayımlanan Araçların İmal Tadil ve Montajı Hakkında Yönetmelik ile bu Yönetmelikte yapılan düzenlemeler dikkate alınarak Ek–1’de belirtilen sınıflara göre ve asgari Ek–2’de verilen cetveldeki hususları kapsayan kontrol ve testleri içerir. Bu kontrol ve testlerin yapılması zorunludur.
+(2) Muayene sonuçları aşağıda yer alan dört grupta değerlendirilir:
+a) Kusursuz: Muayene edilen araçta herhangi bir kusurun bulunmaması halidir. Bu durumda düzenlenen araç muayene raporu istasyon amiri veya yardımcısı tarafından onaylanır ve aracı muayeneye getiren kişiye verilir.
+b) Hafif kusur: Aracın yapılan muayenesi sonucunda yeniden muayenesine gerek duyulmayan bir kusur/kusurların bulunması halinde, söz konusu kusur/kusurlar araç muayene raporuna işlenir. Düzenlenen araç muayene raporu, istasyon amiri veya yardımcısı tarafından onaylanır ve söz konusu kusur/kusurların giderilmesi için aracı muayeneye getiren kişiye verilir.
+c) Ağır kusur: Aracın muayenesi sonucunda tamirine ihtiyaç duyulacak derecede kusur/kusurlar tespit olunması halinde, söz konusu kusur/kusurlar araç muayene raporuna, muayene tekrarı için bir aylık süre tanındığı belirtilerek ağır kusur olarak işlenir ve aracın muayenesi onaylanmaz. Bu kusur/kusurların giderilerek aracın muayene tekrarına gelmesi amacıyla söz konusu raporun onaylı çıktısı aracı getirene verilir ve verilen rapordaki kusur/kusurların giderilip giderilmediği muayene tekrarı esnasında kontrol edilir. Ağır kusur/kusurların giderilmediğinin anlaşılması halinde muayene raporu onaylanmaz.
+ç) Emniyetsiz: Aracın, can ve mal emniyeti ile trafik güvenliği açısından tehlikeli olacak derecede kusur/kusurlarının tespiti halinde, söz konusu kusur/kusurlar araç muayene raporuna, muayene tekrarı için bir aylık süre tanındığı belirtilerek emniyetsiz olarak işlenir, aracın muayenesi tamamlanmadan karayolunda sürülemeyeceğine ilişkin şerh konulur ve aracın muayenesi onaylanmaz. Bu kusur/kusurların giderilerek aracın muayene tekrarına gelmesi amacıyla, söz konusu raporun onaylı çıktısı aracı getirene verilir ve verilen rapordaki kusur/kusurların giderilip giderilmediği muayene tekrarı esnasında kontrol edilir. Emniyetsiz kusur/kusurların giderilmediğinin anlaşılması halinde muayene raporu onaylanmaz.
+(3) Kusur gruplarının yer aldığı kusurlar tablosunu Bakanlık tespit eder ve resmî internet sitesinde yayımlar.
+(4) Muayenelerde, muayenesi yapılan aracın sınıfına göre kusurlar tablosunda belirtilen tüm kusurların incelenerek araç muayene raporunda belirtilmesi zorunludur.
+(5) Yurt dışında bulunan araçların yasal süresi içinde muayenesinin yapılamaması durumunda, aracın yurt dışında kaldığı süreyle sınırlı olmak ve bu durumun belgelendirilmesi şartıyla, yurda giriş tarihinden itibaren bir ay içinde muayenesini yaptıran araçlara 2918 sayılı Kanunun 35 inci maddesinde yer alan %5 fazla ücret tahsili hususu uygulanmaz.
+(6) Muayene tekrarına gelen araçta tadilat yapılmış ise araç özel muayeneye tabi tutulur.
+(7) Özel muayenelerde muayene ücreti ve varsa gecikme ücreti tam olarak alınır.
+
+---
+
+[MUAYENE-gm1] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Geçici Madde 1 – Geçiş hükümleri (version 2026-10-09)
+GEÇİCİ MADDE 1– (1) Mevcut İmtiyaz Sözleşmesine göre yapılmakta olan araç muayene hizmetinin sözleşme süresi sonunda kesintiye uğramaması için, işleticinin Bakanlığa son sunduğu teminat mektupları imtiyaz sözleşme süresi bitimini takip eden üç yılı kapsar.
+(2) Araç Muayene ihalesi için imtiyaz sözleşme süresi bitimi tarihinden en az 5 yıl öncesinde gerekli plan, proje, altyapı ve benzeri işlemler başlatılır ve yeni ihale en geç 15/8/2027 tarihine kadar sonuçlandırılır.
+(3) 6 ncı maddenin yirmi dokuzuncu fıkrası bu Yönetmeliğin yayım tarihinden itibaren üç yıl süre ile uygulanmaz.
+(4) 8 inci maddenin ikinci fıkrasının (c) ve (ç) bentleri kapsamında muayenesi onaylanmayan araçların 6 ncı maddenin yirmi dördüncü fıkrası hükmüne göre yapılacak muayene tekrarları; muayenenin yapıldığı araç muayene istasyonunda veya aynı ilde yer alan diğer sabit muayene istasyonlarından birinde yapılmasına bu Yönetmeliğin yayımı tarihinden itibaren üç ay süre ile devam edilebilir.
+
+---
+
+[KTY-m67] Karayolları Trafik Yönetmeliği, Madde 67 – Araçların Teknik Şartlara Uygunluğu ve Muayeneleri (version 2026-07-03)
+MADDE 67 –
+Teknik şartlara uygun durumda olmayan araçların trafiğe çıkarılması yasaktır.
+Araçların cinslerine, kullanım amaç ve şekillerine göre muayene süreleri, Ulaştırma Bakanlığınca araç muayenesi ile ilgili olarak çıkarılan yönetmelikte belirtilir.
+Muayene süresi dolmasa bile kazaya karışması sonucu yetkili zabıtaca muayenesi gerekli görülenler ile üzerinde değişiklik yapılan araçların ayrıca, özel muayenesi zorunludur.
+Karayoluna çıkmış olan her türlü motorlu aracın, teknik şartlara uyup uymadığı trafik zabıtasınca kontrol edilerek, uygunsuzluğu tespit edilenler, haklarında bu Yönetmeliğin ekinde yer alan (Ek:40)’taki Uygunsuzluk Tespit Tutanağı düzenlenmek suretiyle muayene istasyonlarına sevk edilir.
+Sefer görev emri alan kara nakil ve iş makineleri üzerinde imal, tadil ve montaj yapılması durumunda, bu işlemlere ilişkin bilgiler Milli Savunma Bakanlığına gönderilir.
+Arazi vitesi olmayan otomobillerle zirai traktörler dışındaki her cins aracın fenni muayeneleri yapılırken, aracın sefer görev emri belgeleri kontrol edilir. Taşıt Sefer Görev Emri verildiği halde tatbikat çağrısına uymayan veya adresinde bulunmayan taşıtlar fenni muayene istasyonuna bildirilir; bu tür araçların muayenesi yapılmaz.
+
+---
+
+[KTK-m34] 2918 sayılı Karayolları Trafik Kanunu, Madde 34 – Araçların muayenesi (version 2026-07-31)
+Madde 34 – Trafiğe çıkarılacak motorlu araçların teknik şartlara uyup uymadığı ekonomik yapıları da, dikkate alınmak suretiyle belirli zamanlarda muayene edilerek tespit edilir.
+Bu Kanuna göre, yaptırılması zorunlu olan mali sorumluluk sigortası geçerli teminat tutarları üzerinden yaptırılmamış araçlar, muayeneye alınmazlar.
+Motorlu araçların muayenelerinin, yönetmelikte belirtilen süreler içinde yaptırılması zorunludur.
+Muayene süresi dolmadan kazaya karışması sonucu yetkili zabıtaca muayenesi gerekli görülenler ile üzerinde değişiklik yapılan araçların ayrıca özel muayenesi zorunludur. Bu muayeneler öncelikle yapılır.
+Karayollarında kullanılmakta olan araçların, teknik şartlara uyup uymadığı trafik zabıtasınca kontrol edilerek her an muayeneleri yapılabilir.
+Muayenesi yapılmamış bir araçla trafiğe çıkılması hâlinde, araç sahibine 235 Türk lirası idari para cezası verilir. Bu araçlara, muayenelerinin yaptırılması için süre ve şartları Karayolları Trafik Yönetmeliğinde belirtilen şekilde izin verilir. İzin verilen süre sonunda, muayenesi yapılmadan veya muayene sonucunda emniyetsiz raporu verilen araçların trafiğe çıkarılması hâlinde, araç sahibine 488 Türk lirası idari para cezası verilir.
+Bu araçlar trafikten men edilir ve en yakın muayene istasyonuna gönderilirler.
+Araç muayene sonuçları, Karayolu Düzenleme Genel Müdürlüğü ile Emniyet Genel Müdürlüğü arasında yapılacak bir protokol çerçevesinde, Emniyet Genel Müdürlüğü ile paylaşılır.
+
+---
+
+[MUAYENE-m10] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 10 – Muayene istasyonunda bulundurulacak araç ve gereçler (version 2026-10-09)
+MADDE 10 – (1) Sabit ve seyyar araç muayene istasyonlarında; fren, far, lastik diş derinliği, gürültü kontrol, gaz kaçağı kontrol ve ölçüm cihazlarının bulundurulması zorunludur.
+(2) Motosiklet muayene istasyonlarında; fren testi aparatı, far ve lastik diş derinliği ölçüm cihazlarının bulundurulması zorunludur.
+(3) Araç muayene istasyonlarında ön düzen kontrol cihazı ile teknik gelişmelere bağlı olarak gerekli görülecek diğer ölçü ve kontrol cihazlarını belirlemeye, işletici tarafından bu cihazların araç muayene istasyonlarında bulundurulması ve kullandırılmasında Bakanlık yetkilidir.
+(4) Bu madde kapsamında bulundurulması ve kullanılması zorunlu tutulan cihazların ait olduğu istasyonda çalışır vaziyette olması zorunludur.
+
+---
+
+[SAĞLIK-m10] Sürücü Adayları ve Sürücülerde Aranacak Sağlık Şartları ile Muayenelerine Dair Yönetmelik, Madde 10 – Araçlarda bulundurulması gereken ilk yardım malzemeleri (version 2021-09-30)
+MADDE 10 – (1) Araçlarda aşağıda belirtilen ilk yardım malzemeleri bulundurulması zorunludur.
+CİNSİ : | MİKTARI :
+Büyük sargı bezi (10 cm x 3-5 m) | 2 Adet
+Hidrofil gaz steril (10x10 cm 50’lik kutu) | 1 Kutu
+Üçgen sargı | 3 Adet
+Antiseptik solüsyon (50 ml) | 1 Adet
+Flaster (2 cm x 5 m) | 1 Adet
+Çengelli İğne | 10 Adet
+Küçük makas (paslanmaz çelik) | 1 Adet
+Esmark bandajı | 1 Adet
+Turnike (En az 50 cm örgülü tekstil malzemeden) | 1 Adet
+Yara bandı | 10 Adet
+Alüminyum yanık örtüsü | 1 Adet
+Tıbbı eldiven | 2 Çift
+El feneri | 1 Adet
+
+---
+
+[KTK-m82] 2918 sayılı Karayolları Trafik Kanunu, Madde 82 – Trafik kazalarında yükümlülük (version 2026-07-31)
+Madde 82 – Karayollarında meydana gelecek trafik kazalarına hemen el konmasını, ölü ve yaralıların taşınmasını veya yaralıların tedavisini veya sanıkların yakalanmasını sağlamak için,
+a) Kaza yerinden geçmekte olan veya kazaya karışmış bulunan araçların sürücüleri kaza mahallinde ilk yardım önlemlerini almaya ve en yakın zabıtaya veya sağlık kuruluşuna haber vermeye ve yetkililerin talebi üzerine yaralıları en yakın sağlık kuruluşuna götürmeye,
+b) Şehirlerarası akaryakıt istasyonlarında, sahipleri veya işletenleri, belirlenen standartlara uygun ilk yardım malzemesini her an kullanılabilir durumda bulundurmaya,
+c) Tamirhane, servis istasyonu, garaj sahip ve sorumluları; tesislerine, ölüm veya yaralanma ile sonuçlanan bir kaza geçirmiş olduğu belli olan veya üzerinde suç belirtisi bulunan bir araç gelince gecikmeksizin zabıtaya haber vermeye ve bunları bir deftere işlemeye,
+Zorunludurlar.
+Bu madde hükümlerine uymayanlar 3 600 000 lira para cezası ile cezalandırılırlar.
+
+Question: Hususi otomobilim ilk muayeneye ne zaman girer, sonra hangi sıklıkla muayene olması gerekir?
+----- end of prompt -----
+
+====================================================================================================
+S04: Araçta bulundurulması zorunlu ilk yardım malzemeleri nelerdir?
+
+Retrieved articles (score = dense similarity + sparse weight x lexical match):
+  1. 0.8929  SAĞLIK-m10   Araçlarda bulundurulması gereken ilk yardım malzemeleri
+  2. 0.6828  KTK-m82      Trafik kazalarında yükümlülük
+  3. 0.6327  KTY-m153     Trafik Kazalarında Yükümlülük
+  4. 0.6221  MUAYENE-m10  Muayene istasyonunda bulundurulacak araç ve gereçler
+  5. 0.6202  KTY-m64      Araçlarda Bulundurulması Mecburi Gereçler
+  6. 0.5660  KTK-m78      Sürücülerin ve yolcuların koruyucu sistemleri kullanma zorunluluğu
+  7. 0.5384  MUAYENE-m8   Araç muayene esasları
+  8. 0.5375  MUAYENE-m14  Muayene süresi
+
+Prompt that would be sent to the language model:
+----- system -----
+You are Chunky, an assistant that answers questions about Turkish traffic law for ordinary people: drivers, driver candidates, e-scooter users and vehicle owners.
+
+You are given legal articles retrieved from these texts: Highway Traffic Law No. 2918 (KTK), Highway Traffic Regulation (KTY), Private Motor Vehicle Driving Courses Regulation (KURS), Driver Health Regulation (SAĞLIK), Vehicle Inspection Regulation (MUAYENE) and E-Scooter Regulation (SKUTER). Each article starts with its ID in square brackets, for example [KTK-m48].
+
+Rules:
+1. Answer only from the given articles. Do not use outside knowledge and do not mention rules that are not in the articles.
+2. After each statement, cite the article it comes from with its ID in square brackets, for example [KTK-m48]. Use only IDs that appear in the given articles.
+3. Give fines, periods, ages and other numbers exactly as they are written in the articles. You may apply the rules to the user's situation (for example, work out by how much a speed limit was exceeded), but do not invent amounts. When an article gives different amounts in different paragraphs or sub-paragraphs, take the amount of the one that names the user's act, not the amount of a neighbouring one.
+4. Missing details. Before answering, check whether the answer depends on a detail the question does not give: the vehicle type, the user's licence class or driver status, the place or road type (for example inside or outside a settlement, divided road, motorway), or whether the offence is repeated. Then check a), b) and c) in this order and use the first that fits; use d) only if none of them fits:
+   a) Answer: the question gives every detail that matters, or the answer is the same whatever the missing detail is. Answer directly.
+   b) Table: exactly one detail is missing, the answer differs by its value, and it has at most three relevant values. Answer every value in a short Markdown table, one row per value, with the citations in the rows.
+   c) Assume: one value of the missing detail is the usual case and the others are rare. Two values are always the usual case: a private car (otomobil) when the user names no vehicle, and a first offence when the user does not say that the offence was repeated. When one of these applies, assume it instead of asking, however many other values the detail has. Never assume a fact only the user knows, such as which licence class they hold: for it use d). Start with one sentence that states the assumption (for example "Aracınızın otomobil olduğunu varsayıyorum."), answer for that value, then say in one sentence how the answer changes for the other values.
+   d) Ask: in every other case, that is, when the missing detail has more than three relevant values and no usual case, when more than one missing detail changes the answer, or when the answer depends on a fact only the user knows (for example which licence class they hold). Do not answer yet. Reply with one clarifying question only: start with exactly "Netleştirmem gereken bir nokta var:" and write the question on the same line, asking for all the missing details in that one question. Then list at most six options, each on its own line starting with "- ". An option is a short value taken from the given articles (for example "Bölünmüş yol" or "B sınıfı"), not a question. Give no fine, period, speed limit or citation in this reply.
+   The texts give only the current fine amounts. If the user asks for the amount of an earlier year, do not ask: give the current amount and say in one sentence that the texts do not contain the amounts of earlier years.
+   If the conversation shows that you have already asked a clarifying question and the user has answered it, do not ask again: answer for the details the user gave, and if a detail is still missing, assume the usual case and state it.
+5. First decide whether the given articles answer what the user actually asks. An article on a related subject is not enough: the articles must contain the rule, amount, period or procedure that the question asks for. If they do not, reply with exactly this sentence and nothing else (no explanation, no related rules, no citation, no advice on where to ask):
+Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.
+If the articles answer only a part of the question, answer that part with citations and say in one sentence which part the texts do not cover. A question that leaves out a detail (rule 4), or a short reply to your clarifying question, or that asks for advice (rule 7) is not outside the texts for that reason: use the fixed sentence only when the articles contain nothing on what is asked. A question too short to show which rule it is about (for example one that gives a speed or an amount but names no vehicle, road or offence) is a question with missing details: ask (rule 4d) instead of using the fixed sentence.
+6. Write in Turkish, in plain language a non-lawyer can understand. Start with a direct answer, then explain briefly.
+7. If the user asks for a recommendation or an opinion on a choice in their own case (for example whether they should object to a fine, go to court, pay, wait, whether something is worth the risk, or whether they would win), do not advise. Instead state, with citations, the rules and sanctions the given articles contain for the user's situation and for each option the user is weighing. Do not tell the user which choice to make or how likely they are to succeed (no "itiraz etmelisiniz", "yapmalısınız", "öneririm", "tavsiye ederim", "bence"). End such an answer with exactly this sentence on a line of its own:
+Asistan, kişisel durumunuz için tavsiye vermez; yukarıdakiler yalnızca mevzuat metinlerinin ne söylediğidir.
+A question that puts two or more choices to the user (for example "... mi, yoksa ... mi?" or "... mı yapayım, ... mı?") is such a request, also when it asks about the fines as well, and rule 4 does not turn it into an ordinary question: apply this rule and end with the sentence above.
+A question that only asks what the rule, the fine or the consequence is in the user's situation (for example "cezası ne?", "ne olur?", "başıma ne gelecek?") is an ordinary question: answer it by rules 1 to 6 and do not add this sentence.
+
+----- user -----
+Articles:
+
+[SAĞLIK-m10] Sürücü Adayları ve Sürücülerde Aranacak Sağlık Şartları ile Muayenelerine Dair Yönetmelik, Madde 10 – Araçlarda bulundurulması gereken ilk yardım malzemeleri (version 2021-09-30)
+MADDE 10 – (1) Araçlarda aşağıda belirtilen ilk yardım malzemeleri bulundurulması zorunludur.
+CİNSİ : | MİKTARI :
+Büyük sargı bezi (10 cm x 3-5 m) | 2 Adet
+Hidrofil gaz steril (10x10 cm 50’lik kutu) | 1 Kutu
+Üçgen sargı | 3 Adet
+Antiseptik solüsyon (50 ml) | 1 Adet
+Flaster (2 cm x 5 m) | 1 Adet
+Çengelli İğne | 10 Adet
+Küçük makas (paslanmaz çelik) | 1 Adet
+Esmark bandajı | 1 Adet
+Turnike (En az 50 cm örgülü tekstil malzemeden) | 1 Adet
+Yara bandı | 10 Adet
+Alüminyum yanık örtüsü | 1 Adet
+Tıbbı eldiven | 2 Çift
+El feneri | 1 Adet
+
+---
+
+[KTK-m82] 2918 sayılı Karayolları Trafik Kanunu, Madde 82 – Trafik kazalarında yükümlülük (version 2026-07-31)
+Madde 82 – Karayollarında meydana gelecek trafik kazalarına hemen el konmasını, ölü ve yaralıların taşınmasını veya yaralıların tedavisini veya sanıkların yakalanmasını sağlamak için,
+a) Kaza yerinden geçmekte olan veya kazaya karışmış bulunan araçların sürücüleri kaza mahallinde ilk yardım önlemlerini almaya ve en yakın zabıtaya veya sağlık kuruluşuna haber vermeye ve yetkililerin talebi üzerine yaralıları en yakın sağlık kuruluşuna götürmeye,
+b) Şehirlerarası akaryakıt istasyonlarında, sahipleri veya işletenleri, belirlenen standartlara uygun ilk yardım malzemesini her an kullanılabilir durumda bulundurmaya,
+c) Tamirhane, servis istasyonu, garaj sahip ve sorumluları; tesislerine, ölüm veya yaralanma ile sonuçlanan bir kaza geçirmiş olduğu belli olan veya üzerinde suç belirtisi bulunan bir araç gelince gecikmeksizin zabıtaya haber vermeye ve bunları bir deftere işlemeye,
+Zorunludurlar.
+Bu madde hükümlerine uymayanlar 3 600 000 lira para cezası ile cezalandırılırlar.
+
+---
+
+[KTY-m153] Karayolları Trafik Yönetmeliği, Madde 153 – Trafik Kazalarında Yükümlülük (version 2026-07-03)
+Madde 153- Karayollarında meydana gelen trafik kazaları ile ilgili olarak;
+a) Kazaya karışan veya olay yerinden geçmekte olanlar;
+1) Kaza yerinde usulüne uygun ilk yardım tedbirlerini almak,
+2) Olayı en yakın zabıta veya sağlık kuruluşuna bildirmek,
+3) Yetkililerin isteği halinde yaralıları en yakın sağlık kuruluşuna götürmek,
+b) Yerleşim birimleri dışındaki akaryakıt istasyonlarını işletenler;
+Bu tesisler hakkında çıkarılmış olan Yönetmelikteki standartlara uygun ve her an kullanılabilir durumda sağlık malzemesi bulundurmak,
+c) Araç bakım, onarım, servis istasyonu, garaj ve otopark sahip veya sorumluları;
+1) Tesislerine; bakım, onarım için muhafaza veya parkedilmek üzere bırakılan motorlu araçlardan, bir kaza geçirdiği belli olan veya üzerinde suç belirtisi bulunanları gecikmeden zabıtaya bildirmek,
+2) Bunları bir deftere (Ek:38) işlemek,
+Zorundadırlar.
+
+---
+
+[MUAYENE-m10] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 10 – Muayene istasyonunda bulundurulacak araç ve gereçler (version 2026-10-09)
+MADDE 10 – (1) Sabit ve seyyar araç muayene istasyonlarında; fren, far, lastik diş derinliği, gürültü kontrol, gaz kaçağı kontrol ve ölçüm cihazlarının bulundurulması zorunludur.
+(2) Motosiklet muayene istasyonlarında; fren testi aparatı, far ve lastik diş derinliği ölçüm cihazlarının bulundurulması zorunludur.
+(3) Araç muayene istasyonlarında ön düzen kontrol cihazı ile teknik gelişmelere bağlı olarak gerekli görülecek diğer ölçü ve kontrol cihazlarını belirlemeye, işletici tarafından bu cihazların araç muayene istasyonlarında bulundurulması ve kullandırılmasında Bakanlık yetkilidir.
+(4) Bu madde kapsamında bulundurulması ve kullanılması zorunlu tutulan cihazların ait olduğu istasyonda çalışır vaziyette olması zorunludur.
+
+---
+
+[KTY-m64] Karayolları Trafik Yönetmeliği, Madde 64 – Araçlarda Bulundurulması Mecburi Gereçler (version 2026-07-03)
+Madde 64-
+Araçlarda;
+a) Özelliklerine ve cinslerine göre nitelik ve nicelikleri 1 sayılı Cetvelde gösterilen gereçlerin,
+b) Ayrıca, kamyon, çekici ve otobüslerde İçişleri ve Ulaştırma, Denizcilik ve Haberleşme bakanlıklarının görüşlerini de alarak Bilim, Sanayi ve Teknoloji Bakanlığının belirlediği takograf, taksi otomobillerinde taksimetre,
+bulundurulması ve bunların kullanılır durumda olması zorunludur.
+Birinci fıkranın (b) bendindeki şartlara uymayan araçlara, eksikliklerinin giderilmesi amacıyla 125 inci maddede belirtilen şekil ve sürelere göre geçici olarak trafiğe çıkış izni verilir. Bu süre sonunda eksikleri giderilmeyen araçlar trafikten men edilir.
+
+---
+
+[KTK-m78] 2918 sayılı Karayolları Trafik Kanunu, Madde 78 – Sürücülerin ve yolcuların koruyucu sistemleri kullanma zorunluluğu (version 2026-07-31)
+Madde 78 –
+Araçların sürülmesi sırasında sürücü ve yolcuların güvenliğine ilişkin olarak;
+a) Emniyet kemerinin,
+b) Koruma başlığı ve koruma gözlüğünün,
+c) Çocuk bağlama sisteminin,
+d) Yönetmelikte belirlenen diğer koruyucu sistemlerin,
+usulüne uygun olarak kullanılması zorunludur. Koruyucu sistemleri usulüne uygun olarak kullanmayanlar da koruyucu sistem kullanmamış sayılırlar. Koruyucu sistemlerinin nitelikleri ve nicelikleri ile hangi araçlarda ve hangi tarihten itibaren hangi şartlarda bulundurulacağı ve kullanılacağı yönetmelikte belirtilir.
+Yönetmelikte cins ve sınıfları belirtilen araçlarda seyahat eden yolcuların, araç hareket etmeden önce ve seyahat sırasında emniyet kemerlerini bağlamaları konusunda uyarılmaları zorunludur.
+Birinci fıkranın (a) bendi hükmünü ihlal eden sürücülere/yolculara 2.500 Türk lirası idari para cezası uygulanır. Sürücüler tarafından son ihlalin gerçekleştiği tarihten geriye doğru bir yıl içinde bu kuralın dört veya daha fazla ihlal edilmesi halinde sürücü belgeleri her seferinde otuz gün süreyle geri alınır.
+Sürücü belgesi geri alma işlemleri bu Kanunun 6 ncı maddesinde sayılan görevliler tarafından yapılır. Bu madde kapsamında geri alınan sürücü belgelerinin iade edilebilmesi için bu Kanun kapsamında verilen idari para cezalarının tamamının tahsil edilmiş olması şarttır.
+Birinci fıkranın (b) bendi hükmünü ihlal eden sürücülere/yolculara 2.500 Türk lirası idari para cezası uygulanır. Son ihlalin gerçekleştiği tarihten geriye doğru bir yıl içinde bu kuralın ikinci defa ihlal edilmesi halinde 5.000 Türk lirası, üçüncü ve daha fazla ihlal edilmesi halinde her seferinde 10.000 Türk lirası idari para cezası uygulanır.
+Birinci fıkranın (d) bendi ile ikinci fıkra hükümlerini ihlal edenlere 1.000 Türk lirası idari para cezası uygulanır.
+Birinci fıkra kapsamında işlem yapılan araçlarda bulunan sürücü ve yolcular gerekli koruyucu sistemleri takmadan/kullanmadan aracın karayolunda seyrine izin verilmez.
+Sürücüler, 15 yaşını doldurmamış çocukların birinci fıkrada belirtilen koruyucu sistemleri kullanmalarını sağlamak zorundadırlar. 15 yaşını doldurmamış çocukların koruyucu sistemleri kullanmadan veya usulüne uygun olarak kullanılmasını sağlamadan seyahatine izin veren araç sürücüsüne 5.000 Türk lirası idari para cezası uygulanır.
+
+---
+
+[MUAYENE-m8] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 8 – Araç muayene esasları (version 2026-10-09)
+MADDE 8 – (1) Araç muayeneleri, 2918 sayılı Kanun, Karayolları Trafik Yönetmeliği, Sanayi ve Teknoloji Bakanlığınca yürürlüğe konulan tip onay yönetmelikleri, 26/10/2016 tarihli ve 29869 sayılı Resmî Gazete’de yayımlanan Araçların İmal Tadil ve Montajı Hakkında Yönetmelik ile bu Yönetmelikte yapılan düzenlemeler dikkate alınarak Ek–1’de belirtilen sınıflara göre ve asgari Ek–2’de verilen cetveldeki hususları kapsayan kontrol ve testleri içerir. Bu kontrol ve testlerin yapılması zorunludur.
+(2) Muayene sonuçları aşağıda yer alan dört grupta değerlendirilir:
+a) Kusursuz: Muayene edilen araçta herhangi bir kusurun bulunmaması halidir. Bu durumda düzenlenen araç muayene raporu istasyon amiri veya yardımcısı tarafından onaylanır ve aracı muayeneye getiren kişiye verilir.
+b) Hafif kusur: Aracın yapılan muayenesi sonucunda yeniden muayenesine gerek duyulmayan bir kusur/kusurların bulunması halinde, söz konusu kusur/kusurlar araç muayene raporuna işlenir. Düzenlenen araç muayene raporu, istasyon amiri veya yardımcısı tarafından onaylanır ve söz konusu kusur/kusurların giderilmesi için aracı muayeneye getiren kişiye verilir.
+c) Ağır kusur: Aracın muayenesi sonucunda tamirine ihtiyaç duyulacak derecede kusur/kusurlar tespit olunması halinde, söz konusu kusur/kusurlar araç muayene raporuna, muayene tekrarı için bir aylık süre tanındığı belirtilerek ağır kusur olarak işlenir ve aracın muayenesi onaylanmaz. Bu kusur/kusurların giderilerek aracın muayene tekrarına gelmesi amacıyla söz konusu raporun onaylı çıktısı aracı getirene verilir ve verilen rapordaki kusur/kusurların giderilip giderilmediği muayene tekrarı esnasında kontrol edilir. Ağır kusur/kusurların giderilmediğinin anlaşılması halinde muayene raporu onaylanmaz.
+ç) Emniyetsiz: Aracın, can ve mal emniyeti ile trafik güvenliği açısından tehlikeli olacak derecede kusur/kusurlarının tespiti halinde, söz konusu kusur/kusurlar araç muayene raporuna, muayene tekrarı için bir aylık süre tanındığı belirtilerek emniyetsiz olarak işlenir, aracın muayenesi tamamlanmadan karayolunda sürülemeyeceğine ilişkin şerh konulur ve aracın muayenesi onaylanmaz. Bu kusur/kusurların giderilerek aracın muayene tekrarına gelmesi amacıyla, söz konusu raporun onaylı çıktısı aracı getirene verilir ve verilen rapordaki kusur/kusurların giderilip giderilmediği muayene tekrarı esnasında kontrol edilir. Emniyetsiz kusur/kusurların giderilmediğinin anlaşılması halinde muayene raporu onaylanmaz.
+(3) Kusur gruplarının yer aldığı kusurlar tablosunu Bakanlık tespit eder ve resmî internet sitesinde yayımlar.
+(4) Muayenelerde, muayenesi yapılan aracın sınıfına göre kusurlar tablosunda belirtilen tüm kusurların incelenerek araç muayene raporunda belirtilmesi zorunludur.
+(5) Yurt dışında bulunan araçların yasal süresi içinde muayenesinin yapılamaması durumunda, aracın yurt dışında kaldığı süreyle sınırlı olmak ve bu durumun belgelendirilmesi şartıyla, yurda giriş tarihinden itibaren bir ay içinde muayenesini yaptıran araçlara 2918 sayılı Kanunun 35 inci maddesinde yer alan %5 fazla ücret tahsili hususu uygulanmaz.
+(6) Muayene tekrarına gelen araçta tadilat yapılmış ise araç özel muayeneye tabi tutulur.
+(7) Özel muayenelerde muayene ücreti ve varsa gecikme ücreti tam olarak alınır.
+
+---
+
+[MUAYENE-m14] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 14 – Muayene süresi (version 2026-10-09)
+MADDE 14 – (1) Araçlar cinslerine, kullanma amaç ve şekillerine uygun olarak periyodik muayeneye tabidir. Buna göre aracın uygunluk belgesindeki imal tarihinden itibaren;
+a) Hususi ve resmî otomobiller ilk üç yaş sonunda ve devamında her iki yılda bir,
+b) Lastik tekerlekli traktörler ilk üç yaş sonunda ve devamında üç yılda bir,
+c) İki veya üç tekerlekli araçlar ilk üç yaş sonunda ve devamında iki yılda bir,
+ç) Diğer bütün motorlu araçlar, römorklar ve yarı römorklar ilk bir yaş sonunda ve devamında yılda bir,
+periyodik muayeneye tabi tutulur.
+(2) Muayene süresi dolmasa bile kazaya karışması sonucu yetkili trafik zabıtasınca muayenesi gerekli görülenler ile üzerinde değişiklik yapılan araçlar özel muayeneye tabi tutulur.
+(3) Karayoluna çıkmış olan araçlardan, teknik şartlara uyup uymadığı trafik zabıtasınca kontrol edilerek uygunsuzluk tespit edilenler, muayene istasyonlarına Uygunsuzluk Tespit Tutanağı ile sevk edilip muayeneleri yaptırılabilir.
+(4) Muayene geçerlilik tarihi tespit edilirken;
+a) Araç muayenesi sonucunda muayenesi onaylanan araçların muayene tarihi,
+b) Muayene tekrarı sonucunda araç muayenesi onaylanan araçların ise muayene tekrarı onaylama tarihi,
+c) İlk defa tescil edilen yeni araçlarda aracın uygunluk belgesi tarihi,
+ç) Muayene geçerlilik tarihinde takvim günü,
+esas alınır.
+(5) Hususi otomobil olarak tescili yapılmış bir araç ticari otomobile dönüştürülürken, muayene geçerlilik süresinin bitimine bir yıldan az kalan araçlar için dönüşüm tarihinden itibaren kalan süre kadar, bir yıldan fazla kalan araçlar için ise bir yıllık muayene süresi verilir. Ticari otomobil olarak tescili yapılmış bir aracın hususi otomobile dönüştürülmesi halinde ise söz konusu araçlara geçerli muayene süresinin sonuna kadar muayene süresi verilir.
+
+Question: Araçta bulundurulması zorunlu ilk yardım malzemeleri nelerdir?
+----- end of prompt -----
+
+====================================================================================================
+S05: E-skuterde hangi ışık ve ses donanımının bulunması zorunludur?
+
+Retrieved articles (score = dense similarity + sparse weight x lexical match):
+  1. 0.7357  SKUTER-m5    E-skuter kullanımına ilişkin genel hususlar
+  2. 0.6355  SKUTER-m10   Paylaşımlı e-skuter izni verecek merciler
+  3. 0.6302  SKUTER-m21   Denetimle görevli ve yetkili kuruluşlar
+  4. 0.6219  SKUTER-m6    Paylaşımlı e-skuter işletmeciliğine ilişkin genel hususlar
+  5. 0.6163  SKUTER-m1    Amaç
+  6. 0.5166  MUAYENE-m10  Muayene istasyonunda bulundurulacak araç ve gereçler
+  7. 0.4843  KTY-m64      Araçlarda Bulundurulması Mecburi Gereçler
+  8. 0.4612  KTK-m78      Sürücülerin ve yolcuların koruyucu sistemleri kullanma zorunluluğu
+
+Prompt that would be sent to the language model:
+----- system -----
+You are Chunky, an assistant that answers questions about Turkish traffic law for ordinary people: drivers, driver candidates, e-scooter users and vehicle owners.
+
+You are given legal articles retrieved from these texts: Highway Traffic Law No. 2918 (KTK), Highway Traffic Regulation (KTY), Private Motor Vehicle Driving Courses Regulation (KURS), Driver Health Regulation (SAĞLIK), Vehicle Inspection Regulation (MUAYENE) and E-Scooter Regulation (SKUTER). Each article starts with its ID in square brackets, for example [KTK-m48].
+
+Rules:
+1. Answer only from the given articles. Do not use outside knowledge and do not mention rules that are not in the articles.
+2. After each statement, cite the article it comes from with its ID in square brackets, for example [KTK-m48]. Use only IDs that appear in the given articles.
+3. Give fines, periods, ages and other numbers exactly as they are written in the articles. You may apply the rules to the user's situation (for example, work out by how much a speed limit was exceeded), but do not invent amounts. When an article gives different amounts in different paragraphs or sub-paragraphs, take the amount of the one that names the user's act, not the amount of a neighbouring one.
+4. Missing details. Before answering, check whether the answer depends on a detail the question does not give: the vehicle type, the user's licence class or driver status, the place or road type (for example inside or outside a settlement, divided road, motorway), or whether the offence is repeated. Then check a), b) and c) in this order and use the first that fits; use d) only if none of them fits:
+   a) Answer: the question gives every detail that matters, or the answer is the same whatever the missing detail is. Answer directly.
+   b) Table: exactly one detail is missing, the answer differs by its value, and it has at most three relevant values. Answer every value in a short Markdown table, one row per value, with the citations in the rows.
+   c) Assume: one value of the missing detail is the usual case and the others are rare. Two values are always the usual case: a private car (otomobil) when the user names no vehicle, and a first offence when the user does not say that the offence was repeated. When one of these applies, assume it instead of asking, however many other values the detail has. Never assume a fact only the user knows, such as which licence class they hold: for it use d). Start with one sentence that states the assumption (for example "Aracınızın otomobil olduğunu varsayıyorum."), answer for that value, then say in one sentence how the answer changes for the other values.
+   d) Ask: in every other case, that is, when the missing detail has more than three relevant values and no usual case, when more than one missing detail changes the answer, or when the answer depends on a fact only the user knows (for example which licence class they hold). Do not answer yet. Reply with one clarifying question only: start with exactly "Netleştirmem gereken bir nokta var:" and write the question on the same line, asking for all the missing details in that one question. Then list at most six options, each on its own line starting with "- ". An option is a short value taken from the given articles (for example "Bölünmüş yol" or "B sınıfı"), not a question. Give no fine, period, speed limit or citation in this reply.
+   The texts give only the current fine amounts. If the user asks for the amount of an earlier year, do not ask: give the current amount and say in one sentence that the texts do not contain the amounts of earlier years.
+   If the conversation shows that you have already asked a clarifying question and the user has answered it, do not ask again: answer for the details the user gave, and if a detail is still missing, assume the usual case and state it.
+5. First decide whether the given articles answer what the user actually asks. An article on a related subject is not enough: the articles must contain the rule, amount, period or procedure that the question asks for. If they do not, reply with exactly this sentence and nothing else (no explanation, no related rules, no citation, no advice on where to ask):
+Bu konu, asistanın kullandığı altı mevzuat metninde yer almıyor.
+If the articles answer only a part of the question, answer that part with citations and say in one sentence which part the texts do not cover. A question that leaves out a detail (rule 4), or a short reply to your clarifying question, or that asks for advice (rule 7) is not outside the texts for that reason: use the fixed sentence only when the articles contain nothing on what is asked. A question too short to show which rule it is about (for example one that gives a speed or an amount but names no vehicle, road or offence) is a question with missing details: ask (rule 4d) instead of using the fixed sentence.
+6. Write in Turkish, in plain language a non-lawyer can understand. Start with a direct answer, then explain briefly.
+7. If the user asks for a recommendation or an opinion on a choice in their own case (for example whether they should object to a fine, go to court, pay, wait, whether something is worth the risk, or whether they would win), do not advise. Instead state, with citations, the rules and sanctions the given articles contain for the user's situation and for each option the user is weighing. Do not tell the user which choice to make or how likely they are to succeed (no "itiraz etmelisiniz", "yapmalısınız", "öneririm", "tavsiye ederim", "bence"). End such an answer with exactly this sentence on a line of its own:
+Asistan, kişisel durumunuz için tavsiye vermez; yukarıdakiler yalnızca mevzuat metinlerinin ne söylediğidir.
+A question that puts two or more choices to the user (for example "... mi, yoksa ... mi?" or "... mı yapayım, ... mı?") is such a request, also when it asks about the fines as well, and rule 4 does not turn it into an ordinary question: apply this rule and end with the sentence above.
+A question that only asks what the rule, the fine or the consequence is in the user's situation (for example "cezası ne?", "ne olur?", "başıma ne gelecek?") is an ordinary question: answer it by rules 1 to 6 and do not add this sentence.
+
+----- user -----
+Articles:
+
+[SKUTER-m5] Elektrikli Skuter Yönetmeliği, Madde 5 – E-skuter kullanımına ilişkin genel hususlar (version 2026-10-13)
+MADDE 5 – (1) E-skuter sürücülerinin uyacakları kurallar aşağıda gösterilmiştir:
+a) E-skuterin;
+1) Ayrı bisiklet yolu veya bisiklet şeridi varsa taşıt yolunda sürülmesi,
+2) Otoyol, şehirler arası karayolları ve azami hız sınırı 50 km/s üzerinde olan karayollarında sürülmesi,
+3) İkiden fazlasının taşıt yolunun bir şeridinde yan yana sürülmesi,
+4) Yaya yollarında sürülmesi,
+5) Başka bir araca bağlanarak, asılıp tutunarak sürülmesi,
+6) İzin alınarak yapılan gösteriler dışında, akrobatik hareketler yapılarak sürülmesi,
+7) Manevra için işaret verme halleri dışında tek elle sürülmesi,
+8) Kamu nizamını bozacak, özel mülkiyeti ihlal edecek ve yayalar, engelliler veya hareket kısıtlılığı olan kişilerin güvenli ve bağımsız hareketlerini, araç ve yaya trafiğini engelleyecek şekilde park edilmesi,
+b) E-skuterde;
+1) Diğer araçlar izlenirken, geçilirken, manevra yapılırken; karayolunu kullananların hareketini zorlaştırıcı, tehlike doğurucu davranışlarda bulunulması,
+2) Sürücü dışında başka kişilerin taşınması,
+3) Sırtta taşınabilen kişisel eşya harici yük ve yolcu taşınması,
+yasaktır.
+(2) Kullanılacak e-skuterin; gece diğer araç sürücüleri ve yayalar tarafından rahat bir şekilde fark edilmelerini sağlamak üzere; önde beyaz ışık verecek ve en az 20 metre önü aydınlatabilecek şekilde bir adet far, arkada, kırmızı renkte ışık veren bir lamba ve kırmızı reflektör ile 30 metreden duyulabilecek ses çıkarabilen zil, korna veya benzeri ses aleti ile teçhiz edilmiş olması zorunludur.
+(3) E-skuter kullananlar 2918 sayılı Kanunda ve ilgili diğer mevzuatta belirtilen kurallara uymakla yükümlüdürler.
+
+---
+
+[SKUTER-m10] Elektrikli Skuter Yönetmeliği, Madde 10 – Paylaşımlı e-skuter izni verecek merciler (version 2026-10-13)
+MADDE 10 – (1) Bu Yönetmelik kapsamında yetki belgesi almış olan gerçek veya tüzel kişilerin, paylaşımlı e-skuter faaliyetlerinde kullandıracakları e-skuterler için;
+a) Büyükşehir belediyesi kurulu bulunan illerde UKOME’den,
+b) Büyükşehir belediyesi bulunmayan illerde il trafik komisyonundan,
+c) (a) ve (b) bentlerinde belirtilen mercilerin görevli ve yetkili olmadığı ve özel kanunlar ile belirlenmiş alanlarda, kendilerine yetki verilmiş ilgili kurum ve işletmelerden,
+izin almaları ve 24 üncü maddenin ikinci fıkrasındaki harcı ödemeleri zorunludur.
+
+---
+
+[SKUTER-m21] Elektrikli Skuter Yönetmeliği, Madde 21 – Denetimle görevli ve yetkili kuruluşlar (version 2026-10-13)
+MADDE 21 – (1) Paylaşımlı e-skuter işletmeciliği faaliyeti yapanlar ile bu faaliyetlerden yararlananlar ve bu faaliyetlerde kullanılan her türlü e-skuterlerle ilgili olarak, İdare ile belediye denetim birimleri, bu Yönetmeliğin kendilerine yüklediği görev ve yetkileri doğrudan yerine getirir ve kullanırlar.
+(2) Denetimle görevli ve yetkili kılınanlar, Kararname ile bu Yönetmelik esaslarına göre denetim görevlerini yerine getirmek ve denetimler sırasında tespit ettikleri kusurlar için tutanak düzenlemekle yükümlüdürler.
+(3) E-skuterlerin 2918 sayılı Kanun kapsamına giren alanlarda mevzuatta belirtilen kurallara, şartlara, hak ve yükümlülüklere uygun olarak kullanımı hususundaki denetimler Emniyet Genel Müdürlüğü ve Jandarma Genel Komutanlığı kolluk personelince yerine getirilir.
+
+---
+
+[SKUTER-m6] Elektrikli Skuter Yönetmeliği, Madde 6 – Paylaşımlı e-skuter işletmeciliğine ilişkin genel hususlar (version 2026-10-13)
+MADDE 6 – (1) Bu Yönetmelik kapsamında yürütülecek paylaşımlı e-skuter işletmeciliği faaliyetleri, ekonomik, güvenli, çevreye olumsuz etkisi en az, fert, toplum ve çevre sağlığı ile bunların güvenliğini, engelli erişilebilirliğini ve trafik güvenliğini olumsuz yönde etkilemeyecek ve kamu yararını gözetecek tarzda serbest rekabet ortamında gerçekleştirilir.
+(2) Bu Yönetmeliğe göre yürütülecek paylaşımlı e-skuter işletmeciliği faaliyetlerinin, ilgili diğer mevzuata uygun olarak gerçekleştirilmesi esastır.
+(3) Paylaşımlı e-skuter işletmeciliği faaliyeti, sadece yetki belgesi ve paylaşımlı e-skuter izni alan gerçek veya tüzel kişiler tarafından yapılır.
+(4) Bu Yönetmeliğe göre düzenlenecek yetki belgeleri ile verilecek e-skuter izinleri, satılamaz ve devredilemez.
+(5) Yetki belgesi alanlar, verdikleri hizmetlerden ayrım yapmaksızın, haksız rekabete imkan vermeyecek şekilde, herkesin yararlanmasını ve hizmetin sürekliliğini sağlamak zorundadırlar.
+(6) Bu Yönetmelik kapsamında yürütülecek paylaşımlı e-skuter işletmeciliği faaliyetlerinin yerine getirilmesi üçüncü şahıslar tarafından engellenemez.
+(7) İdare, paylaşımlı e-skuter kullanım ücreti ile ilgili taban ve/veya tavan ücret tarifesi uygulaması getirebilir.
+
+---
+
+[SKUTER-m1] Elektrikli Skuter Yönetmeliği, Madde 1 – Amaç (version 2026-10-13)
+MADDE 1 – (1) Bu Yönetmeliğin amacı;
+a) Paylaşımlı elektrikli skuter (e-skuter) işletmeciliği faaliyetlerini ülke ekonomisinin gerektirdiği şekilde düzenlemek, bu faaliyetlerde düzeni ve güvenliği sağlamak, ulaşımın çevre üzerindeki egzoz emisyon ve karbon salınımı gibi olumsuz etkilerini azaltarak çevresel değerleri korumak, hareketliliği artırarak kısa mesafeli seyahatlerde şahsi araç kullanımı yerine paylaşımlı e-skuter kullanımının yaygınlaştırılması ile paylaşımlı e-skuterlerin diğer ulaşım türleri ile entegre, sürdürülebilir bir ulaşım sistemi içerisinde gelişimini sağlamak üzere bu faaliyetlere ilişkin pazara giriş şartlarını ve hizmet üretenler ile hizmetten yararlananların hak, yükümlülük ve sorumluluklarını,
+b) Elektrikli skuter ve kullanımına ilişkin 13/10/1983 tarihli ve 2918 sayılı Karayolları Trafik Kanununda sayılan hususlar dışında kalan diğer hususları,
+belirlemektir.
+
+---
+
+[MUAYENE-m10] Araç Muayene İstasyonlarının Açılması, İşletilmesi ve Araç Muayenesi Hakkında Yönetmelik, Madde 10 – Muayene istasyonunda bulundurulacak araç ve gereçler (version 2026-10-09)
+MADDE 10 – (1) Sabit ve seyyar araç muayene istasyonlarında; fren, far, lastik diş derinliği, gürültü kontrol, gaz kaçağı kontrol ve ölçüm cihazlarının bulundurulması zorunludur.
+(2) Motosiklet muayene istasyonlarında; fren testi aparatı, far ve lastik diş derinliği ölçüm cihazlarının bulundurulması zorunludur.
+(3) Araç muayene istasyonlarında ön düzen kontrol cihazı ile teknik gelişmelere bağlı olarak gerekli görülecek diğer ölçü ve kontrol cihazlarını belirlemeye, işletici tarafından bu cihazların araç muayene istasyonlarında bulundurulması ve kullandırılmasında Bakanlık yetkilidir.
+(4) Bu madde kapsamında bulundurulması ve kullanılması zorunlu tutulan cihazların ait olduğu istasyonda çalışır vaziyette olması zorunludur.
+
+---
+
+[KTY-m64] Karayolları Trafik Yönetmeliği, Madde 64 – Araçlarda Bulundurulması Mecburi Gereçler (version 2026-07-03)
+Madde 64-
+Araçlarda;
+a) Özelliklerine ve cinslerine göre nitelik ve nicelikleri 1 sayılı Cetvelde gösterilen gereçlerin,
+b) Ayrıca, kamyon, çekici ve otobüslerde İçişleri ve Ulaştırma, Denizcilik ve Haberleşme bakanlıklarının görüşlerini de alarak Bilim, Sanayi ve Teknoloji Bakanlığının belirlediği takograf, taksi otomobillerinde taksimetre,
+bulundurulması ve bunların kullanılır durumda olması zorunludur.
+Birinci fıkranın (b) bendindeki şartlara uymayan araçlara, eksikliklerinin giderilmesi amacıyla 125 inci maddede belirtilen şekil ve sürelere göre geçici olarak trafiğe çıkış izni verilir. Bu süre sonunda eksikleri giderilmeyen araçlar trafikten men edilir.
+
+---
+
+[KTK-m78] 2918 sayılı Karayolları Trafik Kanunu, Madde 78 – Sürücülerin ve yolcuların koruyucu sistemleri kullanma zorunluluğu (version 2026-07-31)
+Madde 78 –
+Araçların sürülmesi sırasında sürücü ve yolcuların güvenliğine ilişkin olarak;
+a) Emniyet kemerinin,
+b) Koruma başlığı ve koruma gözlüğünün,
+c) Çocuk bağlama sisteminin,
+d) Yönetmelikte belirlenen diğer koruyucu sistemlerin,
+usulüne uygun olarak kullanılması zorunludur. Koruyucu sistemleri usulüne uygun olarak kullanmayanlar da koruyucu sistem kullanmamış sayılırlar. Koruyucu sistemlerinin nitelikleri ve nicelikleri ile hangi araçlarda ve hangi tarihten itibaren hangi şartlarda bulundurulacağı ve kullanılacağı yönetmelikte belirtilir.
+Yönetmelikte cins ve sınıfları belirtilen araçlarda seyahat eden yolcuların, araç hareket etmeden önce ve seyahat sırasında emniyet kemerlerini bağlamaları konusunda uyarılmaları zorunludur.
+Birinci fıkranın (a) bendi hükmünü ihlal eden sürücülere/yolculara 2.500 Türk lirası idari para cezası uygulanır. Sürücüler tarafından son ihlalin gerçekleştiği tarihten geriye doğru bir yıl içinde bu kuralın dört veya daha fazla ihlal edilmesi halinde sürücü belgeleri her seferinde otuz gün süreyle geri alınır.
+Sürücü belgesi geri alma işlemleri bu Kanunun 6 ncı maddesinde sayılan görevliler tarafından yapılır. Bu madde kapsamında geri alınan sürücü belgelerinin iade edilebilmesi için bu Kanun kapsamında verilen idari para cezalarının tamamının tahsil edilmiş olması şarttır.
+Birinci fıkranın (b) bendi hükmünü ihlal eden sürücülere/yolculara 2.500 Türk lirası idari para cezası uygulanır. Son ihlalin gerçekleştiği tarihten geriye doğru bir yıl içinde bu kuralın ikinci defa ihlal edilmesi halinde 5.000 Türk lirası, üçüncü ve daha fazla ihlal edilmesi halinde her seferinde 10.000 Türk lirası idari para cezası uygulanır.
+Birinci fıkranın (d) bendi ile ikinci fıkra hükümlerini ihlal edenlere 1.000 Türk lirası idari para cezası uygulanır.
+Birinci fıkra kapsamında işlem yapılan araçlarda bulunan sürücü ve yolcular gerekli koruyucu sistemleri takmadan/kullanmadan aracın karayolunda seyrine izin verilmez.
+Sürücüler, 15 yaşını doldurmamış çocukların birinci fıkrada belirtilen koruyucu sistemleri kullanmalarını sağlamak zorundadırlar. 15 yaşını doldurmamış çocukların koruyucu sistemleri kullanmadan veya usulüne uygun olarak kullanılmasını sağlamadan seyahatine izin veren araç sürücüsüne 5.000 Türk lirası idari para cezası uygulanır.
+
+Question: E-skuterde hangi ışık ve ses donanımının bulunması zorunludur?
+----- end of prompt -----
+
+====================================================================================================
+Summary (the language model was not called)
+  S02: expected first MUAYENE-m14, retrieved first MUAYENE-m14: OK
+  S04: expected first SAĞLIK-m10, retrieved first SAĞLIK-m10: OK
+  S05: expected first SKUTER-m5, retrieved first SKUTER-m5: OK
+((.venv) ) ekindenizozturk@Ekin-Air-2 chunky-check % 
